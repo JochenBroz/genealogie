@@ -35,6 +35,7 @@ festhalten) → *Geplant* → Implementierung → *Implementiert* (mit Commit-Ve
 | C-007 | Automatischer Kekule-Rebuild nach UI-Änderungen | Implementiert | – |
 | C-008 | Dokumente aus der Web-App öffnen | Implementiert | – |
 | C-009 | Konfigurierbarer App-Start | Implementiert | – |
+| C-010 | Fächer-Proband aus geöffneter Person übernehmen | Implementiert | mittel |
 | D-001 | GEDCOM-Export mit Schutz lebender Personen | Implementiert | – |
 | E-001 | Datenbank-Backups | Implementiert | – |
 | E-002 | Versionsverwaltung des Codes (git + GitHub) | Implementiert | – |
@@ -138,6 +139,13 @@ Verknüpfte Dokumente sind im Stammdatenblatt verlinkt und werden über `/docs/<
 #### C-009: Konfigurierbarer App-Start
 Start per CLI mit `--db`, `--docs`, `--port`, `--host`, `--proband`; Betrieb lokal
 (Default 127.0.0.1:5000).
+
+#### C-010: Fächer-Proband aus geöffneter Person übernehmen
+Im Fächer-Header sitzt neben dem Probandenfeld ein Button „← aktuelle Person"
+(Pull-Prinzip: Steuerung dort, wo der Effekt eintritt). Klick übernimmt die im Stammdatenblatt
+geöffnete Person als Fächer-Proband und lädt den Fächer neu; ohne geöffnete Person ist der
+Button deaktiviert. Entscheidung Pull statt Push: Fächer-Steuerung bleibt beisammen,
+Stammdatenblatt bleibt unverändert. *Umgesetzt 31.07.2026.*
 
 ### D. Export
 

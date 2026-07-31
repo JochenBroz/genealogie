@@ -654,6 +654,9 @@ header span{color:var(--ts);font-size:13px}
 .proband-ctrl{display:flex;align-items:center;gap:4px}
 .proband-ctrl span{font-size:11px;color:var(--ts)}
 .proband-ctrl input{width:50px;font-size:12px;padding:2px 5px;border:.5px solid var(--bd);border-radius:var(--r);background:var(--s1);color:var(--tx)}
+.proband-ctrl button{font-size:11px;padding:2px 7px;border:.5px solid var(--bd);border-radius:var(--r);background:var(--s1);color:var(--tx);cursor:pointer;white-space:nowrap}
+.proband-ctrl button:disabled{opacity:.4;cursor:default}
+.proband-ctrl button:not(:disabled):hover{background:var(--acb)}
 .gen-ctrl{display:flex;align-items:center;gap:4px}
 .gen-ctrl span{font-size:11px;color:var(--ts)}
 .gen-ctrl input[type=range]{width:60px}
@@ -773,6 +776,8 @@ canvas{display:block;width:100%;height:100%;cursor:default}
           <div class="proband-ctrl">
             <span>Proband:</span>
             <input type="number" id="proband-id" value="1" min="1" onchange="loadFaecher()">
+            <button id="proband-pull" onclick="pullProband()" disabled
+                    title="Geöffnete Person als Proband übernehmen">← aktuelle Person</button>
           </div>
           <div class="gen-ctrl">
             <span id="gen-label">Gen 7</span>
@@ -1262,8 +1267,16 @@ function setHighlight(pid) {
 }
 
 // ── Person laden ───────────────────────────────────────────────────────────
+// C-010: geöffnete Person als Fächer-Proband übernehmen (Pull vom Fächer aus)
+function pullProband() {
+  if (!activePid) return;
+  document.getElementById('proband-id').value = activePid;
+  loadFaecher();
+}
+
 async function loadPerson(pid) {
   activePid = pid;
+  document.getElementById('proband-pull').disabled = false;
   document.querySelectorAll('.result-item').forEach(el =>
     el.classList.toggle('active', parseInt(el.dataset.id) === pid));
   const res = await fetch(`/api/person/${pid}`);
