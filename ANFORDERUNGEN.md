@@ -1,0 +1,170 @@
+# Anforderungen Genealogie-App
+
+Dieses Dokument beschreibt die Anforderungen an die Genealogie-App (Familienchronik Hoffmann/Broz).
+Es ist das **Soll-Dokument** (Backlog + umgesetzte Anforderungen); der Ist-Zustand ist in
+`GENEALOGIE_PROJEKT.md` und `python/CLAUDE.md` dokumentiert.
+
+**Workflow:** Neue Idee → Eintrag mit Status *Idee* → Diskussion (Entscheidungen im Detail-Abschnitt
+festhalten) → *Geplant* → Implementierung → *Implementiert* (mit Commit-Verweis).
+
+**Status-Werte:** Idee · Diskutiert · Geplant · Implementiert · Verworfen
+
+---
+
+## Übersicht
+
+| ID | Titel | Status | Priorität |
+|----|-------|--------|-----------|
+| A-001 | Normalisiertes genealogisches Datenmodell (SQLite) | Implementiert | – |
+| A-002 | Zeitlich gültige Namen (Namensänderung bei Heirat) | Implementiert | – |
+| A-003 | Kekule-Ahnentafel | Implementiert | – |
+| A-004 | Generisches Event-Modell mit Rollenvalidierung | Implementiert | – |
+| A-005 | Dokumentenverwaltung mit Integritätssicherung | Implementiert | – |
+| A-006 | Konfidenz-Angaben durchgängig | Implementiert | – |
+| B-001 | JSON-basierter Personen-Import/-Update (CLI) | Implementiert | – |
+| B-002 | Bulk-Ahnenimport in wiederholbaren Schritten | Implementiert | – |
+| B-003 | Kekule-Neuberechnung mit Diff-Report | Implementiert | – |
+| B-004 | Dokumenten-Import und -Verifikation (CLI) | Implementiert | – |
+| B-005 | Sichere Defaults bei allen schreibenden Scripts | Implementiert | – |
+| C-001 | Dreiteilige Web-Oberfläche | Implementiert | – |
+| C-002 | Personensuche nach Name und Ort | Implementiert | – |
+| C-003 | Interaktives Fächerdiagramm | Implementiert | – |
+| C-004 | Stammdatenblatt | Implementiert | – |
+| C-005 | Highlight-Synchronisation | Implementiert | – |
+| C-006 | Person anlegen/bearbeiten im Web-UI | Implementiert | – |
+| C-007 | Automatischer Kekule-Rebuild nach UI-Änderungen | Implementiert | – |
+| C-008 | Dokumente aus der Web-App öffnen | Implementiert | – |
+| C-009 | Konfigurierbarer App-Start | Implementiert | – |
+| D-001 | GEDCOM-Export mit Schutz lebender Personen | Implementiert | – |
+| E-001 | Datenbank-Backups | Implementiert | – |
+| E-002 | Versionsverwaltung des Codes (git + GitHub) | Implementiert | – |
+
+---
+
+## Details
+
+### A. Datenmodell
+
+#### A-001: Normalisiertes genealogisches Datenmodell (SQLite)
+Alle Familiendaten liegen in einer einzigen SQLite-Datei (`genealogie.db`, Schema v3, WAL-Modus).
+Personen, Namen, Orte, Familien, Events und Dokumente sind eigene, über N:M-Tabellen verknüpfte
+Entitäten. Es gibt keine direkten Eltern-Spalten an der Person; Abstammung läuft ausschließlich über
+`family`/`family_child` (inkl. `relation_type` biological/adopted/step/foster). Orte tragen
+historischen und modernen Namen plus Koordinaten.
+
+#### A-002: Zeitlich gültige Namen
+Namen sind von Personen entkoppelt (`name` + `person_name`) und zeitlich begrenzt gültig
+(`valid_from`/`valid_until`, `name_part` given/family/birth_name/alias). Damit ist z.B. eine
+Namensänderung bei Heirat korrekt abbildbar; alle Anzeige-Helfer lösen den Familiennamen
+„zum Zeitpunkt X" auf.
+
+#### A-003: Kekule-Ahnentafel
+Die Ahnentafel wird als Kekule-Nummerierung (Proband=1, Vater=2k, Mutter=2k+1) persistiert
+(`ahnentafel_entry`). Da `parent_1`/`parent_2` keine Geschlechterreihenfolge garantieren,
+normalisiert jede Traversierung über `person.sex`.
+
+#### A-004: Generisches Event-Modell mit Rollenvalidierung
+Lebensereignisse (birth/death/baptism/marriage/…) sind generische `event`-Zeilen mit Teilnehmern
+und Rollen. Ein Trigger validiert Rollen gegen den Katalog `event_role` (z.B. groom/bride nur bei
+marriage). Events können zusätzlich Familien zugeordnet werden (`family_event`).
+
+#### A-005: Dokumentenverwaltung mit Integritätssicherung
+Quelldokumente (Fotos, Urkunden, Scans …) liegen als Dateien unter `Documents/`; Metadaten,
+SHA-256-Hash und ein Thumbnail (≤20 KB JPEG) liegen in der DB. Dokumente sind mit Personen
+(mit Rolle subject/mentioned), Events und Familien verknüpfbar. Integrität ist per Re-Hashing
+prüfbar (B-004).
+
+#### A-006: Konfidenz-Angaben durchgängig
+Nahezu jede Tabelle trägt ein `confidence`-Feld (exact/ca/estimated/unknown), das in UI
+(„Datensicherheit") und GEDCOM-Export (ABT/EST/BEF) ausgewertet wird.
+
+### B. Datenpflege (CLI)
+
+#### B-001: JSON-basierter Personen-Import/-Update (`person_add.py`)
+Personen werden über deklarative JSON-Dateien angelegt oder aktualisiert (Namen, Geburt/Tod,
+Beziehungen: kind_von_family, elternteil_von, event_teilnehmer). Zwei-Phasen-Verarbeitung:
+erst alle Einträge gegen die Live-DB validieren, dann alles-oder-nichts importieren.
+
+#### B-002: Bulk-Ahnenimport (`import_ahnen.py`)
+Initialbefüllung aus einer flachen, nach Kekule-Nummern indizierten JSON-Datei in fünf einzeln
+wiederholbaren Schritten (places → persons → events → families → ahnentafel).
+
+#### B-003: Kekule-Neuberechnung mit Diff-Report (`rebuild_kekule.py`)
+Leitet die Ahnentafel rein aus `family`/`family_child` neu ab, vergleicht mit dem gespeicherten
+Stand und berichtet hinzugefügt/geändert/entfernt vor dem Schreiben.
+
+#### B-004: Dokumenten-Import und -Verifikation (`doc_import.py`)
+Import mit Typ, Titel, Datum, Quelle und Verknüpfungen; automatisches Hashing und
+Thumbnail-Erzeugung (Pillow optional). Subkommandos `verify` (Hash-Abgleich Datei ↔ DB) und `list`.
+
+#### B-005: Sichere Defaults bei allen schreibenden Scripts
+Alle mutierenden Scripts bieten `--dry-run`, setzen `PRAGMA foreign_keys = ON` und nutzen das
+Upsert-Muster `INSERT OR IGNORE` + Read-back für Orte/Namen.
+
+### C. Web-App (`app.py` v3)
+
+#### C-001: Dreiteilige Web-Oberfläche
+Lokale Flask-Single-Page-App: Suche + Fächerdiagramm links, Stammdatenblatt rechts.
+(Vorgänger `app-2.py` mit Mehrseiten-Layout gilt als Legacy/Referenz.)
+
+#### C-002: Personensuche nach Name und Ort
+Live-Suche über `/api/search`, Treffer als anklickbare Ergebnisliste.
+
+#### C-003: Interaktives Fächerdiagramm
+Ahnen-Fächer auf `<canvas>` mit Maus-Interaktion (Hover/Klick); der Proband des Fächers ist
+umstellbar, sodass jede Person Wurzel werden kann.
+
+#### C-004: Stammdatenblatt
+Detailansicht einer Person: Lebensdaten mit Konfidenz-Badge, Namen (inkl. Geburtsname), Familien,
+Kinder, Events sowie Abschnitt „Quellen & Dokumente" mit verknüpften Dokumenten.
+
+#### C-005: Highlight-Synchronisation
+Die ausgewählte/gehoverte Person wird synchron in Suchliste, Fächerdiagramm und Stammdatenblatt
+hervorgehoben.
+
+#### C-006: Person anlegen/bearbeiten im Web-UI
+Formular-UI mit Autocomplete für Orte (`/api/places`), Personen (`/api/persons`) und Familien
+(`/api/families`) sowie Beziehungszuordnung per Radio-Gruppen. Backend (`POST/PUT /api/person`)
+nutzt dieselben Helfer wie `person_add.py` (kein duplizierter Schreibpfad). Bewusste Grenze:
+strukturelle Familien-Umzuordnungen bleiben SQL/CLI vorbehalten.
+
+#### C-007: Automatischer Kekule-Rebuild nach UI-Änderungen
+Nach jeder strukturellen Änderung über das Web-UI wird `rebuild_kekule.rebuild()` automatisch
+ausgeführt; CLI-/SQL-Änderungen erfordern weiterhin einen manuellen Rebuild.
+
+#### C-008: Dokumente aus der Web-App öffnen
+Verknüpfte Dokumente sind im Stammdatenblatt verlinkt und werden über `/docs/<pfad>` ausgeliefert.
+
+#### C-009: Konfigurierbarer App-Start
+Start per CLI mit `--db`, `--docs`, `--port`, `--host`, `--proband`; Betrieb lokal
+(Default 127.0.0.1:5000).
+
+### D. Export
+
+#### D-001: GEDCOM-Export mit Schutz lebender Personen (`gedcom_export.py`)
+Export der Datenbank als GEDCOM für FamilySearch/Ancestry/Gramps. Lebende Personen (kein
+Sterbe-Event, geboren nach `--cutoff`) werden standardmäßig anonymisiert; `--include-living`
+als bewusste Ausnahme.
+
+### E. Betrieb
+
+#### E-001: Datenbank-Backups
+Zeitgestempelte DB-Backups über `backups/backup_genealogie.sh`; WAL-Artefakte werden per
+Checkpoint aufgeräumt.
+
+#### E-002: Versionsverwaltung des Codes (git + GitHub)
+Code, Schema und JSON-Importdateien sind in git versioniert (Repo im Genealogie-Ordner,
+privates Remote `github.com/JochenBroz/genealogie`). DB, Dokumente und Backups sind bewusst
+ausgeschlossen (`.gitignore`). *Umgesetzt Juli 2026.*
+
+---
+
+## Backlog (Ideen, noch nicht diskutiert)
+
+| ID | Titel | Status | Priorität |
+|----|-------|--------|-----------|
+| – | *(hier landen neue Ideen)* | | |
+
+---
+
+*Letzte Aktualisierung: 31.07.2026*
