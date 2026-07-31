@@ -1,0 +1,21 @@
+# Datenbanken (Backup via backups/-Script, nicht via git)
+*.db
+*.db-wal
+*.db-shm
+
+# Backups und Dokumente (groß/binär)
+backups/
+Documents/
+
+# Austausch-/Importordner
+toImport/
+to-extern/
+from-extern/
+
+# macOS / iCloud
+.DS_Store
+.fuse_hidden*
+
+# Python
+__pycache__/
+*.pyc

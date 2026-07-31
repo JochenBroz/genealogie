@@ -1,0 +1,41 @@
+[
+  {
+    "action": "add",
+    "vorname": "Johann Nicolaus",
+    "nachname": "Reinshagen",
+    "sex": "M",
+    "geburt": { "datum": "", "ort": "" },
+    "tod": { "datum": "1704-12-26", "ort": "Ottweiler" },
+    "beziehungen": [
+      { "typ": "elternteil_von", "child_id": 226 }
+    ],
+    "notizen": "Nagelschmied, Schöffe, Waisenschreiber und Censor, auch Hellebardierer genannt. Dreimal verheiratet: 1) Maria, Tochter des Leonhard Bucler zu St. Johann, copuliert 1666, sie † 24.04.1667; 2) Maria Walpurgis Horckin, copuliert 1668, sie † 18.08.1676; 3) Maria Geiß aus Hessen, Witwe des Joh. Linden, copuliert 1678 (= Mutter von Johann Andreas, id 226). Todesort nicht explizit genannt, aber im Gegensatz zu auswärtigen Personen in der Chronik ohne Ortsangabe -> als Ottweiler angenommen. Quelle: Häuser- und Familienchronik der Stadt Ottweiler, 1870, S. 18."
+  },
+  {
+    "action": "add",
+    "vorname": "Johann Nicol.",
+    "nachname": "Reinshagen",
+    "sex": "M",
+    "geburt": { "datum": "", "ort": "" },
+    "tod": { "datum": "1646-12-27", "ort": "Ottweiler" },
+    "beziehungen": [],
+    "notizen": "Bürger und Schmied, auch Helleparter (= Waffenschmied) genannt. Familie Reinshagen stammt aus Ziegenhain in Kurhessen. Name erstmals im Kirchenbuch erwähnt am 17.01.1648, geschrieben 'Reinshagen' (auch Reinsau, Rinzau). Ehefrau Barbara heiratete in zweiter Ehe 1652 Kilian Dimkünz aus Brabant. Todesort nicht explizit genannt, vermutlich Ottweiler. Quelle: Häuser- und Familienchronik der Stadt Ottweiler, 1870, S. 18."
+  },
+  {
+    "action": "add",
+    "vorname": "Barbara",
+    "nachname": "Reinshagen",
+    "sex": "F",
+    "geburt": { "datum": "", "ort": "" },
+    "tod": { "datum": "", "ort": "" },
+    "notizen": "Erste Ehe mit Johann Nicol. Reinshagen (Helleparter, †27.12.1646). Heiratete in zweiter Ehe 1652 Kilian Dimkünz (Lesung unsicher) aus Brabant (Lesung unsicher). Quelle: Häuser- und Familienchronik der Stadt Ottweiler, 1870, S. 18."
+  },
+  {
+    "action": "add",
+    "vorname": "Kilian",
+    "nachname": "Dimkünz",
+    "sex": "M",
+    "geburt": { "datum": "", "ort": "Brabant" },
+    "notizen": "Zweiter Ehemann der Barbara (Witwe des Johann Nicol. Reinshagen), Heirat 1652. Name und Herkunftsort 'Brabant' aus der Kurrentschrift unsicher gelesen -> confidence='ca'. Quelle: Häuser- und Familienchronik der Stadt Ottweiler, 1870, S. 18."
+  }
+]

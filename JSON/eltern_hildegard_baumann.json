@@ -1,0 +1,30 @@
+[
+  {
+    "action": "add",
+    "vorname": "Karl",
+    "nachname": "Baumann",
+    "sex": "M",
+    "geburt": { "datum": "1916-06-22", "ort": "" },
+    "tod": { "datum": "1995", "ort": "" },
+    "heirat": {
+      "datum": "",
+      "ort": "",
+      "partner_id": null
+    },
+    "beziehungen": [
+      { "typ": "elternteil_von", "child_id": 594 }
+    ],
+    "notizen": "Sterbejahr ca. 1995 (geschätzt). Geburtsort unbekannt. Heiratsdatum und -ort unbekannt."
+  },
+  {
+    "action": "add",
+    "vorname": "Karoline",
+    "nachname": "Schiffler",
+    "sex": "F",
+    "geburt": { "datum": "1910-04-24", "ort": "Ottweiler" },
+    "beziehungen": [
+      { "typ": "elternteil_von", "child_id": 594 }
+    ],
+    "notizen": "Heiratsdatum und -ort unbekannt."
+  }
+]

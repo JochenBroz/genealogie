@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/broz/Library/Mobile Documents/com~apple~CloudDocs/Genealogie/**)",
+      "Bash(sqlite3 genealogie.db \".tables\")",
+      "Bash(sqlite3 genealogie.db \"SELECT name FROM sqlite_master WHERE type='view';\")"
+    ]
+  }
+}

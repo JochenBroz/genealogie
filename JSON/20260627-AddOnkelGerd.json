@@ -1,0 +1,15 @@
+[
+  {
+    "action": "add",
+    "vorname": "Gerd",
+    "nachname": "Hoffmann",
+    "sex": "M",
+    "geburt": { "datum": "1935-12-12", "ort": "Neunkirchen" },
+    "beziehungen": [{
+      "typ":           "kind_von_family",
+      "family_id":     1,
+      "relation_type": "biological"
+    }]
+  }
+]
+

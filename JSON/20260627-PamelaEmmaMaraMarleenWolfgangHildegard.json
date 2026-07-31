@@ -1,0 +1,49 @@
+[
+  {
+    "action": "add",
+    "vorname": "Pameal",
+    "nachname": "Broz",
+    "sex": "F",
+    "geburt": { "datum": "1976-04-12", "ort": "Neunkirchen" },
+    "heirat": {
+      "datum": "2004-09-03",
+      "ort": "Ottweiler",
+      "partner_id": 1
+    }
+  },
+  {
+    "action": "add",
+    "vorname": "Emma",
+    "nachname": "Broz",
+    "sex": "F",
+    "geburt": { "datum": "2007-04-28", "ort": "Landstuhl" }
+  },
+  {
+    "action": "add",
+    "vorname": "Mara",
+    "nachname": "Broz",
+    "sex": "F",
+    "geburt": { "datum": "2009-10-20", "ort": "Neustadt an der Aisch" }
+  },
+  {
+    "action": "add",
+    "vorname": "Marleen",
+    "nachname": "Broz",
+    "sex": "F",
+    "geburt": { "datum": "2014-02-02", "ort": "Neustadt an der Aisch" }
+  },
+  {
+    "action": "add",
+    "vorname": "Wolfgang",
+    "nachname": "Broz",
+    "sex": "M",
+    "geburt": { "datum": "1947-04-07", "ort": "Wuppertal" }
+  },
+  {
+    "action": "add",
+    "vorname": "Hildegard",
+    "nachname": "Baumann",
+    "sex": "F",
+    "geburt": { "datum": "1949-06-19", "ort": "Ottweiler" }
+  }
+]

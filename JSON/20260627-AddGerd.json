@@ -1,0 +1,14 @@
+[
+  {
+    "action": "add",
+    "vorname": "Gerd",
+    "nachname": "Hoffmann",
+    "sex": "M",
+    "geburt": { "datum": "1968-04-11", "ort": "Frankenthal" },
+    "beziehungen": [{
+      "typ":           "kind_von_family",
+      "family_id":     314,
+      "relation_type": "biological"
+    }]
+  }
+]

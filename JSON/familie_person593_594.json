@@ -1,0 +1,18 @@
+[
+  {
+    "action": "update",
+    "person_id": 593,
+    "heirat": {
+      "datum": "1971-12-20",
+      "ort": "",
+      "partner_id": 594
+    },
+    "notizen": "Heirat 20.12.1971"
+  },
+  {
+    "action": "update",
+    "person_id": 594,
+    "geburtsname": "Baumann",
+    "notizen": "Geburtsname Baumann, nach Heirat 20.12.1971 Name Broz"
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "action": "add",
+    "vorname": "Ellie",
+    "nachname": "Broz",
+    "sex": "F",
+    "geburt": { "datum": "1921-02-18", "ort": "Solingen" },
+    "beziehungen": [
+      { "typ": "elternteil_von", "child_id": 593 }
+    ],
+    "notizen": "Mutter von Wolfgang Broz (ID 593). Vater unbekannt."
+  }
+]

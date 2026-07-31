@@ -1,0 +1,42 @@
+[
+  {
+    "action": "add",
+    "vorname": "Heinrich",
+    "nachname": "Mustermann",
+    "sex": "M",
+    "geburt": { "datum": "1888-03-15", "ort": "Ottweiler" },
+    "tod":    { "datum": "1955-07-01", "ort": "Saarbrücken" },
+    "heirat": {
+      "datum": "1912-04-22",
+      "ort": "Ottweiler",
+      "partner_id": 42
+    },
+    "notizen": "Trauzeuge, Nachbar etc.",
+    "beziehungen": [
+      {
+        "typ": "kind_von_family",
+        "family_id": 5
+      },
+      {
+        "typ": "event_teilnehmer",
+        "event_id": 12,
+        "rolle": "witness",
+        "notizen": "laut Kirchenbucheintrag"
+      }
+    ]
+  },
+  {
+    "action": "add",
+    "vorname": "Maria",
+    "nachname": "Musterfrau",
+    "sex": "F",
+    "geburt": { "datum": "1890", "ort": "Wiebelskirchen" },
+    "notizen": "Nur Jahr bekannt"
+  },
+  {
+    "action": "update",
+    "person_id": 42,
+    "geburt": { "ort": "Wiebelskirchen" },
+    "notizen": "Geburtsort nachträglich ergänzt"
+  }
+]

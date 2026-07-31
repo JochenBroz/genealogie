@@ -1,0 +1,30 @@
+[
+  {
+    "action": "add",
+    "vorname": "Johann Adam",
+    "nachname": "Eichhorn",
+    "sex": "M",
+    "geburt": { "datum": "1732-02-26", "ort": "Ottweiler" },
+    "tod": { "datum": "1797-12-25", "ort": "Ottweiler" },
+    "beziehungen": [
+      { "typ": "kind_von_family", "family_id": 104 }
+    ],
+    "notizen": "Leinenweber und Censor. Sohn von Johannes Eichhorn (ID 208) und Anna Barbara Sonntag (ID 209). Vater von Maria Christine Eichhorn (ID 134). Quelle: Häuser- und Familienchronik der Stadt Ottweiler, 1870."
+  },
+  {
+    "action": "add",
+    "vorname": "Christiana Margaretha",
+    "nachname": "Bettinger",
+    "sex": "F",
+    "geburt": { "datum": "", "ort": "" },
+    "notizen": "Tochter des Christoph Bettinger. Ehefrau von Johann Adam Eichhorn. Mutter von Maria Christine Eichhorn (ID 134). Quelle: Häuser- und Familienchronik der Stadt Ottweiler, 1870."
+  },
+  {
+    "action": "add",
+    "vorname": "Christoph",
+    "nachname": "Bettinger",
+    "sex": "M",
+    "geburt": { "datum": "", "ort": "" },
+    "notizen": "Vater der Christiana Margaretha Bettinger (Ehefrau von Johann Adam Eichhorn). Quelle: Häuser- und Familienchronik der Stadt Ottweiler, 1870."
+  }
+]

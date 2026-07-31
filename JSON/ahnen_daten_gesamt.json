@@ -1,0 +1,7329 @@
+{
+  "gesamt_ahnenliste": [
+    {
+      "kekule_nr": 1,
+      "nachname": "Hoffmann",
+      "vorname": "Jochen",
+      "geburt": {
+        "datum": "1972-04-25",
+        "ort": "Frankental"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2,
+      "nachname": "Hoffmann",
+      "vorname": "Klaus Ingo",
+      "geburt": {
+        "datum": "1942-02-10",
+        "ort": "Neunkirchen"
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1965-08-13",
+        "ort": "Neunkirchen"
+      }
+    },
+    {
+      "kekule_nr": 3,
+      "nachname": "Kuckfitz",
+      "vorname": "Ellenruth",
+      "geburt": {
+        "datum": "1943-07-22",
+        "ort": "Neunkirchen"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4,
+      "nachname": "Hoffmann",
+      "vorname": "Erwin Karl",
+      "geburt": {
+        "datum": "1907-01-23",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1934-06-18",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 5,
+      "nachname": "Neufang",
+      "vorname": "Hedwig",
+      "geburt": {
+        "datum": "1911-02-08",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 6,
+      "nachname": "Kuckfitz",
+      "vorname": "Karl Martin Otto",
+      "geburt": {
+        "datum": "1914-01-11",
+        "ort": "Boizenburg"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 7,
+      "nachname": "Commercon",
+      "vorname": "Ruth Helene Lieselotte",
+      "geburt": {
+        "datum": "1919-10-15",
+        "ort": "Neunkirchen"
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1940-08-31",
+        "ort": "Neunkirchen"
+      }
+    },
+    {
+      "kekule_nr": 8,
+      "nachname": "Hoffmann",
+      "vorname": "Karl",
+      "geburt": {
+        "datum": "1884-08-08",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1915-05-05",
+        "ort": "Landau"
+      },
+      "heirat": {
+        "datum": "1906-09-22",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 9,
+      "nachname": "Schild",
+      "vorname": "Mina",
+      "geburt": {
+        "datum": "1887-03-05",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1941-04-17",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 10,
+      "nachname": "Neufang",
+      "vorname": "Hermann",
+      "geburt": {
+        "datum": "1885-04-01",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1914-08-20",
+        "ort": "Biedersdorf"
+      },
+      "heirat": {
+        "datum": "1909-10-20",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 11,
+      "nachname": "Reuter",
+      "vorname": "Luise",
+      "geburt": {
+        "datum": "1885-07-25",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1970-01-11",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 12,
+      "nachname": "Kuckfitz",
+      "vorname": "Paul Bruno",
+      "geburt": {
+        "datum": "1889-08-21",
+        "ort": "Leubnitz"
+      },
+      "tod": {
+        "datum": "1976-12-20",
+        "ort": "Witten"
+      },
+      "heirat": {
+        "datum": "1915-08-15",
+        "ort": "Boizenburg"
+      }
+    },
+    {
+      "kekule_nr": 13,
+      "nachname": "Buseke",
+      "vorname": "Alma Maria Carolina",
+      "geburt": {
+        "datum": "1889-12-14",
+        "ort": "Krenzlin"
+      },
+      "tod": {
+        "datum": "1974-01-16",
+        "ort": "Witten"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 14,
+      "nachname": "Commercon",
+      "vorname": "Georg",
+      "geburt": {
+        "datum": "1893-04-18",
+        "ort": "Spiesen"
+      },
+      "tod": {
+        "datum": "1961-12-04",
+        "ort": "Neunkirchen"
+      },
+      "heirat": {
+        "datum": "1915-04-03",
+        "ort": "Neunkirchen"
+      }
+    },
+    {
+      "kekule_nr": 15,
+      "nachname": "Schank",
+      "vorname": "Elsa",
+      "geburt": {
+        "datum": "1895-08-20",
+        "ort": "Neunkirchen"
+      },
+      "tod": {
+        "datum": "1969-09-09",
+        "ort": "Neunkirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 16,
+      "nachname": "Hoffmann",
+      "vorname": "Johann Georg",
+      "geburt": {
+        "datum": "1853-03-22",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1901-04-05",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1882-04-03",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 17,
+      "nachname": "Schug",
+      "vorname": "Katharina",
+      "geburt": {
+        "datum": "1856-05-03",
+        "ort": "Niederalben"
+      },
+      "tod": {
+        "datum": "1918-10-29",
+        "ort": "Merzweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 18,
+      "nachname": "Schild",
+      "vorname": "Johann",
+      "geburt": {
+        "datum": "1852-04-29",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1930-04-03",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1878-01-26",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 19,
+      "nachname": "Keßler",
+      "vorname": "Katharina",
+      "geburt": {
+        "datum": "1864-10-23",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1929-03-28",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 20,
+      "nachname": "Neufang",
+      "vorname": "Friedrich Jakob",
+      "geburt": {
+        "datum": "1853-04-29",
+        "ort": "Wellesweiler"
+      },
+      "tod": {
+        "datum": "1901-12-17",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1877-02-21",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 21,
+      "nachname": "Mäsch",
+      "vorname": "Katharina",
+      "geburt": {
+        "datum": "1854-06-04",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1917-08-15",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 22,
+      "nachname": "Reuter",
+      "vorname": "Peter",
+      "geburt": {
+        "datum": "1858-10-18",
+        "ort": "Crummenau"
+      },
+      "tod": {
+        "datum": "1933-02-26",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1884-02-16",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 23,
+      "nachname": "Klein",
+      "vorname": "Katharina",
+      "geburt": {
+        "datum": "1861-10-16",
+        "ort": "Reipoltskirchen"
+      },
+      "tod": {
+        "datum": "1943-01-08",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 24,
+      "nachname": "Kukfisz",
+      "vorname": "Josef",
+      "geburt": {
+        "datum": "1856-03-17",
+        "ort": "Rozdrazewo"
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1878-09-03",
+        "ort": "Werdau"
+      }
+    },
+    {
+      "kekule_nr": 25,
+      "nachname": "Lenk",
+      "vorname": "Maria Luise",
+      "geburt": {
+        "datum": "1856-12-19",
+        "ort": "Leubnitz"
+      },
+      "tod": {
+        "datum": "1923-11-26",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 26,
+      "nachname": "Buseke",
+      "vorname": "Wilhelm Johann Heinrich",
+      "geburt": {
+        "datum": "1860-07-25",
+        "ort": null
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1885-04-24",
+        "ort": "Picher"
+      }
+    },
+    {
+      "kekule_nr": 27,
+      "nachname": "Rüting",
+      "vorname": "Maria Elisabeth Dorothea",
+      "geburt": {
+        "datum": "1859-10-22",
+        "ort": null
+      },
+      "tod": {
+        "datum": null,
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 28,
+      "nachname": "Commercon",
+      "vorname": "Georg",
+      "geburt": {
+        "datum": "1864-05-24",
+        "ort": "Neunkirchen"
+      },
+      "tod": {
+        "datum": null,
+        "ort": null
+      },
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 29,
+      "nachname": "Morsch",
+      "vorname": "Luise",
+      "geburt": {
+        "datum": "1863-12-06",
+        "ort": "Sinnertal"
+      },
+      "tod": {
+        "datum": null,
+        "ort": null
+      },
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 30,
+      "nachname": "Schank",
+      "vorname": "Johann",
+      "geburt": {
+        "datum": "1850-01-28",
+        "ort": "Gonnesweiler"
+      },
+      "tod": {
+        "datum": "1902-07-30",
+        "ort": null
+      },
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 31,
+      "nachname": "Kreis",
+      "vorname": "Katharina",
+      "geburt": {
+        "datum": "1854-09-20",
+        "ort": "Bubach/Ostert."
+      },
+      "tod": {
+        "datum": "1936-08-16",
+        "ort": null
+      },
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 32,
+      "nachname": "Hoffmann",
+      "vorname": "Georg Johann",
+      "geburt": {
+        "datum": "1826-08-05",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1884-01-08",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1852-05-27",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 33,
+      "nachname": "Reinshagen",
+      "vorname": "Philippine",
+      "geburt": {
+        "datum": "1827-03-21",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1908-08-07",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 34,
+      "nachname": "Schug",
+      "vorname": "Johannes",
+      "geburt": {
+        "datum": "1827-12-27",
+        "ort": "Niederalben"
+      },
+      "tod": {
+        "datum": "1907-03-25",
+        "ort": "Niederalben"
+      },
+      "heirat": {
+        "datum": "1848-12-05",
+        "ort": "Grumbach"
+      }
+    },
+    {
+      "kekule_nr": 35,
+      "nachname": "Ubinger",
+      "vorname": "Luise",
+      "geburt": {
+        "datum": "1825-10-17",
+        "ort": "St.Julian"
+      },
+      "tod": {
+        "datum": "1907-03-12",
+        "ort": "Niederalben"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 36,
+      "nachname": "Schild",
+      "vorname": "Johannes",
+      "geburt": {
+        "datum": "1822-11-22",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1874-12-14",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1844-11-02",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 37,
+      "nachname": "Früh",
+      "vorname": "Maria Magdalena",
+      "geburt": {
+        "datum": "1822-06-28",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1906-12-04",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 38,
+      "nachname": "Keßler",
+      "vorname": "Friedrich",
+      "geburt": {
+        "datum": "1816-06-25",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1881-02-04",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1841-06-24",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 39,
+      "nachname": "Mühlenbacher",
+      "vorname": "Luise",
+      "geburt": {
+        "datum": "1817-12-11",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1874-01-20",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 40,
+      "nachname": "Neufang",
+      "vorname": "Johann Jakob",
+      "geburt": {
+        "datum": "1829-08-09",
+        "ort": "Steinbach"
+      },
+      "tod": {
+        "datum": "1900-05-02",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1850-10-08",
+        "ort": "St.Wendel-L."
+      }
+    },
+    {
+      "kekule_nr": 41,
+      "nachname": "Ecker",
+      "vorname": "Elisabeth",
+      "geburt": {
+        "datum": "1828-11-30",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1904-06-18",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 42,
+      "nachname": "Mäsch",
+      "vorname": "Johann Jakob",
+      "geburt": {
+        "datum": "1823-10-18",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1889-02-08",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1849-12-13",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 43,
+      "nachname": "Keßler",
+      "vorname": "Maria",
+      "geburt": {
+        "datum": "1821-12-03",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1879-05-11",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 44,
+      "nachname": "Reuter",
+      "vorname": "Johann Heinrich",
+      "geburt": {
+        "datum": "1830-04-27",
+        "ort": "Lötzbeuren"
+      },
+      "tod": {
+        "datum": "1889-03-15",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1854-02-21",
+        "ort": "Kempfeld"
+      }
+    },
+    {
+      "kekule_nr": 45,
+      "nachname": "Wendel",
+      "vorname": "Maria Elisabeth",
+      "geburt": {
+        "datum": "1832-01-29",
+        "ort": "Crummenau"
+      },
+      "tod": {
+        "datum": "1905-10-24",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 46,
+      "nachname": "Klein",
+      "vorname": "Heinrich Philipp",
+      "geburt": {
+        "datum": "1810-08-18",
+        "ort": "Potzbach"
+      },
+      "tod": {
+        "datum": "1886-03-28",
+        "ort": "Reipoltskirchen"
+      },
+      "heirat": {
+        "datum": "1840-08-22",
+        "ort": "Jmsweiler"
+      }
+    },
+    {
+      "kekule_nr": 47,
+      "nachname": "Lippert",
+      "vorname": "Jakobine",
+      "geburt": {
+        "datum": "1816-09-08",
+        "ort": "Jmsweiler"
+      },
+      "tod": {
+        "datum": "1890-02-15",
+        "ort": "Reipoltskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 48,
+      "nachname": "Kukfisz",
+      "vorname": "Johann",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 49,
+      "nachname": "Marek",
+      "vorname": "Marianne",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 52,
+      "nachname": "Buseke",
+      "vorname": "Johann, Joachim, Heinrich",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 53,
+      "nachname": "Henke",
+      "vorname": "Katharina Maria",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 54,
+      "nachname": "Rüting",
+      "vorname": "Johann Friedrich",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 55,
+      "nachname": "Settgast",
+      "vorname": "Katharina, Elisabeth, Dorothea",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 56,
+      "nachname": "Commercon",
+      "vorname": "Heinrich",
+      "geburt": {
+        "datum": "1834-04-06",
+        "ort": "Altstadt"
+      },
+      "tod": {
+        "datum": "1887-12-22",
+        "ort": "Spiesen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 57,
+      "nachname": "Haber",
+      "vorname": "Barbara",
+      "geburt": {
+        "datum": "1839-07-17",
+        "ort": "Schwalbach"
+      },
+      "tod": {
+        "datum": "1895-07-01",
+        "ort": "Spiesen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 58,
+      "nachname": "Morsch",
+      "vorname": "Konrad",
+      "geburt": {
+        "datum": "1830-04-12",
+        "ort": "Sinnerthal"
+      },
+      "tod": {
+        "datum": null,
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 59,
+      "nachname": "Gebhard",
+      "vorname": "Sofia",
+      "geburt": {
+        "datum": "1833-02-07",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1871-02-01",
+        "ort": "Sinnerthal"
+      },
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 60,
+      "nachname": "Schank",
+      "vorname": "Johann Jakob",
+      "geburt": {
+        "datum": "1823-07-18",
+        "ort": "Bosen"
+      },
+      "tod": {
+        "datum": "1871-04-27",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 61,
+      "nachname": "Simon",
+      "vorname": "Barbara",
+      "geburt": {
+        "datum": "1825-08-20",
+        "ort": "Bosen"
+      },
+      "tod": {
+        "datum": "1894-04-16",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 62,
+      "nachname": "Kreis",
+      "vorname": "Theobald",
+      "geburt": {
+        "datum": "1825-01-05",
+        "ort": "Bubach"
+      },
+      "tod": {
+        "datum": "1900-11-15",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 63,
+      "nachname": "Gerhard",
+      "vorname": "Elisabeth",
+      "geburt": {
+        "datum": "1829-04-15",
+        "ort": "Bubach"
+      },
+      "tod": {
+        "datum": "1855-01-09",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 64,
+      "nachname": "Hoffmann",
+      "vorname": "Niklas",
+      "geburt": {
+        "datum": "1783-10-27",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1845-04-04",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1809-07-25",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 65,
+      "nachname": "Volz",
+      "vorname": "Maria Katharina",
+      "geburt": {
+        "datum": "1786-02-15",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1833-05-03",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 66,
+      "nachname": "Reinshegen",
+      "vorname": "Johann Peter",
+      "geburt": {
+        "datum": "1792-03-15",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1858-04-05",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1820-10-31",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 67,
+      "nachname": "Einz",
+      "vorname": "Katharina Philippine",
+      "geburt": {
+        "datum": "1788-07-26",
+        "ort": "Ottweiler"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 68,
+      "nachname": "Schug",
+      "vorname": "Georg",
+      "geburt": null,
+      "tod": {
+        "datum": "1827-02-19",
+        "ort": "Niederalben"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 69,
+      "nachname": "Breyer",
+      "vorname": "Susanne",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 71,
+      "nachname": "Ubinger",
+      "vorname": "Maria Magdalena",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 72,
+      "nachname": "Schild",
+      "vorname": "Jakob",
+      "geburt": {
+        "datum": "1783-05-01",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1829-04-10",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1810-07-09",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 73,
+      "nachname": "Rein",
+      "vorname": "Katharina",
+      "geburt": {
+        "datum": "1786-10-30",
+        "ort": "St. Johann"
+      },
+      "tod": {
+        "datum": "1856-11-07",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 74,
+      "nachname": "Früh",
+      "vorname": "Christian",
+      "geburt": {
+        "datum": "1797-03-11",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1830-11-03",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 75,
+      "nachname": "Hoffmann",
+      "vorname": "Anna Maria",
+      "geburt": {
+        "datum": "1793-01-17",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1831-05-01",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 76,
+      "nachname": "Keßler",
+      "vorname": "Friedrich",
+      "geburt": {
+        "datum": "1773-05-14",
+        "ort": "Allenbach"
+      },
+      "tod": {
+        "datum": "1853-12-06",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1819-07-28",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 77,
+      "nachname": "Schneider",
+      "vorname": "Anna Maria",
+      "geburt": {
+        "datum": "1786-01-23",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1853-06-25",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 78,
+      "nachname": "Mühlenbacher",
+      "vorname": "Thomas",
+      "geburt": {
+        "datum": "1795-02-16",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1866-05-29",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1840-11-24",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 79,
+      "nachname": "Rau",
+      "vorname": "Maria Luise",
+      "geburt": {
+        "datum": "1793-01-12",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1867-04-24",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 80,
+      "nachname": "Neufang",
+      "vorname": "Christian",
+      "geburt": {
+        "datum": "1802-01-21",
+        "ort": "Steinbach"
+      },
+      "tod": {
+        "datum": "1873-08-24",
+        "ort": "Steinbach"
+      },
+      "heirat": {
+        "datum": "1825-08-31",
+        "ort": "St. Wendel-L."
+      }
+    },
+    {
+      "kekule_nr": 81,
+      "nachname": "Bach",
+      "vorname": "Maria",
+      "geburt": {
+        "datum": "1804-09-05",
+        "ort": "Steinbach"
+      },
+      "tod": {
+        "datum": "1854-07-13",
+        "ort": "Steinbach"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 82,
+      "nachname": "Eckert",
+      "vorname": "Peter",
+      "geburt": {
+        "datum": "1798-01-29",
+        "ort": "Schiffweiler"
+      },
+      "tod": {
+        "datum": "1823-11-13",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1823-11-13",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 83,
+      "nachname": "Wagner",
+      "vorname": "Elisabeth",
+      "geburt": {
+        "datum": "1801",
+        "ort": "Ottweiler"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 84,
+      "nachname": "Mäsch",
+      "vorname": "Johann Valentin",
+      "geburt": {
+        "datum": "1795-02-05",
+        "ort": "Zweibrücken"
+      },
+      "tod": {
+        "datum": "1877-06-08",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1822-11-14",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 85,
+      "nachname": "Kunz",
+      "vorname": "Karolina Sophie",
+      "geburt": {
+        "datum": "1795-11-10",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1866-07-24",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 86,
+      "nachname": "unbekannt",
+      "vorname": "wie 76",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 87,
+      "nachname": "unbekannt",
+      "vorname": "wie 77",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 88,
+      "nachname": "Reuter",
+      "vorname": "Johann Wilhelm",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 89,
+      "nachname": "Thomas",
+      "vorname": "Susanne Margarethe",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 90,
+      "nachname": "Wendel",
+      "vorname": "Peter",
+      "geburt": {
+        "datum": "1802-10-04",
+        "ort": "Laufersweiler"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 91,
+      "nachname": "Kreutzer",
+      "vorname": "Katharina",
+      "geburt": {
+        "datum": "1826-01-27",
+        "ort": "Sulzbach/Rhaun"
+      },
+      "tod": {
+        "datum": "1868-06-16",
+        "ort": "Hahnenbach"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 92,
+      "nachname": "Klein",
+      "vorname": "Philipp Peter",
+      "geburt": {
+        "datum": "1774",
+        "ort": "Potzbach"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 93,
+      "nachname": "Sieber",
+      "vorname": "Charlotte",
+      "geburt": {
+        "datum": "1778",
+        "ort": "Höringen"
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1800-07-20",
+        "ort": "Potzbach"
+      }
+    },
+    {
+      "kekule_nr": 94,
+      "nachname": "Lippert",
+      "vorname": "Heinrich",
+      "geburt": {
+        "datum": "1772-01-10",
+        "ort": "Dielkirchen"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 95,
+      "nachname": "Witzmann",
+      "vorname": "Dorothea",
+      "geburt": {
+        "datum": "1782-02-15",
+        "ort": "Jmsweiler"
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1803-04-18",
+        "ort": "Gundersweiler"
+      }
+    },
+    {
+      "kekule_nr": 112,
+      "nachname": "Commercon",
+      "vorname": "Johann",
+      "geburt": {
+        "datum": "1800",
+        "ort": null
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 113,
+      "nachname": "Hirsch",
+      "vorname": "Katharina",
+      "geburt": {
+        "datum": "1801",
+        "ort": null
+      },
+      "tod": {
+        "datum": null,
+        "ort": "Spiesen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 114,
+      "nachname": "Huber",
+      "vorname": "Franz Anton",
+      "geburt": {
+        "datum": "1798-12",
+        "ort": "Schmalenberg"
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1826-06-22",
+        "ort": "Waldfischbach"
+      }
+    },
+    {
+      "kekule_nr": 115,
+      "nachname": "Kern",
+      "vorname": "Julianne",
+      "geburt": {
+        "datum": "1799-05",
+        "ort": "Schmalenberg"
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1826-06-22",
+        "ort": "Waldfischbach"
+      }
+    },
+    {
+      "kekule_nr": 128,
+      "nachname": "Hoffmann",
+      "vorname": "Johann Niklas",
+      "geburt": {
+        "datum": "1755-01-01",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1835-03-18",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1778-02-03",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 129,
+      "nachname": "Wolfanger",
+      "vorname": "Anna Margaretha",
+      "geburt": {
+        "datum": "1752-11-14",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1814-12-12",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1778-02-03",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 130,
+      "nachname": "Volz",
+      "vorname": "Johann Georg",
+      "geburt": {
+        "datum": "1755-02-14",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1821-07-23",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1780-11-14",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 131,
+      "nachname": "Lander",
+      "vorname": "Maria Katharina",
+      "geburt": {
+        "datum": "1764-06-07",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1838-12-01",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1780-11-14",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 132,
+      "nachname": "Reinshagen",
+      "vorname": "Johann Peter",
+      "geburt": {
+        "datum": "1762-11-22",
+        "ort": "Ottweiler"
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1791-01-27",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 133,
+      "nachname": "Scherer",
+      "vorname": "Maria Christina",
+      "geburt": {
+        "datum": "1769-10-06",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1825-12-26",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1791-01-27",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 134,
+      "nachname": "Einz",
+      "vorname": "Johann Philipp",
+      "geburt": {
+        "datum": null,
+        "ort": "Oberbexbach"
+      },
+      "tod": {
+        "datum": "1829-09-29",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 135,
+      "nachname": "Sick",
+      "vorname": "Maria Barbara",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 142,
+      "nachname": "Ubinger",
+      "vorname": "Johannes",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 143,
+      "nachname": "Groß",
+      "vorname": "Maria Magdalena",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 144,
+      "nachname": "Schild",
+      "vorname": "Johann Nickel",
+      "geburt": {
+        "datum": "1753-05-07",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1803-04-23",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 145,
+      "nachname": "Durang",
+      "vorname": "Elisabetha",
+      "geburt": {
+        "datum": "1758",
+        "ort": "Mittelbexbach"
+      },
+      "tod": {
+        "datum": "1798-01-08",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1779-07-06",
+        "ort": "Mittelbexbach"
+      }
+    },
+    {
+      "kekule_nr": 146,
+      "nachname": "Rhein",
+      "vorname": "Johannes Nikolaus",
+      "geburt": {
+        "datum": "1756-08-09",
+        "ort": "St. Johann"
+      },
+      "tod": {
+        "datum": "1793-12-05",
+        "ort": "St. Johann"
+      },
+      "heirat": {
+        "datum": "1778-04-13",
+        "ort": "St. Johann"
+      }
+    },
+    {
+      "kekule_nr": 147,
+      "nachname": "Fischer",
+      "vorname": "Anna Katharina",
+      "geburt": {
+        "datum": "1747",
+        "ort": "Ludweiler"
+      },
+      "tod": {
+        "datum": "1839-04-01",
+        "ort": "St. Johann"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 148,
+      "nachname": "Früh",
+      "vorname": "Christian",
+      "geburt": {
+        "datum": "1770-02-12",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1800-03-14",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1794-02-21",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 149,
+      "nachname": "Bettinger",
+      "vorname": "Maria Barbara",
+      "geburt": {
+        "datum": "1769-06-20",
+        "ort": "Fürth"
+      },
+      "tod": {
+        "datum": "1812-07-31",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 150,
+      "nachname": "Hoffmann",
+      "vorname": "Peter",
+      "geburt": {
+        "datum": "1759-08-02",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1814-04-02",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1787-02-20",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 151,
+      "nachname": "Kurz",
+      "vorname": "Maria Ottilia",
+      "geburt": {
+        "datum": "1766-04-28",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1814-03-09",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 152,
+      "nachname": "Keßler",
+      "vorname": "Peter",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 153,
+      "nachname": "Ries",
+      "vorname": "Katharina",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 154,
+      "nachname": "Schneider",
+      "vorname": "Michel",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 155,
+      "nachname": "Basel",
+      "vorname": "N",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 156,
+      "nachname": "Mühlenbacher",
+      "vorname": "Johann Peter",
+      "geburt": {
+        "datum": "1755-01-27",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1826-10-19",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1779-09-17",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 157,
+      "nachname": "Freckhaus",
+      "vorname": "Maria Barbara",
+      "geburt": {
+        "datum": "1761-08-19",
+        "ort": null
+      },
+      "tod": {
+        "datum": null,
+        "ort": null
+      },
+      "heirat": {
+        "datum": "1779-09-07",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 158,
+      "nachname": "Rau",
+      "vorname": "Johann Nickel",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 159,
+      "nachname": "Diesel",
+      "vorname": "Maria Katharina",
+      "geburt": {
+        "datum": "1768-06-27",
+        "ort": "Ottweiler"
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1787-05-08",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 160,
+      "nachname": "Neufang",
+      "vorname": "Johann Peter",
+      "geburt": {
+        "datum": "1769-11-23",
+        "ort": "Steinbach"
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1790",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 161,
+      "nachname": "Senft",
+      "vorname": "Maria Elisabeth",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1790",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 162,
+      "nachname": "Bach",
+      "vorname": "Philipp",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 163,
+      "nachname": "Bleymehl",
+      "vorname": "Christine Salome",
+      "geburt": {
+        "datum": "1780-03-16",
+        "ort": "Steinbach"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 164,
+      "nachname": "Eckert",
+      "vorname": "Nicolas",
+      "geburt": {
+        "datum": "1756-10-18",
+        "ort": "Dirmingen"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 165,
+      "nachname": "Erhard",
+      "vorname": "Susanne",
+      "geburt": {
+        "datum": "1761-07-09",
+        "ort": "Schiffweiler"
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1780-01-25",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 166,
+      "nachname": "Wagner",
+      "vorname": "Nikolaus",
+      "geburt": null,
+      "tod": {
+        "datum": "1823",
+        "ort": "Alsfassen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 167,
+      "nachname": "Lerch",
+      "vorname": "Katharina",
+      "geburt": {
+        "datum": "1778-09-27",
+        "ort": null
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 168,
+      "nachname": "Mäsch",
+      "vorname": "Georg Adam",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 169,
+      "nachname": "Stofer",
+      "vorname": "Katharina Margaretha",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1784-10-17",
+        "ort": "Annweiler"
+      }
+    },
+    {
+      "kekule_nr": 170,
+      "nachname": "Kunz",
+      "vorname": "Philipp Christian",
+      "geburt": {
+        "datum": "1753-02-10",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1833-01-28",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1777-06-19",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 171,
+      "nachname": "Eichhorn",
+      "vorname": "Maria Christine",
+      "geburt": {
+        "datum": "1765-05-22",
+        "ort": "Ottweiler"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 172,
+      "nachname": "//",
+      "vorname": "wie 152",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 173,
+      "nachname": "//",
+      "vorname": "wie 153",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 174,
+      "nachname": "Schneider",
+      "vorname": "Michel",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 175,
+      "nachname": "Bäsel",
+      "vorname": "N",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 180,
+      "nachname": "Wendel",
+      "vorname": "Jakob",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 181,
+      "nachname": "Kreuzer",
+      "vorname": "Maria Katharina",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 182,
+      "nachname": "Kreuzer",
+      "vorname": "Johann Nikolaus",
+      "geburt": null,
+      "tod": {
+        "datum": "vor 1826-01-27",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 183,
+      "nachname": "Fuchs",
+      "vorname": "Katharina",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 184,
+      "nachname": "Klein",
+      "vorname": "Georg",
+      "geburt": null,
+      "tod": {
+        "datum": "vor 1800",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 185,
+      "nachname": "N",
+      "vorname": "Anna Katharina",
+      "geburt": null,
+      "tod": {
+        "datum": "vor 1800",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 186,
+      "nachname": "Siever",
+      "vorname": "Ludwig",
+      "geburt": null,
+      "tod": {
+        "datum": "vor 1800",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 187,
+      "nachname": "N",
+      "vorname": "Margarethe",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": "1800",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 188,
+      "nachname": "Lippert",
+      "vorname": "Ludwig",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": "1803",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 189,
+      "nachname": "N",
+      "vorname": "Valentin",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 190,
+      "nachname": "Ritzmann",
+      "vorname": "Angelika",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": null,
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 191,
+      "nachname": "N",
+      "vorname": "N",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 224,
+      "nachname": "Commercon",
+      "vorname": "Ludwig",
+      "geburt": {
+        "datum": "1773",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1817-09-26",
+        "ort": "Altstadt"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 225,
+      "nachname": "Limburger",
+      "vorname": "Elisabetha",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 228,
+      "nachname": "Huber",
+      "vorname": "Carl",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": "1814-01",
+        "ort": "Schmale"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 229,
+      "nachname": "Stein",
+      "vorname": "Elisabeth",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": null,
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 230,
+      "nachname": "Kern",
+      "vorname": "Jakob",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": "1813-03-23",
+        "ort": "Schmalenberg"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 231,
+      "nachname": "Heizmann",
+      "vorname": "Margarethe",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": null,
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 250,
+      "nachname": "Schiffler",
+      "vorname": "Johann Jakob",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 251,
+      "nachname": "Schwingel",
+      "vorname": "Maria Philippine",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": null,
+        "ort": null
+      },
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 256,
+      "nachname": "Hoffmann",
+      "vorname": "Johann Nikolaus",
+      "geburt": {
+        "datum": "1722-11-08",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1802-05-10",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1753-02-04",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 257,
+      "nachname": "Schmidt",
+      "vorname": "Maria Katharina",
+      "geburt": {
+        "datum": "1731-10-15",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1793-12-07",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 258,
+      "nachname": "Wolfanger",
+      "vorname": "Johann Michel",
+      "geburt": {
+        "datum": "1716-07-01",
+        "ort": "Bexbach"
+      },
+      "tod": {
+        "datum": "1770-04-21",
+        "ort": null
+      },
+      "heirat": {
+        "datum": "1746-10-13",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 259,
+      "nachname": "Müller",
+      "vorname": "Anna Maria",
+      "geburt": {
+        "datum": "1729-07-22",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1790-12-25",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 260,
+      "nachname": "Volz",
+      "vorname": "Johann Michel",
+      "geburt": {
+        "datum": "1704",
+        "ort": "Mainzweiler"
+      },
+      "tod": {
+        "datum": "1763-07-10",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1736-02-21",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 261,
+      "nachname": "Bager",
+      "vorname": "Maria Elisabeth",
+      "geburt": {
+        "datum": "1712-04-14",
+        "ort": "Flonheim"
+      },
+      "tod": {
+        "datum": "1764-01-11",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 262,
+      "nachname": "Lander",
+      "vorname": "Johann Nikolaus",
+      "geburt": {
+        "datum": "1717-01-24",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1766-01-26",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1763-09-20",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 263,
+      "nachname": "Schneider",
+      "vorname": "Maria Katharina",
+      "geburt": {
+        "datum": "1724-11-25",
+        "ort": "Hirzweiler"
+      },
+      "tod": {
+        "datum": "1790-07-17",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 264,
+      "nachname": "Reinshagen",
+      "vorname": "Johannes",
+      "geburt": {
+        "datum": "1714-05-16",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1785-11-04",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1746-05-10",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 265,
+      "nachname": "Bruch",
+      "vorname": "Anna Maria",
+      "geburt": {
+        "datum": "1719-04-27",
+        "ort": "Saarbrücken"
+      },
+      "tod": {
+        "datum": "1783-04-27",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 266,
+      "nachname": "Scherer",
+      "vorname": "Johann Philipp",
+      "geburt": {
+        "datum": "1734-08-26",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1795-11-07",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 267,
+      "nachname": "Schäfer",
+      "vorname": "Christine Blandine",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 268,
+      "nachname": "Einz",
+      "vorname": "Johann Peter",
+      "geburt": {
+        "datum": null,
+        "ort": "Wellesweiler"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 269,
+      "nachname": "Schäfer",
+      "vorname": "Anna Margarethe",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 288,
+      "nachname": "Schild",
+      "vorname": "Johann Georg",
+      "geburt": {
+        "datum": "1717-10-20",
+        "ort": "Schorrbach"
+      },
+      "tod": {
+        "datum": "1777-10-07",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1744-07-30",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 289,
+      "nachname": "Graul",
+      "vorname": "Anna Maria Magdalena",
+      "geburt": {
+        "datum": "1712-01-23",
+        "ort": "Jxheim"
+      },
+      "tod": {
+        "datum": "1759-02-14",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 290,
+      "nachname": "Durang",
+      "vorname": "Johann Georg",
+      "geburt": null,
+      "tod": {
+        "datum": "1779",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 291,
+      "nachname": "Weiss",
+      "vorname": "Elisabeth",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 292,
+      "nachname": "Rhein",
+      "vorname": "Johannes Nikolaus",
+      "geburt": {
+        "datum": "1712-08-15",
+        "ort": "St. Johann"
+      },
+      "tod": {
+        "datum": "1793-12-05",
+        "ort": "St. Johann"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 293,
+      "nachname": "Bour",
+      "vorname": "Anna Elisabeth",
+      "geburt": null,
+      "tod": {
+        "datum": "1774-02-28",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 294,
+      "nachname": "Fischer",
+      "vorname": "Philipp",
+      "geburt": null,
+      "tod": {
+        "datum": "1778-04-13",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 295,
+      "nachname": "Duchene",
+      "vorname": "Catharina",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 296,
+      "nachname": "Früh",
+      "vorname": "Heinrich",
+      "geburt": {
+        "datum": "1733-11-22",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1807-06-02",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1758-05-04",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 297,
+      "nachname": "Groß",
+      "vorname": "Appolonia",
+      "geburt": {
+        "datum": "1735-05-01",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1815-01-14",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 298,
+      "nachname": "Bettinger",
+      "vorname": "Johann Nikolaus",
+      "geburt": {
+        "datum": "1736-02-12",
+        "ort": "Stennweiler"
+      },
+      "tod": {
+        "datum": "1802-03-03",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1759-02-27",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 299,
+      "nachname": "Becker",
+      "vorname": "Maria Katharina",
+      "geburt": {
+        "datum": "1736-03-18",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1812-03-07",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 302,
+      "nachname": "Kurtz",
+      "vorname": "Johann Daniel",
+      "geburt": {
+        "datum": "1737-09-26",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1795-10-16",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1764-10-30",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 303,
+      "nachname": "Fritz",
+      "vorname": "Anna Maria",
+      "geburt": {
+        "datum": "1741-08-01",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1794-07-15",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 312,
+      "nachname": "Mühlenbecher",
+      "vorname": "Johann Martin",
+      "geburt": {
+        "datum": "1715-05-14",
+        "ort": "Steinbach"
+      },
+      "tod": {
+        "datum": "1784-10-22",
+        "ort": "Neumünster"
+      },
+      "heirat": {
+        "datum": "1739-11-24",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 313,
+      "nachname": "Kaus",
+      "vorname": "Sophia Elisabetha",
+      "geburt": {
+        "datum": "1717-04-08",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1779-06-13",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 314,
+      "nachname": "Freckhaus",
+      "vorname": "Johann Nikolaus",
+      "geburt": {
+        "datum": "1710-08-24",
+        "ort": "Stennweiler"
+      },
+      "tod": {
+        "datum": "1782-12-09",
+        "ort": "Stennweiler"
+      },
+      "heirat": {
+        "datum": "1740-09-27",
+        "ort": "Stennweiler"
+      }
+    },
+    {
+      "kekule_nr": 315,
+      "nachname": "Kremp",
+      "vorname": "Maria Ottilie",
+      "geburt": {
+        "datum": "1720-10-08",
+        "ort": "Hirzweiler"
+      },
+      "tod": {
+        "datum": "1792-01-24",
+        "ort": "Stennweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 316,
+      "nachname": "Rau",
+      "vorname": "Johann Nickel",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 318,
+      "nachname": "Diesel",
+      "vorname": "Christian Friedrich",
+      "geburt": {
+        "datum": "1728-12-11",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1797-04-20",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1766-01-28",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 319,
+      "nachname": "Gräser",
+      "vorname": "Maria Julianne",
+      "geburt": {
+        "datum": "1739-04-05",
+        "ort": "Ottweiler"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 320,
+      "nachname": "Neufang",
+      "vorname": "Georg Christian",
+      "geburt": {
+        "datum": "1741-11-14",
+        "ort": "Steinbach"
+      },
+      "tod": {
+        "datum": "1794-11-07",
+        "ort": "Steinbach"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 321,
+      "nachname": "Werkle",
+      "vorname": "Anna Maria",
+      "geburt": null,
+      "tod": {
+        "datum": "1794-12-26",
+        "ort": "Mainzweiler"
+      },
+      "heirat": {
+        "datum": "1769-11-13",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 326,
+      "nachname": "Bleymehl",
+      "vorname": "Johann Konrad",
+      "geburt": {
+        "datum": "1742-10-27",
+        "ort": "Steinbach"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 327,
+      "nachname": "Werkle",
+      "vorname": "Maria Elisabeth",
+      "geburt": {
+        "datum": "1742-09-16",
+        "ort": "Steinw."
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1762-07-13",
+        "ort": "Steinbach"
+      }
+    },
+    {
+      "kekule_nr": 328,
+      "nachname": "Eckert",
+      "vorname": "Nikolaus",
+      "geburt": {
+        "datum": "1720",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1769-04-29",
+        "ort": "Dirmingen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 329,
+      "nachname": "Scherenbach",
+      "vorname": "Margarethe",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1749",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 330,
+      "nachname": "Erhard",
+      "vorname": "Mathias",
+      "geburt": null,
+      "tod": {
+        "datum": "1776-07-18",
+        "ort": "Schiffweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 331,
+      "nachname": "Spaniol",
+      "vorname": "Anna Katharina",
+      "geburt": {
+        "datum": "1735-09-27",
+        "ort": "Schiffweiler"
+      },
+      "tod": {
+        "datum": "1796-04-19",
+        "ort": "Schiffweiler"
+      },
+      "heirat": {
+        "datum": "1757-06-21",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 334,
+      "nachname": "Lerch",
+      "vorname": "Johannes",
+      "geburt": null,
+      "tod": {
+        "datum": "1763-01-14",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 335,
+      "nachname": "Bühler",
+      "vorname": "Katharina",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 336,
+      "nachname": "Mäsch",
+      "vorname": "Valentin",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 338,
+      "nachname": "Stofer",
+      "vorname": "Jakob",
+      "geburt": {
+        "datum": "1711-01-07",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1739-09-05",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 340,
+      "nachname": "Kunz",
+      "vorname": "Johann Franz",
+      "geburt": {
+        "datum": "1719-03-03",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1792-02-08",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1739-10-13",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 341,
+      "nachname": "Hild",
+      "vorname": "Maria Dorothea",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 342,
+      "nachname": "Eichhorn",
+      "vorname": "Johannes",
+      "geburt": {
+        "datum": "1710-09-20",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1764-11-22",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1731-09-20",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 343,
+      "nachname": "Sonntag",
+      "vorname": "Anna Barbara",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 512,
+      "nachname": "Hoffmann",
+      "vorname": "Johann Kaspar",
+      "geburt": {
+        "datum": "1693-04-21",
+        "ort": "Fürth"
+      },
+      "tod": {
+        "datum": "1728-12-21",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1719-01-09",
+        "ort": "Neunkirchen"
+      }
+    },
+    {
+      "kekule_nr": 513,
+      "nachname": "Bauer",
+      "vorname": "Maria Magdalena",
+      "geburt": {
+        "datum": "1688-06-01",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1764-03-02",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 514,
+      "nachname": "Schmidt",
+      "vorname": "Hans Valentin",
+      "geburt": {
+        "datum": "1697",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1739-11-15",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1702",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 515,
+      "nachname": "Schwingel",
+      "vorname": "Anna Maria",
+      "geburt": {
+        "datum": "1702",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1735-01-06",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 516,
+      "nachname": "Wolfanger",
+      "vorname": "Johann Friedrich",
+      "geburt": {
+        "datum": "1680-03-15",
+        "ort": "Wellesweiler"
+      },
+      "tod": {
+        "datum": "1736-05-09",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1707-05-07",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 517,
+      "nachname": "Stecher",
+      "vorname": "Gertrude",
+      "geburt": null,
+      "tod": {
+        "datum": "1722-10-31",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 518,
+      "nachname": "Müller",
+      "vorname": "Johann Jakob",
+      "geburt": {
+        "datum": "1687-07-25",
+        "ort": "N.Beuten"
+      },
+      "tod": {
+        "datum": "zwischen 1751 - 1754",
+        "ort": null
+      },
+      "heirat": {
+        "datum": "1714-11-27",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 519,
+      "nachname": "Fritz",
+      "vorname": "Anna Margarethe",
+      "geburt": {
+        "datum": "1692-11-18",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1751-03-20",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 520,
+      "nachname": "Volz",
+      "vorname": "Theobald",
+      "geburt": {
+        "datum": "1666-12-21",
+        "ort": "Mainzweiler"
+      },
+      "tod": {
+        "datum": "1740-06-21",
+        "ort": "Mainzweiler"
+      },
+      "heirat": {
+        "datum": "1687-11-25",
+        "ort": "Mainzweiler"
+      }
+    },
+    {
+      "kekule_nr": 521,
+      "nachname": "Schneider",
+      "vorname": "Anna Margarethe",
+      "geburt": {
+        "datum": "1661",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1711-11-27",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 522,
+      "nachname": "Bager",
+      "vorname": "Johann Georg",
+      "geburt": {
+        "datum": "1680-02-13",
+        "ort": "Wiesbaden"
+      },
+      "tod": {
+        "datum": "1765-01-08",
+        "ort": "Niederlinxweiler"
+      },
+      "heirat": {
+        "datum": "1708-12-04",
+        "ort": "Flonheim"
+      }
+    },
+    {
+      "kekule_nr": 523,
+      "nachname": "Lotz",
+      "vorname": "Amalie Dorothea Elisabeth",
+      "geburt": {
+        "datum": "1689-07-25",
+        "ort": "Flonheim"
+      },
+      "tod": {
+        "datum": "1735-04-04",
+        "ort": "Niederlinxweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 524,
+      "nachname": "Lander",
+      "vorname": "Johannes Jost",
+      "geburt": {
+        "datum": "1689-04-04",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1749-11-29",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1716-04-28",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 525,
+      "nachname": "Harig",
+      "vorname": "Maria Margaretha",
+      "geburt": {
+        "datum": "1691-03-22",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1756-10-29",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 526,
+      "nachname": "Schneider",
+      "vorname": "Johannes",
+      "geburt": {
+        "datum": "1684-07-24",
+        "ort": "Hirzweiler"
+      },
+      "tod": {
+        "datum": "1766-01-15",
+        "ort": "Hirzweiler"
+      },
+      "heirat": {
+        "datum": "1688-10-27",
+        "ort": "Hirzweiler"
+      }
+    },
+    {
+      "kekule_nr": 527,
+      "nachname": "Volz",
+      "vorname": "Anna Katharina",
+      "geburt": {
+        "datum": "1688-08-29",
+        "ort": "Mainzweiler"
+      },
+      "tod": {
+        "datum": "1763-12-29",
+        "ort": "Hirzweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 528,
+      "nachname": "Reinshagen",
+      "vorname": "Johann Andreas",
+      "geburt": {
+        "datum": "1682-03-02",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1764-09-28",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1682-01-06",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 529,
+      "nachname": "Klein",
+      "vorname": "Dorothea Katharina",
+      "geburt": {
+        "datum": "1682-01-06",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1742-03-10",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 530,
+      "nachname": "Bruch",
+      "vorname": "Samuel",
+      "geburt": {
+        "datum": "1685-05-04",
+        "ort": "Saarbrücken"
+      },
+      "tod": {
+        "datum": "1752-01-28",
+        "ort": "Saarbrücken"
+      },
+      "heirat": {
+        "datum": "1715-06-25",
+        "ort": "Saarbrücken"
+      }
+    },
+    {
+      "kekule_nr": 531,
+      "nachname": "Schlosser",
+      "vorname": "Anna Maria",
+      "geburt": {
+        "datum": "1678-11-19",
+        "ort": "Saarbrücken"
+      },
+      "tod": {
+        "datum": "1752-01-23",
+        "ort": "Saarbrücken"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 532,
+      "nachname": "Scherer",
+      "vorname": "Johann Hyronimus",
+      "geburt": {
+        "datum": "1686-09-04",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1746-09-24",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 533,
+      "nachname": "Kunz",
+      "vorname": "Anna Elisabeth",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 534,
+      "nachname": "Schäfer",
+      "vorname": "Lorenz",
+      "geburt": {
+        "datum": "1682-12-06",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1757-07-29",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 535,
+      "nachname": "Leber",
+      "vorname": "Susanne Dorothea",
+      "geburt": null,
+      "tod": {
+        "datum": "1743-01-30",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 536,
+      "nachname": "Einz",
+      "vorname": "Johannes",
+      "geburt": {
+        "datum": "1735-05-08",
+        "ort": "Neunkirchen"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 538,
+      "nachname": "Schäfer",
+      "vorname": "Lorenz",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 539,
+      "nachname": "Leber",
+      "vorname": "Susanne Dorothea",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 576,
+      "nachname": "Schild",
+      "vorname": "Mathies",
+      "geburt": {
+        "datum": null,
+        "ort": "Schorrbach"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 577,
+      "nachname": "Weiß",
+      "vorname": "Ursula",
+      "geburt": null,
+      "tod": {
+        "datum": "1717",
+        "ort": null
+      },
+      "heirat": {
+        "datum": "1707-11-21",
+        "ort": "Schorrbach"
+      }
+    },
+    {
+      "kekule_nr": 578,
+      "nachname": "Graul",
+      "vorname": "Heinrich",
+      "geburt": {
+        "datum": "1684",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1747-01-25",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 579,
+      "nachname": "Schilt",
+      "vorname": "Anna Elisabeth",
+      "geburt": {
+        "datum": "1688",
+        "ort": "Schorrbach"
+      },
+      "tod": {
+        "datum": "1771-02-09",
+        "ort": "Jxheim"
+      },
+      "heirat": {
+        "datum": "1708-10-16",
+        "ort": "Schorrbach"
+      }
+    },
+    {
+      "kekule_nr": 580,
+      "nachname": "Durang",
+      "vorname": "Peter",
+      "geburt": {
+        "datum": "1670",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1745",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 584,
+      "nachname": "Rein",
+      "vorname": "Dietrich",
+      "geburt": null,
+      "tod": {
+        "datum": "1730-11-15",
+        "ort": "St. Johann"
+      },
+      "heirat": {
+        "datum": "1708-1709",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 585,
+      "nachname": "Roch",
+      "vorname": "Anna Sophie",
+      "geburt": null,
+      "tod": {
+        "datum": "1778-09-28",
+        "ort": "St. Johann"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 586,
+      "nachname": "Bour",
+      "vorname": "Jakob",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 592,
+      "nachname": "Früh",
+      "vorname": "Franz",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 594,
+      "nachname": "Groß",
+      "vorname": "Johann Peter",
+      "geburt": {
+        "datum": "1707",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1779-02-04",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1730-03-28",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 595,
+      "nachname": "Schneider",
+      "vorname": "Maria Katharina",
+      "geburt": {
+        "datum": "1698-02-16",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1764-04-01",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 596,
+      "nachname": "Bettinger",
+      "vorname": "Johann Leonhard",
+      "geburt": {
+        "datum": "1711-06-30",
+        "ort": "Fürth"
+      },
+      "tod": {
+        "datum": "1783-06-14",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1733-10-22",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 597,
+      "nachname": "Stamm",
+      "vorname": "Anna Eva",
+      "geburt": {
+        "datum": "1754-04-12",
+        "ort": "N.Linxweiler"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 598,
+      "nachname": "Becker",
+      "vorname": "Hans Peter",
+      "geburt": null,
+      "tod": {
+        "datum": "1766-05-01",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 599,
+      "nachname": "Schmelzer",
+      "vorname": "Anna Maria",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1736",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 604,
+      "nachname": "Kurz",
+      "vorname": "Johann Heinrich",
+      "geburt": {
+        "datum": "1686-11-27",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1758-10-17",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1719-01-17",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 605,
+      "nachname": "Kurz",
+      "vorname": "Anna Maria",
+      "geburt": {
+        "datum": "1698-03-02",
+        "ort": "Oberbexbach"
+      },
+      "tod": {
+        "datum": "1770-04-01",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 606,
+      "nachname": "Fritz",
+      "vorname": "Johann Nickel",
+      "geburt": {
+        "datum": "1694-12-21",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1771-12-01",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1723-05-11",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 607,
+      "nachname": "Leibengut",
+      "vorname": "Anna Barbara",
+      "geburt": {
+        "datum": "1705-10-18",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1764-02-10",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 624,
+      "nachname": "Mühlenbacher",
+      "vorname": "Johann Heinrich",
+      "geburt": {
+        "datum": "1677-03-25",
+        "ort": "Steinweiler"
+      },
+      "tod": {
+        "datum": "1722-05-20",
+        "ort": "Steinbach"
+      },
+      "heirat": {
+        "datum": "1700-05-11",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 625,
+      "nachname": "Krickmann",
+      "vorname": "Maria Elisabetha",
+      "geburt": {
+        "datum": "1674",
+        "ort": "Kindernheim"
+      },
+      "tod": {
+        "datum": "1741-10-04",
+        "ort": "Steinbach"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 626,
+      "nachname": "Kaus",
+      "vorname": "Johann Wilhelm",
+      "geburt": {
+        "datum": "1684",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1730-12-30",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1715-02-19",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 627,
+      "nachname": "Schnautigel",
+      "vorname": "Anna Maria",
+      "geburt": {
+        "datum": "1692",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1771-04-25",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 628,
+      "nachname": "Freckhaus",
+      "vorname": "Johann Martin",
+      "geburt": {
+        "datum": "1669",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1717-06-12",
+        "ort": "Stennweiler"
+      },
+      "heirat": {
+        "datum": "1709-07-30",
+        "ort": "Stennweiler"
+      }
+    },
+    {
+      "kekule_nr": 629,
+      "nachname": "Harig",
+      "vorname": "Maria Margaretha",
+      "geburt": {
+        "datum": "1682-10-28",
+        "ort": "Stennweiler"
+      },
+      "tod": {
+        "datum": "1755-12-03",
+        "ort": "Stennweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 630,
+      "nachname": "Kremp",
+      "vorname": "Johann Nikolaus",
+      "geburt": {
+        "datum": "1685-09-29",
+        "ort": "Exweiler"
+      },
+      "tod": {
+        "datum": "1762-09-08",
+        "ort": "Hirzweiler"
+      },
+      "heirat": {
+        "datum": "1719-12-05",
+        "ort": "Hirzweiler"
+      }
+    },
+    {
+      "kekule_nr": 631,
+      "nachname": "Krämer",
+      "vorname": "Anna Maria",
+      "geburt": {
+        "datum": "1690-12-28",
+        "ort": "Hirzweiler"
+      },
+      "tod": {
+        "datum": "1764-02-03",
+        "ort": "Hirzweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 636,
+      "nachname": "Diesel",
+      "vorname": "Johannes",
+      "geburt": {
+        "datum": "1689",
+        "ort": "Würzbach"
+      },
+      "tod": {
+        "datum": "1745-02-08",
+        "ort": "Neumünster"
+      },
+      "heirat": {
+        "datum": "1719-09-14",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 637,
+      "nachname": "Lind",
+      "vorname": "Maria Katharina",
+      "geburt": {
+        "datum": "1691-01-25",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1771-12-12",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 638,
+      "nachname": "Gräser",
+      "vorname": "Johann Theobald",
+      "geburt": {
+        "datum": "1705-10-20",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1779-02-11",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1729-07-05",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 639,
+      "nachname": "Fröhlig",
+      "vorname": "Susanna Magdalena",
+      "geburt": {
+        "datum": "1699-12-13",
+        "ort": "Kerzenheim"
+      },
+      "tod": {
+        "datum": "1769-11-19",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 640,
+      "nachname": "Neufang",
+      "vorname": "Johann Michel",
+      "geburt": {
+        "datum": "1711-03-10",
+        "ort": "Steinbach"
+      },
+      "tod": {
+        "datum": "1771-04-19",
+        "ort": "Steinbach"
+      },
+      "heirat": {
+        "datum": "1735-09-13",
+        "ort": "Steinbach"
+      }
+    },
+    {
+      "kekule_nr": 641,
+      "nachname": "Beck",
+      "vorname": "Maria Angelika",
+      "geburt": {
+        "datum": "1710-10-06",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1783-06-16",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 642,
+      "nachname": "Werkle",
+      "vorname": "Johann Baltasar",
+      "geburt": {
+        "datum": "1708-07-29",
+        "ort": "Stennweiler"
+      },
+      "tod": {
+        "datum": "1770-11-03",
+        "ort": "Mainzweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 643,
+      "nachname": "Groß",
+      "vorname": "Anna Margarethe",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 652,
+      "nachname": "Bleymehl",
+      "vorname": "Johann Peter",
+      "geburt": {
+        "datum": "1719-12-24",
+        "ort": "Steinbach"
+      },
+      "tod": {
+        "datum": "1783-02-21",
+        "ort": "Steinbach"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 653,
+      "nachname": "Schwingel",
+      "vorname": "Susanne Margarethe",
+      "geburt": {
+        "datum": "1708-12-16",
+        "ort": "Neunkirchen"
+      },
+      "tod": {
+        "datum": "1764-05-20",
+        "ort": "Steinbach"
+      },
+      "heirat": {
+        "datum": "1742-02-01",
+        "ort": "Dörrenbach"
+      }
+    },
+    {
+      "kekule_nr": 656,
+      "nachname": "Eckert",
+      "vorname": "Nikolaus",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 657,
+      "nachname": "Bund",
+      "vorname": "Agnes",
+      "geburt": null,
+      "tod": {
+        "datum": "1754-03-12",
+        "ort": "Dirmingen"
+      },
+      "heirat": {
+        "datum": "1687",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 660,
+      "nachname": "Erhard",
+      "vorname": "Mathias",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 661,
+      "nachname": "Seiler",
+      "vorname": "Sara",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 662,
+      "nachname": "Spaniol",
+      "vorname": "Franz",
+      "geburt": {
+        "datum": "1691",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1776-10-10",
+        "ort": "Schiffweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 663,
+      "nachname": "Hepken",
+      "vorname": "Margarethe",
+      "geburt": null,
+      "tod": {
+        "datum": "1776-10-10",
+        "ort": "Schiffweiler"
+      },
+      "heirat": {
+        "datum": "1691",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 668,
+      "nachname": "Lärcher",
+      "vorname": "Martin",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 669,
+      "nachname": "Wolf",
+      "vorname": "Katharina",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 680,
+      "nachname": "Kunz",
+      "vorname": "Johann Daniel",
+      "geburt": {
+        "datum": "1668",
+        "ort": "Zweibrücken"
+      },
+      "tod": {
+        "datum": "1733-09-04",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1693-07-07",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 681,
+      "nachname": "N",
+      "vorname": "Maria Dorothea",
+      "geburt": {
+        "datum": "1672-05-05",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1732-12-13",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 682,
+      "nachname": "Hild",
+      "vorname": "Johann Jost",
+      "geburt": {
+        "datum": "1683-01-08",
+        "ort": "Maurenbach"
+      },
+      "tod": {
+        "datum": "1755-11-04",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1711-06-07",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 683,
+      "nachname": "Petersdorf",
+      "vorname": "Luise Dorothea",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1711-06-07",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 684,
+      "nachname": "Eichhorn",
+      "vorname": "Johann Nikolaus",
+      "geburt": {
+        "datum": "1675-03-14",
+        "ort": "Ramsen"
+      },
+      "tod": {
+        "datum": "1738-07-05",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1707-01-18",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 685,
+      "nachname": "Kiefer",
+      "vorname": "Julianne Elisabeth",
+      "geburt": {
+        "datum": "1682-09-27",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1746-01-14",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1024,
+      "nachname": "Hoffmann",
+      "vorname": "Georg Fabian",
+      "geburt": {
+        "datum": "1651",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1733-05-27",
+        "ort": "Fürth"
+      },
+      "heirat": {
+        "datum": "1683-09-06",
+        "ort": "Dirmingen"
+      }
+    },
+    {
+      "kekule_nr": 1025,
+      "nachname": "Schneider",
+      "vorname": "Anna Maria",
+      "geburt": {
+        "datum": "1665-02-15",
+        "ort": "Berschweiler"
+      },
+      "tod": {
+        "datum": "1728-05-10",
+        "ort": "Fürth"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1026,
+      "nachname": "Bauer",
+      "vorname": "Hironymus",
+      "geburt": {
+        "datum": "1694-02-16",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1679-11-11",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 1027,
+      "nachname": "Braun",
+      "vorname": "Maria Katharina",
+      "geburt": {
+        "datum": "1658-10-10",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1730-03-04",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1032,
+      "nachname": "Wolfanger",
+      "vorname": "Johannes",
+      "geburt": {
+        "datum": "1651-06-29",
+        "ort": "Wellesweiler"
+      },
+      "tod": {
+        "datum": "1728-10-22",
+        "ort": "Wellesweiler"
+      },
+      "heirat": {
+        "datum": "1673-04-22",
+        "ort": "Wellesweiler"
+      }
+    },
+    {
+      "kekule_nr": 1033,
+      "nachname": "Geyer",
+      "vorname": "Appolonia",
+      "geburt": null,
+      "tod": {
+        "datum": "1717-02-01",
+        "ort": "Wellesweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1034,
+      "nachname": "Stecher",
+      "vorname": "Martin",
+      "geburt": {
+        "datum": "1647-11-03",
+        "ort": "Mötz"
+      },
+      "tod": {
+        "datum": "1697-09-02",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1670-06-16",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 1035,
+      "nachname": "Volz",
+      "vorname": "Margarethe",
+      "geburt": null,
+      "tod": {
+        "datum": "1704-01-20",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1038,
+      "nachname": "wie 1.212",
+      "vorname": "",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1039,
+      "nachname": "Volz",
+      "vorname": "wie 1.213",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1040,
+      "nachname": "Volz",
+      "vorname": "Johannes",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1041,
+      "nachname": "Haßdenwald",
+      "vorname": "Katharina",
+      "geburt": {
+        "datum": "1638-1640",
+        "ort": "Neumünster"
+      },
+      "tod": {
+        "datum": "1691-02-11",
+        "ort": "Mainzweiler"
+      },
+      "heirat": {
+        "datum": "1661-09-03",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 1044,
+      "nachname": "Bager",
+      "vorname": "Johann Jakob",
+      "geburt": null,
+      "tod": {
+        "datum": "1708-01-14",
+        "ort": "Mainzweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1045,
+      "nachname": "Jess",
+      "vorname": "Anna Elisabeth",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1046,
+      "nachname": "Lotz",
+      "vorname": "Johann Heiferich",
+      "geburt": {
+        "datum": "1642-11-17",
+        "ort": "Wachterbach"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1047,
+      "nachname": "Rocker",
+      "vorname": "Maria Katharina",
+      "geburt": {
+        "datum": "zw. 1675-1680",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1746-02-07",
+        "ort": "Niederlinxweil"
+      },
+      "heirat": {
+        "datum": "1688-10-05",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 1048,
+      "nachname": "Lander",
+      "vorname": "Hans Nikolaus",
+      "geburt": {
+        "datum": "1651-11-07",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1726-01-04",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1049,
+      "nachname": "Henrici",
+      "vorname": "Gertrude",
+      "geburt": null,
+      "tod": {
+        "datum": "1713-03-30",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1680-10-26",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 1050,
+      "nachname": "Harig",
+      "vorname": "Hans Magnus",
+      "geburt": {
+        "datum": "1646-12-27",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1709-08-11",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1051,
+      "nachname": "Ulrich",
+      "vorname": "Maria Margaretha",
+      "geburt": null,
+      "tod": {
+        "datum": "1718-01-09",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1676-06-25",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 1052,
+      "nachname": "Schneider",
+      "vorname": "Johann Nikolaus",
+      "geburt": {
+        "datum": "1651-03-04",
+        "ort": "Hirzweiler"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1053,
+      "nachname": "Clemann",
+      "vorname": "Anna Barbara",
+      "geburt": {
+        "datum": "1648",
+        "ort": "Bettingen"
+      },
+      "tod": {
+        "datum": "1717-03-29",
+        "ort": "Hirzweiler"
+      },
+      "heirat": {
+        "datum": "1675-01-05",
+        "ort": "Hirzweiler"
+      }
+    },
+    {
+      "kekule_nr": 1054,
+      "nachname": "Reinshagen",
+      "vorname": "Johann Nikolaus",
+      "geburt": {
+        "datum": "1704-12-28",
+        "ort": "Ottweiler"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1057,
+      "nachname": "Geiß",
+      "vorname": "Maria",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1679-05-11",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 1058,
+      "nachname": "Klein",
+      "vorname": "Johann Adam",
+      "geburt": {
+        "datum": "1658-02-02",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1716-04-07",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1059,
+      "nachname": "Sauer",
+      "vorname": "Anna Margaretha",
+      "geburt": {
+        "datum": "1659-01-09",
+        "ort": "Niederhofen"
+      },
+      "tod": {
+        "datum": "1730-12-17",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1680-02-24",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 1060,
+      "nachname": "Bruch",
+      "vorname": "Samuel",
+      "geburt": {
+        "datum": "1627-06-10",
+        "ort": "Saarbrücken"
+      },
+      "tod": {
+        "datum": "1694-02-17",
+        "ort": "Saarbrücken"
+      },
+      "heirat": {
+        "datum": "1671-03-07",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 1061,
+      "nachname": "Dieter",
+      "vorname": "Maria Elisabeth",
+      "geburt": {
+        "datum": "1642",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1709-01-14",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1062,
+      "nachname": "Schlosser",
+      "vorname": "Hans Jakob",
+      "geburt": {
+        "datum": "1641-12-12",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1720-02-23",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1063,
+      "nachname": "Nieser",
+      "vorname": "Catharina",
+      "geburt": {
+        "datum": "1649",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1730-01-12",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1064,
+      "nachname": "Scherer",
+      "vorname": "Johannes",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1065,
+      "nachname": "Kiefer",
+      "vorname": "Maria Sophia",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1066,
+      "nachname": "Kunz",
+      "vorname": "Daniel",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1068,
+      "nachname": "Schäfer",
+      "vorname": "Peter",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1676",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 1069,
+      "nachname": "Rau",
+      "vorname": "Anna Barbara",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1070,
+      "nachname": "Leber",
+      "vorname": "Mathias",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1152,
+      "nachname": "Schild",
+      "vorname": "Johann Heinrich",
+      "geburt": {
+        "datum": "1641-06-02",
+        "ort": "Buchsweiler"
+      },
+      "tod": {
+        "datum": "1699",
+        "ort": "Schorrbach"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1153,
+      "nachname": "Ostertag",
+      "vorname": "Anna Maria",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1662-07-24",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 1154,
+      "nachname": "Weiss",
+      "vorname": "Johann Jakob",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1156,
+      "nachname": "Graul",
+      "vorname": "Johann Christoph",
+      "geburt": {
+        "datum": "1661-09-29",
+        "ort": "Zweibrücken"
+      },
+      "tod": {
+        "datum": "1696-03-01",
+        "ort": "Bubenhausen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1157,
+      "nachname": "Löwenstein",
+      "vorname": "Anna Barbara",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "vor 1684",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 1168,
+      "nachname": "Rein",
+      "vorname": "Claudius",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1169,
+      "nachname": "N",
+      "vorname": "Marion",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1703-06-07",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 1188,
+      "nachname": "Groß",
+      "vorname": "Johann Balthasar",
+      "geburt": {
+        "datum": "1662-10-09",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1739-01-03",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1189,
+      "nachname": "Ulrich",
+      "vorname": "Anna Katharina",
+      "geburt": {
+        "datum": "1675-01-19",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1745-01-04",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1703-06-07",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 1190,
+      "nachname": "Schneider",
+      "vorname": "Johann Nickel",
+      "geburt": {
+        "datum": "1655",
+        "ort": "Berschweiler"
+      },
+      "tod": {
+        "datum": "1740-07-11",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1191,
+      "nachname": "Braun",
+      "vorname": "Katharina",
+      "geburt": {
+        "datum": "1658-10-10",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1730-03-04",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1695-04-05",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 1192,
+      "nachname": "Bettinger",
+      "vorname": "Johann Friedrich",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1728",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 1193,
+      "nachname": "Berzel",
+      "vorname": "Maria Margaretha",
+      "geburt": {
+        "datum": "1677",
+        "ort": "Ems"
+      },
+      "tod": {
+        "datum": "1748-12-18",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1700-07-27",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 1194,
+      "nachname": "Stamm",
+      "vorname": "Philipp",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1208,
+      "nachname": "Kurz",
+      "vorname": "Velten",
+      "geburt": {
+        "datum": "1644-06-16",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1721-06-17",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1209,
+      "nachname": "Geyer",
+      "vorname": "Maria Magdalena",
+      "geburt": {
+        "datum": "1648",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1720-02-12",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1672-04-09",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 1212,
+      "nachname": "Fritz",
+      "vorname": "Hans Jakob",
+      "geburt": {
+        "datum": "1662-08-13",
+        "ort": "Herrensulzbach"
+      },
+      "tod": {
+        "datum": "1735-02-27",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1213,
+      "nachname": "Henrici",
+      "vorname": "Maria Barbara",
+      "geburt": {
+        "datum": "1665-11-16",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1722-01-19",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1687-09-09",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 1214,
+      "nachname": "Leibengut",
+      "vorname": "Johann Jakob",
+      "geburt": {
+        "datum": "1679-01-15",
+        "ort": "Saanen"
+      },
+      "tod": {
+        "datum": "1744-02-22",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1215,
+      "nachname": "Kurz",
+      "vorname": "Anna Maria",
+      "geburt": {
+        "datum": "1680-05-14",
+        "ort": "Rosentalerhof"
+      },
+      "tod": {
+        "datum": "1730-05-30",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1704-06-24",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 1248,
+      "nachname": "Mühlenbacher",
+      "vorname": "Johannes",
+      "geburt": {
+        "datum": "1678-01-13",
+        "ort": "Stennweiler"
+      },
+      "tod": {
+        "datum": "1728-12-10",
+        "ort": "Stennweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1249,
+      "nachname": "Holzer",
+      "vorname": "Elisabeth",
+      "geburt": {
+        "datum": "1655",
+        "ort": "Stennweiler"
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1674-03-17",
+        "ort": "Stennweiler"
+      }
+    },
+    {
+      "kekule_nr": 1250,
+      "nachname": "Krickmann",
+      "vorname": "Heinrich",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": null,
+        "ort": "Kindenheim"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1254,
+      "nachname": "Schnautigel",
+      "vorname": "Johannes Jakob",
+      "geburt": {
+        "datum": "1665",
+        "ort": "Ingenheim"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1255,
+      "nachname": "Gläserin",
+      "vorname": "Katharina",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": null,
+        "ort": null
+      },
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 1258,
+      "nachname": "Harig",
+      "vorname": "Hans Johannes Nikolaus",
+      "geburt": null,
+      "tod": {
+        "datum": "1706-03-20",
+        "ort": "Stennweiler"
+      },
+      "heirat": {
+        "datum": "1664-11-22",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 1259,
+      "nachname": "Mühlenbacher",
+      "vorname": "Anna Elisabeth",
+      "geburt": {
+        "datum": "1704",
+        "ort": null
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1260,
+      "nachname": "Kremp",
+      "vorname": "Johann Nikolaus",
+      "geburt": {
+        "datum": "1664-12-08",
+        "ort": "Herrensulzbach"
+      },
+      "tod": {
+        "datum": "1750-07-16",
+        "ort": "Hirzweiler"
+      },
+      "heirat": {
+        "datum": "1684",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 1261,
+      "nachname": "Rausch",
+      "vorname": "Anna Margarethe",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1262,
+      "nachname": "Krämer",
+      "vorname": "Hans Mathias",
+      "geburt": {
+        "datum": "1647",
+        "ort": "Hirzweiler"
+      },
+      "tod": {
+        "datum": "1723-03-22",
+        "ort": "Hirzweiler"
+      },
+      "heirat": {
+        "datum": "1675-08-03",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 1263,
+      "nachname": "Kirchhock",
+      "vorname": "Eva",
+      "geburt": {
+        "datum": "1655-03-08",
+        "ort": "Homburg"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1272,
+      "nachname": "Diesel",
+      "vorname": "Johannes",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1273,
+      "nachname": "Krämer",
+      "vorname": "Katharina",
+      "geburt": {
+        "datum": "1689",
+        "ort": "Weitsberg"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1274,
+      "nachname": "Lind",
+      "vorname": "Ludwig",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1276,
+      "nachname": "Gräser",
+      "vorname": "Johann Bernhard",
+      "geburt": {
+        "datum": "1671-12-10",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1752-09-29",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1698-11-08",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 1277,
+      "nachname": "Jung",
+      "vorname": "Anna Maria Margaretha",
+      "geburt": {
+        "datum": "1676-04-07",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1728-07-04",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1278,
+      "nachname": "Fröhlig",
+      "vorname": "Ludwig",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1279,
+      "nachname": "Veit",
+      "vorname": "Anna Katharina",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1280,
+      "nachname": "Neufang",
+      "vorname": "Johann Martin",
+      "geburt": {
+        "datum": "1686-05-03",
+        "ort": "Steinbach"
+      },
+      "tod": {
+        "datum": "1755-01-20",
+        "ort": "Steinbach"
+      },
+      "heirat": {
+        "datum": "1708-08-28",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 1281,
+      "nachname": "Laferre",
+      "vorname": "Anna Barbara",
+      "geburt": {
+        "datum": "1688",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1763-06-17",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1282,
+      "nachname": "Beck",
+      "vorname": "Johann Adam",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1284,
+      "nachname": "Werkle",
+      "vorname": "Johann Valentin",
+      "geburt": {
+        "datum": "1676-09-12",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1735-04-08",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1285,
+      "nachname": "Mays",
+      "vorname": "Maria Sybilla",
+      "geburt": {
+        "datum": null,
+        "ort": "Stennweiler"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1304,
+      "nachname": "Bleymehl",
+      "vorname": "Johann Anton",
+      "geburt": {
+        "datum": "1685",
+        "ort": "Steinbach"
+      },
+      "tod": {
+        "datum": "1733-01-13",
+        "ort": "Steinbach"
+      },
+      "heirat": {
+        "datum": "1708-02-24",
+        "ort": "Steinbach"
+      }
+    },
+    {
+      "kekule_nr": 1305,
+      "nachname": "Linxweiler",
+      "vorname": "Anna Maria",
+      "geburt": {
+        "datum": "1684-06-25",
+        "ort": "Fürth"
+      },
+      "tod": {
+        "datum": "1762-01-19",
+        "ort": "Steinbach"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1306,
+      "nachname": "Schwingel",
+      "vorname": "Nikolaus",
+      "geburt": {
+        "datum": "1667-12-12",
+        "ort": "Remmesweiler"
+      },
+      "tod": {
+        "datum": "1713-05-31",
+        "ort": "Neunkirchen"
+      },
+      "heirat": {
+        "datum": "1691-07-17",
+        "ort": "Neunkirchen"
+      }
+    },
+    {
+      "kekule_nr": 1307,
+      "nachname": "Henrici",
+      "vorname": "Catharina",
+      "geburt": {
+        "datum": "1671-01-19",
+        "ort": "Neunkirchen"
+      },
+      "tod": {
+        "datum": "1720-10-20",
+        "ort": "Neunkirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1360,
+      "nachname": "Kunz",
+      "vorname": "Friedrich",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1361,
+      "nachname": "Hager",
+      "vorname": "Anna Maria",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1364,
+      "nachname": "N",
+      "vorname": "Johann Konrad",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1365,
+      "nachname": "Hild",
+      "vorname": "Magdalena",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1366,
+      "nachname": "Petersdorf",
+      "vorname": "Johann Ludwig",
+      "geburt": {
+        "datum": "1670",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1736-07-03",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1692-06-17",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 1367,
+      "nachname": "Jung",
+      "vorname": "Anna Dorothea",
+      "geburt": {
+        "datum": "1671-05-14",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1713-10-08",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1370,
+      "nachname": "Kiefer",
+      "vorname": "Johannes",
+      "geburt": {
+        "datum": "1657-11-08",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1729-05-15",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 1371,
+      "nachname": "N",
+      "vorname": "Anna Barbara",
+      "geburt": {
+        "datum": "1657",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1714-10-11",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2050,
+      "nachname": "Schneider",
+      "vorname": "Trenz",
+      "geburt": null,
+      "tod": {
+        "datum": "1700-12-29",
+        "ort": "Berschweiler"
+      },
+      "heirat": {
+        "datum": "1655-12-04",
+        "ort": "Berschweiler"
+      }
+    },
+    {
+      "kekule_nr": 2051,
+      "nachname": "Stoer",
+      "vorname": "Anna",
+      "geburt": null,
+      "tod": {
+        "datum": "1715",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2052,
+      "nachname": "Bauer",
+      "vorname": "Michael",
+      "geburt": null,
+      "tod": {
+        "datum": "1691-12-06",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2053,
+      "nachname": "N",
+      "vorname": "Maria Klara",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2054,
+      "nachname": "Braun",
+      "vorname": "Dietrich",
+      "geburt": {
+        "datum": "1628",
+        "ort": null
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1700-06-09",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 2055,
+      "nachname": "Lander",
+      "vorname": "Ottilie",
+      "geburt": {
+        "datum": "1685",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1685-02-11",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2064,
+      "nachname": "Wolfanger",
+      "vorname": "Johannes",
+      "geburt": null,
+      "tod": {
+        "datum": "1667-05-28",
+        "ort": "Wellesweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2065,
+      "nachname": "N",
+      "vorname": "Anna Katharina",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1683-01-05",
+        "ort": "Wellesweiler"
+      }
+    },
+    {
+      "kekule_nr": 2066,
+      "nachname": "Geyer",
+      "vorname": "Hans Wolfgang",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2068,
+      "nachname": "Stecher",
+      "vorname": "Hans",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": null,
+        "ort": "Mötz"
+      }
+    },
+    {
+      "kekule_nr": 2069,
+      "nachname": "Feger",
+      "vorname": "Maria",
+      "geburt": null,
+      "tod": {
+        "datum": null,
+        "ort": "Mötz"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2070,
+      "nachname": "Volz",
+      "vorname": "Johann Jost",
+      "geburt": {
+        "datum": "1617",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1693-12-01",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2071,
+      "nachname": "N",
+      "vorname": "N",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2080,
+      "nachname": "Volz",
+      "vorname": "Hans Jakob",
+      "geburt": {
+        "datum": "1608",
+        "ort": null
+      },
+      "tod": {
+        "datum": "vor 1662",
+        "ort": null
+      },
+      "heirat": {
+        "datum": "1676-02-21",
+        "ort": "Neumünster"
+      }
+    },
+    {
+      "kekule_nr": 2081,
+      "nachname": "Weber",
+      "vorname": "Appolonia",
+      "geburt": null,
+      "tod": {
+        "datum": "1649-12-13",
+        "ort": "Neumünster"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2082,
+      "nachname": "Haßdenwald",
+      "vorname": "Nickel Christian",
+      "geburt": null,
+      "tod": {
+        "datum": null,
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2083,
+      "nachname": "N",
+      "vorname": "Engel",
+      "geburt": null,
+      "tod": {
+        "datum": null,
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2088,
+      "nachname": "Bager",
+      "vorname": "Georg",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2092,
+      "nachname": "Lotz",
+      "vorname": "Burghard",
+      "geburt": {
+        "datum": "1613-06-13",
+        "ort": "Marburg"
+      },
+      "tod": {
+        "datum": "1676-11-11",
+        "ort": "Flonheim"
+      },
+      "heirat": {
+        "datum": "1641-05-10",
+        "ort": "Marburg"
+      }
+    },
+    {
+      "kekule_nr": 2093,
+      "nachname": "Weinreich",
+      "vorname": "Katharina",
+      "geburt": null,
+      "tod": {
+        "datum": "1682-02-01",
+        "ort": "Flonheim"
+      },
+      "heirat": {
+        "datum": null,
+        "ort": "Herbstein"
+      }
+    },
+    {
+      "kekule_nr": 2094,
+      "nachname": "Rocker",
+      "vorname": "Philipp Hartmann",
+      "geburt": {
+        "datum": "1649",
+        "ort": "Hüffelsheim"
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1710-02-06",
+        "ort": "Bornheim"
+      }
+    },
+    {
+      "kekule_nr": 2095,
+      "nachname": "N",
+      "vorname": "N",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2096,
+      "nachname": "Lander",
+      "vorname": "Hans Michel",
+      "geburt": {
+        "datum": "1677-02-13",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1651-02-01",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2097,
+      "nachname": "Hell",
+      "vorname": "Anna Gertrude",
+      "geburt": null,
+      "tod": {
+        "datum": "1690-12-02",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2098,
+      "nachname": "Henrici",
+      "vorname": "Jean",
+      "geburt": null,
+      "tod": {
+        "datum": "1697-12-07",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2099,
+      "nachname": "N",
+      "vorname": "Anna Appolonia",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2100,
+      "nachname": "Harig",
+      "vorname": "Nikolaus",
+      "geburt": null,
+      "tod": {
+        "datum": "1681-04-25",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1602",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 2101,
+      "nachname": "N",
+      "vorname": "Eva",
+      "geburt": null,
+      "tod": {
+        "datum": "1682-03-13",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2102,
+      "nachname": "Ulrich",
+      "vorname": "Hans",
+      "geburt": null,
+      "tod": {
+        "datum": "vor 1666",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2104,
+      "nachname": "Schneider",
+      "vorname": "Nikolaus",
+      "geburt": null,
+      "tod": {
+        "datum": "1674-03-17",
+        "ort": "Hirzweiler"
+      },
+      "heirat": {
+        "datum": "1647-07-06",
+        "ort": "Hirzweiler"
+      }
+    },
+    {
+      "kekule_nr": 2105,
+      "nachname": "Sonneck",
+      "vorname": "Elisabeth",
+      "geburt": null,
+      "tod": {
+        "datum": "1663-10-11",
+        "ort": "Hirzweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2112,
+      "nachname": "Reinshagen",
+      "vorname": "Johann Nikolaus",
+      "geburt": null,
+      "tod": {
+        "datum": "1646-12-27",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2113,
+      "nachname": "N",
+      "vorname": "Barbara",
+      "geburt": null,
+      "tod": {
+        "datum": "1679-04-23",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2116,
+      "nachname": "Klein",
+      "vorname": "Stoffel",
+      "geburt": null,
+      "tod": {
+        "datum": "1679-09-04",
+        "ort": "Neunkirchen"
+      },
+      "heirat": {
+        "datum": "1644-11-24",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 2117,
+      "nachname": "Schley",
+      "vorname": "Eva",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2118,
+      "nachname": "Sauer",
+      "vorname": "Hans Jakob",
+      "geburt": null,
+      "tod": {
+        "datum": "1689-02-21",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1648-08-25",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 2119,
+      "nachname": "Erborn",
+      "vorname": "Anna Maria",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": "1680-05-10",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2120,
+      "nachname": "Bruch",
+      "vorname": "Samuel",
+      "geburt": {
+        "datum": "1595",
+        "ort": "Saarbrücken"
+      },
+      "tod": {
+        "datum": "1664-07-07",
+        "ort": "Saarbrücken"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2121,
+      "nachname": "Hohenstein",
+      "vorname": "Anna Katharina",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": "1682-07-27",
+        "ort": "Saarbrücken"
+      },
+      "heirat": {
+        "datum": "1623",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 2122,
+      "nachname": "Dieter",
+      "vorname": "",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2123,
+      "nachname": "Killburger",
+      "vorname": "",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2126,
+      "nachname": "Nieser",
+      "vorname": "Ludwig",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": "1676-12-11",
+        "ort": null
+      },
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 2127,
+      "nachname": "N",
+      "vorname": "Margarethe Julianne",
+      "geburt": {
+        "datum": "1624",
+        "ort": "Büschfeld"
+      },
+      "tod": {
+        "datum": "1708-12-04",
+        "ort": null
+      },
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 2138,
+      "nachname": "Rau",
+      "vorname": "Andreas",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2304,
+      "nachname": "Schild",
+      "vorname": "Hans",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": "1646-10-19",
+        "ort": "Lichtenberg"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2305,
+      "nachname": "Ostertag",
+      "vorname": "Margaretha",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": null,
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 2306,
+      "nachname": "Ostertag",
+      "vorname": "M",
+      "geburt": null,
+      "tod": {
+        "datum": null,
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2312,
+      "nachname": "Graul",
+      "vorname": "Jakob",
+      "geburt": {
+        "datum": "1587",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1673-02-17",
+        "ort": "Jxheim"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2376,
+      "nachname": "Gross",
+      "vorname": "Hans",
+      "geburt": {
+        "datum": "1623",
+        "ort": "Remmesweiler"
+      },
+      "tod": {
+        "datum": "1713-10-19",
+        "ort": null
+      },
+      "heirat": {
+        "datum": "1653-02-02",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 2377,
+      "nachname": "Bollmann",
+      "vorname": "Magdalena",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": null,
+        "ort": null
+      },
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 2378,
+      "nachname": "Ulrich",
+      "vorname": "Peter",
+      "geburt": {
+        "datum": "1639",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1710-07-16",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2379,
+      "nachname": "Zimmer",
+      "vorname": "Anna Elisabeth",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": "1715-05-25",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1673-04-01",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 2380,
+      "nachname": "Schneider",
+      "vorname": "Trenz",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2381,
+      "nachname": "Stoer",
+      "vorname": "Anna",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2382,
+      "nachname": "Braun",
+      "vorname": "Dietrich",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2384,
+      "nachname": "Bettinger",
+      "vorname": "Nikolaus Simon",
+      "geburt": {
+        "datum": "1644",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1705-05-26",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2385,
+      "nachname": "N",
+      "vorname": "Elisabeth",
+      "geburt": {
+        "datum": "1643",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1705-08-26",
+        "ort": null
+      },
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 2386,
+      "nachname": "Berzel",
+      "vorname": "Johannes",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": "1694-02-19",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2387,
+      "nachname": "Flensberger",
+      "vorname": "Anna",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 2416,
+      "nachname": "Kurz",
+      "vorname": "Hans Michel",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": "1650-12-19",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2417,
+      "nachname": "N",
+      "vorname": "Margarethe",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 2424,
+      "nachname": "Fritz",
+      "vorname": "Hans Andreas",
+      "geburt": {
+        "datum": "1625",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1711-02-11",
+        "ort": "Kirrweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2425,
+      "nachname": "Opp",
+      "vorname": "Barbara",
+      "geburt": {
+        "datum": "1651-02-13",
+        "ort": "Kirrweiler"
+      },
+      "tod": {
+        "datum": "1703-08-15",
+        "ort": "Kirrweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2426,
+      "nachname": "Henrici",
+      "vorname": "Jean",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": "1697-12-17",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 2427,
+      "nachname": "N",
+      "vorname": "Anna Appolonia",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": "1681-04-25",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2430,
+      "nachname": "Kurz",
+      "vorname": "Hans Nickel",
+      "geburt": {
+        "datum": "1644-11-10",
+        "ort": "Wiebelskirchen"
+      },
+      "tod": {
+        "datum": "1690-04-29",
+        "ort": "Oberbexbach"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2431,
+      "nachname": "N",
+      "vorname": "Anna Barbara",
+      "geburt": null,
+      "tod": {
+        "datum": "1685-09-07",
+        "ort": "Oberbexbach"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2496,
+      "nachname": "Mühlenbacher",
+      "vorname": "Hans",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1673-12-14",
+        "ort": "Stennweiler"
+      }
+    },
+    {
+      "kekule_nr": 2497,
+      "nachname": "N",
+      "vorname": "Margaretha",
+      "geburt": null,
+      "tod": {
+        "datum": "1673-04-10",
+        "ort": "Stennweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2508,
+      "nachname": "Schnautigel",
+      "vorname": "Cornelius",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2510,
+      "nachname": "Gelasser",
+      "vorname": "Johann",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2521,
+      "nachname": "Schuh",
+      "vorname": "Lucia",
+      "geburt": null,
+      "tod": {
+        "datum": "1699-11-03",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2522,
+      "nachname": "Rausch",
+      "vorname": "Mathies",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1689-01-21",
+        "ort": "Hirzweiler"
+      }
+    },
+    {
+      "kekule_nr": 2523,
+      "nachname": "N",
+      "vorname": "Else",
+      "geburt": null,
+      "tod": {
+        "datum": "1677-01-24",
+        "ort": "Hirzweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2524,
+      "nachname": "Krämer",
+      "vorname": "Johannes",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2525,
+      "nachname": "Schäfer",
+      "vorname": "Angelika",
+      "geburt": null,
+      "tod": {
+        "datum": "1692-11-05",
+        "ort": "Hirzweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2526,
+      "nachname": "Kirchhock",
+      "vorname": "Michael",
+      "geburt": null,
+      "tod": {
+        "datum": "1687-04-15",
+        "ort": "Oberbexbach"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2527,
+      "nachname": "N",
+      "vorname": "Amalie",
+      "geburt": null,
+      "tod": {
+        "datum": "1677-12-24",
+        "ort": "Homburg"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2552,
+      "nachname": "Gräser",
+      "vorname": "Johann Jost",
+      "geburt": {
+        "datum": "1639",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1715-04-20",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1668-10-13",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 2553,
+      "nachname": "Gilson",
+      "vorname": "Margarethe Katharina",
+      "geburt": {
+        "datum": "1648",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1715-01-13",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2554,
+      "nachname": "Jung",
+      "vorname": "Theobald",
+      "geburt": {
+        "datum": "1647-04-04",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1677-04-27",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1668-06-16",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 2555,
+      "nachname": "Schellenberger",
+      "vorname": "Anna Margaretha",
+      "geburt": {
+        "datum": "1647-12-05",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1705-02-11",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2560,
+      "nachname": "Neufang",
+      "vorname": "Magnus",
+      "geburt": {
+        "datum": "1655-09-24",
+        "ort": "Steinbach"
+      },
+      "tod": {
+        "datum": "1730-02-12",
+        "ort": "Wiebelskirchen"
+      },
+      "heirat": {
+        "datum": "1678-11-12",
+        "ort": "Wiebelskirchen"
+      }
+    },
+    {
+      "kekule_nr": 2561,
+      "nachname": "Müller",
+      "vorname": "Barbara",
+      "geburt": {
+        "datum": "1658",
+        "ort": "Blumenthal"
+      },
+      "tod": {
+        "datum": "1729-07-09",
+        "ort": "Steinbach"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2562,
+      "nachname": "Laferré",
+      "vorname": "Johann Valentin",
+      "geburt": {
+        "datum": "1666-03-05",
+        "ort": "Steinbach"
+      },
+      "tod": null,
+      "heirat": {
+        "datum": null,
+        "ort": "Steinbach"
+      }
+    },
+    {
+      "kekule_nr": 2563,
+      "nachname": "Klein",
+      "vorname": "Maria Angelika",
+      "geburt": {
+        "datum": null,
+        "ort": "O.Linxweil"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2568,
+      "nachname": "Werkle",
+      "vorname": "Lorenz",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1712",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 2569,
+      "nachname": "Wagner",
+      "vorname": "N",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1668",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 2608,
+      "nachname": "Bleymehl",
+      "vorname": "Hans Nikolaus",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1674-01-13",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 2609,
+      "nachname": "Wirz",
+      "vorname": "Anna Appolonia",
+      "geburt": {
+        "datum": "1649",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1714-10-25",
+        "ort": "Steinbach"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2610,
+      "nachname": "Linxweiler",
+      "vorname": "Hans Adam",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1690",
+        "ort": "Fürth"
+      }
+    },
+    {
+      "kekule_nr": 2611,
+      "nachname": "Laferré",
+      "vorname": "Eva",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1690",
+        "ort": "Fürth"
+      }
+    },
+    {
+      "kekule_nr": 2612,
+      "nachname": "Schwingel",
+      "vorname": "Michael",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2613,
+      "nachname": "Fritz",
+      "vorname": "Anna",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": null,
+        "ort": "Schiffweiler"
+      }
+    },
+    {
+      "kekule_nr": 2614,
+      "nachname": "Henrici",
+      "vorname": "Paulus",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2734,
+      "nachname": "Jung",
+      "vorname": "Theobald",
+      "geburt": {
+        "datum": "1647-04-04",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1677-04-27",
+        "ort": "Ottweiler"
+      },
+      "heirat": {
+        "datum": "1668-06-16",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 2735,
+      "nachname": "Schellenberger",
+      "vorname": "Anna Margarethe",
+      "geburt": {
+        "datum": "1647-12-05",
+        "ort": "Ottweiler"
+      },
+      "tod": {
+        "datum": "1705-02-11",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4102,
+      "nachname": "Stoer",
+      "vorname": "Peter",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4108,
+      "nachname": "Braun",
+      "vorname": "Peter",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1615-07-14",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 4109,
+      "nachname": "N",
+      "vorname": "Brigitte",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4110,
+      "nachname": "Lander",
+      "vorname": "Remigius",
+      "geburt": null,
+      "tod": {
+        "datum": "1644",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4160,
+      "nachname": "Volz",
+      "vorname": "Johannes",
+      "geburt": null,
+      "tod": {
+        "datum": "vor 1618",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4161,
+      "nachname": "Wolf",
+      "vorname": "Sine",
+      "geburt": {
+        "datum": "1621-02-19",
+        "ort": "Neumünster"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2610,
+      "nachname": "Linxweiler",
+      "vorname": "Hans Adam",
+      "geburt": null,
+      "tod": {
+        "datum": null,
+        "ort": null
+      },
+      "heirat": {
+        "datum": "1690",
+        "ort": "Fürth"
+      }
+    },
+    {
+      "kekule_nr": 2611,
+      "nachname": "Laferré",
+      "vorname": "Eva",
+      "geburt": null,
+      "tod": {
+        "datum": null,
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2612,
+      "nachname": "Schwingel",
+      "vorname": "Michael",
+      "geburt": null,
+      "tod": {
+        "datum": null,
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2613,
+      "nachname": "Fritz",
+      "vorname": "Anna",
+      "geburt": null,
+      "tod": {
+        "datum": null,
+        "ort": "Schiffweile"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2614,
+      "nachname": "Henrici",
+      "vorname": "Paulus (siehe auch 4.852)",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2615,
+      "nachname": "Velox",
+      "vorname": "Barbara",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2740,
+      "nachname": "Kiefer",
+      "vorname": "Johann",
+      "geburt": null,
+      "tod": {
+        "datum": "1660-03-22",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 2741,
+      "nachname": "N",
+      "vorname": "Anna",
+      "geburt": null,
+      "tod": {
+        "datum": "1687-09-05",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4102,
+      "nachname": "Stoer",
+      "vorname": "Peter",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4108,
+      "nachname": "Braun",
+      "vorname": "Peter",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1615-07-14",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 4109,
+      "nachname": "N",
+      "vorname": "Brigitte",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4110,
+      "nachname": "Lander",
+      "vorname": "Remigius",
+      "geburt": null,
+      "tod": {
+        "datum": "1644",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4160,
+      "nachname": "Volz",
+      "vorname": "Johannes",
+      "geburt": null,
+      "tod": {
+        "datum": "vor 1618",
+        "ort": "Neumünster"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4161,
+      "nachname": "Wolf",
+      "vorname": "Sine",
+      "geburt": null,
+      "tod": {
+        "datum": "1621-02-19",
+        "ort": "Neumünster"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4164,
+      "nachname": "Haßdenwald",
+      "vorname": "Jakob",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4184,
+      "nachname": "Lotz",
+      "vorname": "Henrich",
+      "geburt": {
+        "datum": "1570",
+        "ort": "Wehrda"
+      },
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4185,
+      "nachname": "Rode",
+      "vorname": "Elisabeth",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "vor 1595",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 4186,
+      "nachname": "Weinreich",
+      "vorname": "Kaspar",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4188,
+      "nachname": "Rocker",
+      "vorname": "Johann Philipp",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4192,
+      "nachname": "Lander",
+      "vorname": "Hermann",
+      "geburt": null,
+      "tod": {
+        "datum": "vor 1651",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4194,
+      "nachname": "Hell",
+      "vorname": "Lampert",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4196,
+      "nachname": "Henrici",
+      "vorname": "Paulus",
+      "geburt": {
+        "datum": "vor 1598",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1678-02-01",
+        "ort": "Neunkirchen"
+      },
+      "heirat": {
+        "datum": "1657-04-07",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 4197,
+      "nachname": "N",
+      "vorname": "Katharina",
+      "geburt": null,
+      "tod": {
+        "datum": "1683-01-16",
+        "ort": "Neunkirchen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4208,
+      "nachname": "Schneider",
+      "vorname": "Heinrich",
+      "geburt": null,
+      "tod": {
+        "datum": "etwa 1620",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4210,
+      "nachname": "Sonneck",
+      "vorname": "Jakob",
+      "geburt": null,
+      "tod": {
+        "datum": "1647-08-09",
+        "ort": "Hirzweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4211,
+      "nachname": "N",
+      "vorname": "Eva",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4224,
+      "nachname": "Reinshagen",
+      "vorname": "Peter",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4234,
+      "nachname": "Schley",
+      "vorname": "Hans",
+      "geburt": null,
+      "tod": {
+        "datum": "vor 1634",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4235,
+      "nachname": "Bart",
+      "vorname": "Ottilie",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4236,
+      "nachname": "Sauer",
+      "vorname": "Hans",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4238,
+      "nachname": "Erborn",
+      "vorname": "Mathias",
+      "geburt": null,
+      "tod": {
+        "datum": "1659-03-12",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4239,
+      "nachname": "N",
+      "vorname": "Anna Maria",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4240,
+      "nachname": "Bruch",
+      "vorname": "Hans Thomas",
+      "geburt": null,
+      "tod": {
+        "datum": "1560",
+        "ort": null
+      },
+      "heirat": {
+        "datum": null,
+        "ort": "Achtelsbach"
+      }
+    },
+    {
+      "kekule_nr": 4241,
+      "nachname": "N",
+      "vorname": "Margarethe",
+      "geburt": null,
+      "tod": {
+        "datum": "1627",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4242,
+      "nachname": "Hohenstein",
+      "vorname": "Martin",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4243,
+      "nachname": "Burgundisch",
+      "vorname": "Katharina",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 4752,
+      "nachname": "Groß",
+      "vorname": "Andreas",
+      "geburt": null,
+      "tod": {
+        "datum": "vor 1652",
+        "ort": "Remmesweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4754,
+      "nachname": "Bollmann",
+      "vorname": "Joachim",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4758,
+      "nachname": "Zimmer",
+      "vorname": "Johannes",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4760,
+      "nachname": "Schneider",
+      "vorname": "Andreas",
+      "geburt": null,
+      "tod": {
+        "datum": "vor 1652",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4768,
+      "nachname": "Bettinger",
+      "vorname": "Nikolaus",
+      "geburt": null,
+      "tod": {
+        "datum": "1699-12-25",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4769,
+      "nachname": "N",
+      "vorname": "Elisabeth",
+      "geburt": {
+        "datum": "1627",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1701-05-16",
+        "ort": "Fürth"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4850,
+      "nachname": "Opp",
+      "vorname": "Johannes",
+      "geburt": null,
+      "tod": {
+        "datum": "vor 1651",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4852,
+      "nachname": "Henrici",
+      "vorname": "N",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 4853,
+      "nachname": "N",
+      "vorname": "N",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 5048,
+      "nachname": "Krämer",
+      "vorname": "N",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 5049,
+      "nachname": "Düringer",
+      "vorname": "Appolonia",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 5050,
+      "nachname": "Schäfer",
+      "vorname": "Hans Georg",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 5104,
+      "nachname": "Gräser",
+      "vorname": "Johann Nickel",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 5105,
+      "nachname": "Schwallinger",
+      "vorname": "Anna Katharina",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 5108,
+      "nachname": "Jung",
+      "vorname": "Theobald",
+      "geburt": null,
+      "tod": {
+        "datum": "1680-05-18",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 5109,
+      "nachname": "Keller",
+      "vorname": "Anna Magdalena",
+      "geburt": null,
+      "tod": {
+        "datum": "1668-05-10",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 5110,
+      "nachname": "Schellenberger",
+      "vorname": "Johann Magnus",
+      "geburt": null,
+      "tod": {
+        "datum": "1684-01-04",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 5111,
+      "nachname": "Agner",
+      "vorname": "Anna",
+      "geburt": null,
+      "tod": {
+        "datum": "1685-01-18",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 5120,
+      "nachname": "Neufang",
+      "vorname": "Ruppert",
+      "geburt": null,
+      "tod": {
+        "datum": "1683-02-21",
+        "ort": "Steinbach"
+      },
+      "heirat": {
+        "datum": "1651",
+        "ort": "Steinbach"
+      }
+    },
+    {
+      "kekule_nr": 5121,
+      "nachname": "Unverhofft",
+      "vorname": "Agnes Sara",
+      "geburt": null,
+      "tod": {
+        "datum": "1701-09-11",
+        "ort": "Steinbach"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 5122,
+      "nachname": "Müller",
+      "vorname": "Heinrich",
+      "geburt": {
+        "datum": "1622",
+        "ort": "Blumental"
+      },
+      "tod": {
+        "datum": "1690-10-04",
+        "ort": "St.Johann"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 5123,
+      "nachname": "N",
+      "vorname": "Christine",
+      "geburt": {
+        "datum": "1620",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1690-09-28",
+        "ort": "St.Johann"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 5124,
+      "nachname": "Laferre",
+      "vorname": "Johann Jakob",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1662",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 5125,
+      "nachname": "Neu",
+      "vorname": "Angelika",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 5138,
+      "nachname": "Wagner",
+      "vorname": "Peter",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 5216,
+      "nachname": "Bleymehl",
+      "vorname": "Bernhard",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 5218,
+      "nachname": "Wirz",
+      "vorname": "Paulus",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 5222,
+      "nachname": "Laferrè",
+      "vorname": "Kaspar",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 5226,
+      "nachname": "Fritz",
+      "vorname": "Hans",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 8370,
+      "nachname": "Rode",
+      "vorname": "Kurt",
+      "geburt": null,
+      "tod": {
+        "datum": "1608-02-03",
+        "ort": "Marburg"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 8371,
+      "nachname": "N.N.",
+      "vorname": "Eulalia",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1570",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 8384,
+      "nachname": "Lander",
+      "vorname": "Jost",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 8466,
+      "nachname": "Schleyen",
+      "vorname": "Nickel",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 8486,
+      "nachname": "Burgundisch",
+      "vorname": "Friedrich",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 8487,
+      "nachname": "Himmeyer",
+      "vorname": "Martha",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 10098,
+      "nachname": "Düringer",
+      "vorname": "Hans",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 10100,
+      "nachname": "Schäffer",
+      "vorname": "Henner",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 10210,
+      "nachname": "Schwallinger",
+      "vorname": "Johann",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 10220,
+      "nachname": "Schellenberger",
+      "vorname": "Lambertus",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1642",
+        "ort": "Ottweiler"
+      }
+    },
+    {
+      "kekule_nr": 10221,
+      "nachname": "Stephani",
+      "vorname": "Anna Margaretha",
+      "geburt": null,
+      "tod": {
+        "datum": "1660-02-16",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 10240,
+      "nachname": "Neufang",
+      "vorname": "Veit",
+      "geburt": {
+        "datum": "1605",
+        "ort": null
+      },
+      "tod": {
+        "datum": "zwischen 1640 u. 1650",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 10241,
+      "nachname": "Kornbacher",
+      "vorname": "Eva",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 10248,
+      "nachname": "Laferrè",
+      "vorname": "Caspar",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 16768,
+      "nachname": "Lander",
+      "vorname": "Adam",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 16936,
+      "nachname": "Schleien",
+      "vorname": "Bartel",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 20440,
+      "nachname": "Schellenberger",
+      "vorname": "N",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 20442,
+      "nachname": "Stephani",
+      "vorname": "Johann Magnus",
+      "geburt": {
+        "datum": "1558",
+        "ort": null
+      },
+      "tod": null,
+      "heirat": {
+        "datum": "1629",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 20443,
+      "nachname": "Gradwohl",
+      "vorname": "Margaretha",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 20480,
+      "nachname": "Neufang",
+      "vorname": "Hannes",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 33536,
+      "nachname": "Buttel (Lander)",
+      "vorname": "Adam",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 33872,
+      "nachname": "Schliegen",
+      "vorname": "Hennrich",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 40884,
+      "nachname": "Stephani",
+      "vorname": "Lorenz",
+      "geburt": {
+        "datum": "1531",
+        "ort": null
+      },
+      "tod": {
+        "datum": "1616-08-15",
+        "ort": "Krofdorf"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 40885,
+      "nachname": "Scheffer",
+      "vorname": "Sara",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1555",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 40886,
+      "nachname": "Gradwohl",
+      "vorname": "Simon",
+      "geburt": null,
+      "tod": {
+        "datum": "1579-07-31",
+        "ort": "Ottweiler"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 81768,
+      "nachname": "Stephani",
+      "vorname": "Gen.Jakob Stein",
+      "geburt": {
+        "datum": "1501",
+        "ort": "Weilnau"
+      },
+      "tod": {
+        "datum": "1584-02-05",
+        "ort": "Reichelsh"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 81769,
+      "nachname": "Stoll",
+      "vorname": "Anna",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1530",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 81770,
+      "nachname": "Scheffer",
+      "vorname": "Johann",
+      "geburt": {
+        "datum": "1490",
+        "ort": "Elz"
+      },
+      "tod": {
+        "datum": "1537-12-19",
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 81771,
+      "nachname": "Chun",
+      "vorname": "Margarethe",
+      "geburt": null,
+      "tod": {
+        "datum": "1541",
+        "ort": "Usingen"
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 163536,
+      "nachname": "Vom Stein",
+      "vorname": "Stephanus",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": null,
+        "ort": null
+      },
+      "heirat": {
+        "datum": "1520",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 163537,
+      "nachname": "Lerse",
+      "vorname": "Klara",
+      "geburt": null,
+      "tod": null,
+      "heirat": {
+        "datum": "1520",
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 163538,
+      "nachname": "Stoll",
+      "vorname": "Johann",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 163539,
+      "nachname": "N",
+      "vorname": "Guda",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 163542,
+      "nachname": "Chun",
+      "vorname": "Henne",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    },
+    {
+      "kekule_nr": 327074,
+      "nachname": "Lerse",
+      "vorname": "Henne Hans",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": null,
+        "ort": null
+      },
+      "heirat": null
+    },
+    {
+      "kekule_nr": 327075,
+      "nachname": "NIXSTEYN",
+      "vorname": "Irmeludes",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": null,
+        "ort": null
+      },
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 654148,
+      "nachname": "Lerse",
+      "vorname": "Henne",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": null,
+        "ort": null
+      },
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 654149,
+      "nachname": "Stusse",
+      "vorname": "Fylke Sophia",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": null,
+        "ort": null
+      },
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 654150,
+      "nachname": "Kirsteyn",
+      "vorname": "Henne",
+      "geburt": {
+        "datum": null,
+        "ort": null
+      },
+      "tod": {
+        "datum": null,
+        "ort": null
+      },
+      "heirat": {
+        "datum": null,
+        "ort": null
+      }
+    },
+    {
+      "kekule_nr": 654151,
+      "nachname": "Hille",
+      "vorname": "",
+      "geburt": null,
+      "tod": null,
+      "heirat": null
+    }
+  ]
+}

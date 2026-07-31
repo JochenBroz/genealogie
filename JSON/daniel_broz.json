@@ -1,0 +1,12 @@
+[
+  {
+    "action": "add",
+    "vorname": "Daniel",
+    "nachname": "Broz",
+    "sex": "M",
+    "geburt": { "datum": "1978-08-21", "ort": "Neunkirchen" },
+    "beziehungen": [
+      { "typ": "kind_von_family", "family_id": 315 }
+    ]
+  }
+]

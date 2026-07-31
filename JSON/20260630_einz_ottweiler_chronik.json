@@ -1,0 +1,88 @@
+[
+  {
+    "action": "update",
+    "person_id": 103,
+    "tod": { "datum": "1829-09-29", "ort": "Oberbexbach" },
+    "notizen": "Stammvater II der Familie Einz laut Häuser- und Familienchronik Ottweiler 1870. Gestorben 29. September 1829. Verheiratet mit Maria Barbara Sick (Kekule 135). Quelle: Häuser- und Familienchronik der Stadt Ottweiler, 1870."
+  },
+  {
+    "action": "add",
+    "vorname": "Anna Margaretha",
+    "nachname": "Schäfer",
+    "sex": "F",
+    "geburt": { "datum": "", "ort": "Oberbexbach" },
+    "beziehungen": [
+      { "typ": "elternteil_von", "child_id": 171 }
+    ],
+    "notizen": "Ehefrau des Johann Peter Einz (id=171, Kekule 268), wohnhaft zu Oberbexbach. Laut Chronik: 'verheiratet mit A. Margaretha Schäfer'. Quelle: Häuser- und Familienchronik der Stadt Ottweiler, 1870."
+  },
+  {
+    "action": "add",
+    "vorname": "Johannes",
+    "nachname": "Einz",
+    "sex": "M",
+    "geburt": { "datum": "", "ort": "Kirchlingen" },
+    "tod": { "datum": "1730", "ort": "Neunkirchen" },
+    "beziehungen": [
+      { "typ": "elternteil_von", "child_id": 171 }
+    ],
+    "notizen": "Ursprung der Familie Einz (auch Ens und Enze). Geboren zu Kirchlingen im Kanton Bern/Schweiz, Schuster, gestorben 1730 zu Neunkirchen. Hatte zwei Söhne: Johann Jakob (kam als Hirt nach Mainzweiler) und Johann Peter (geboren zu Wellesweiler, Stammvater der hiesigen Familie). Quelle: Häuser- und Familienchronik der Stadt Ottweiler, 1870."
+  },
+  {
+    "action": "add",
+    "vorname": "Johann Jakob",
+    "nachname": "Einz",
+    "sex": "M",
+    "geburt": { "datum": "1786-12-04", "ort": "Oberbexbach" },
+    "heirat": { "datum": "", "ort": "" },
+    "beziehungen": [
+      { "typ": "kind_von_family", "family_id": 51 }
+    ],
+    "notizen": "Sohn II/1 von Johann Philipp Einz und Maria Barbara Sick. Verheiratet mit Maria Katharina Fleischhauer. Sohn: Johann Jakob, geb. 01.10.1817. Quelle: Häuser- und Familienchronik der Stadt Ottweiler, 1870."
+  },
+  {
+    "action": "add",
+    "vorname": "Maria Elisabeth",
+    "nachname": "Einz",
+    "sex": "F",
+    "geburt": { "datum": "1790-11-11", "ort": "Oberbexbach" },
+    "beziehungen": [
+      { "typ": "kind_von_family", "family_id": 51 }
+    ],
+    "notizen": "Tochter II/3 von Johann Philipp Einz und Maria Barbara Sick. Quelle: Häuser- und Familienchronik der Stadt Ottweiler, 1870."
+  },
+  {
+    "action": "add",
+    "vorname": "Johann Philipp",
+    "nachname": "Einz",
+    "sex": "M",
+    "geburt": { "datum": "1795-07-28", "ort": "Oberbexbach" },
+    "heirat": { "datum": "", "ort": "" },
+    "beziehungen": [
+      { "typ": "kind_von_family", "family_id": 51 }
+    ],
+    "notizen": "Sohn II/4 von Johann Philipp Einz und Maria Barbara Sick. Verheiratet mit Dorothea Martin. Quelle: Häuser- und Familienchronik der Stadt Ottweiler, 1870."
+  },
+  {
+    "action": "add",
+    "vorname": "Johann Georg",
+    "nachname": "Einz",
+    "sex": "M",
+    "geburt": { "datum": "1797-10-07", "ort": "Oberbexbach" },
+    "beziehungen": [
+      { "typ": "kind_von_family", "family_id": 51 }
+    ],
+    "notizen": "Sohn II/5 von Johann Philipp Einz und Maria Barbara Sick. Quelle: Häuser- und Familienchronik der Stadt Ottweiler, 1870."
+  },
+  {
+    "action": "add",
+    "vorname": "Louise Philippine",
+    "nachname": "Einz",
+    "sex": "F",
+    "geburt": { "datum": "1799-12-12", "ort": "Oberbexbach" },
+    "beziehungen": [
+      { "typ": "kind_von_family", "family_id": 51 }
+    ],
+    "notizen": "Tochter II/6 von Johann Philipp Einz und Maria Barbara Sick. Quelle: Häuser- und Familienchronik der Stadt Ottweiler, 1870."
+  }
+]

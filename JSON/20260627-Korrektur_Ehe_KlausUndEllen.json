@@ -1,0 +1,17 @@
+[
+  {
+    "action": "update",
+    "person_id": 2,
+    "heirat": {
+      "datum": "1965-08-13",
+      "ort": "Neunkirchen",
+      "partner_id": 3
+    },
+    "beziehungen": [
+      {
+        "typ": "elternteil_von",
+        "child_id": 1
+      }
+    ]
+  }
+]
