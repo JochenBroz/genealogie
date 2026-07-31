@@ -163,7 +163,26 @@ ausgeschlossen (`.gitignore`). *Umgesetzt Juli 2026.*
 
 | ID | Titel | Status | Priorität |
 |----|-------|--------|-----------|
-| – | *(hier landen neue Ideen)* | | |
+| F-001 | Fehler: Einstellige Tage/Monate löschen Datumsangaben beim Speichern | Geplant | hoch |
+
+### F-001: Einstellige Tage/Monate löschen Datumsangaben beim Speichern
+**Symptom:** Im Bearbeiten-Dialog werden Tag/Monat ohne führende Null angezeigt (z.B. Tag `3`,
+Monat `5`). Beim Speichern gehen Tag und Monat verloren; zusätzlich wird die Konfidenz still von
+`exact` auf `estimated` herabgestuft. Bereits „Dialog öffnen → unverändert speichern" zerstört Daten.
+
+**Ursache (verifiziert 31.07.2026):**
+1. Formular-Befüllung ohne Padding: DB-Integer 3/5 → Felder `"3"`/`"5"` (app.py:862).
+2. Datum wird als `"1997-5-3"` zusammengesetzt (app.py:1104, analog 1108 Tod, 1134 Heirat).
+3. `person_add.parse_date` verlangt strikt `YYYY-MM-DD` mit `\d{2}` (person_add.py:33) →
+   Fallback liefert nur das Jahr mit `confidence='estimated'`.
+4. Update überschreibt `birth_month`/`birth_day` mit `None` (app.py:355–359).
+
+**Betroffen:** Geburts-, Sterbe- und Heiratsdatum; sowohl Bearbeiten (PUT) als auch Neuanlage (POST).
+
+**Lösungsvorschlag (zu diskutieren):**
+- a) Frontend: beim Zusammensetzen und beim Befüllen `padStart(2,'0')` anwenden.
+- b) Backend: `parse_date` tolerant machen (`\d{1,2}`) — schützt auch CLI-JSON-Importe.
+- Empfehlung: beides (Defense in Depth), plus Warnung statt stillem Konfidenz-Downgrade.
 
 ---
 
