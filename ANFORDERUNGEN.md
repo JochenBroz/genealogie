@@ -193,11 +193,37 @@ Monat `5`). Beim Speichern gehen Tag und Monat verloren; zusätzlich wird die Ko
 
 ---
 
-## Backlog (Ideen, noch nicht diskutiert)
+## Backlog
 
 | ID | Titel | Status | Priorität |
 |----|-------|--------|-----------|
-| – | *(hier landen neue Ideen)* | | |
+| B-006 | Geocoding der Orte-Tabelle | Geplant | hoch |
+| C-011 | Kartenansicht als Alternative zum Ahnenfächer | Diskutiert | mittel |
+
+### B-006: Geocoding der Orte-Tabelle
+Voraussetzung für C-011: Die 122 Orte in `place` haben bisher keine Koordinaten (`lat`/`lng` leer,
+Stand 31.07.2026). Script `geocode_places.py` löst Ortsnamen per Nominatim (OpenStreetMap) auf:
+`--dry-run`-Report zuerst, Rate-Limit ≥1 s/Anfrage (Nominatim-Policy), Länder-Bias DE (überstimmbar
+per `place.country_code`), manuelle Korrektur einzelner Orte per `--manual`. Problemfälle
+(historische Schreibweisen, Mehrdeutigkeiten wie „Fürth", „Kirchlingen/Kanton Bern") werden im
+Report ausgewiesen und von Hand nachgetragen.
+
+### C-011: Kartenansicht als Alternative zum Ahnenfächer
+Umschalter im Fächer-Bereich zwischen Fächer- und Kartendarstellung (Leaflet + OSM-Tiles).
+
+**Entscheidungen aus Diskussion (31.07.2026):**
+- **Datenbasis:** Ahnen des aktuellen Fächer-Probanden (Proband + Generationstiefe wirken auf
+  Fächer und Karte gleichermaßen).
+- **Punkte:** ein Punkt pro Geburtsort, Fläche ∝ Personenzahl (Wurzel-Skalierung; Wiebelskirchen
+  allein hat 57 Geburten). Punktfarbe neutral — Generationsfarbe scheidet aus, da Orte viele
+  Generationen mischen.
+- **Interaktion:** Klick → Popup mit Personenliste, Klick auf Person lädt Stammdatenblatt;
+  Anbindung an bestehende Highlight-Synchronisation.
+- **Stufen:** V1 nur Geburtsorts-Punkte. V2 zuschaltbare Eltern-Linien (Geburtsort Kind →
+  Geburtsort Elternteil), Linienfarbe nach Generationsabstand — zeigt Zuwanderung der Linien
+  (z.B. Einz aus Kanton Bern, Reinshagen aus Hessen). Sterbeorte ggf. später als eigener Layer.
+- **Verworfen:** Geburt-Tod-Linien pro Person (meist identische/benachbarte Orte, viel Clutter,
+  wenig Erkenntnis).
 
 ---
 
