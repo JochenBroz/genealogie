@@ -39,6 +39,7 @@ festhalten) → *Geplant* → Implementierung → *Implementiert* (mit Commit-Ve
 | D-001 | GEDCOM-Export mit Schutz lebender Personen | Implementiert | – |
 | E-001 | Datenbank-Backups | Implementiert | – |
 | E-002 | Versionsverwaltung des Codes (git + GitHub) | Implementiert | – |
+| F-001 | Fehler: Einstellige Tage/Monate löschen Datumsangaben beim Speichern | Implementiert | hoch |
 
 ---
 
@@ -165,15 +166,9 @@ Code, Schema und JSON-Importdateien sind in git versioniert (Repo im Genealogie-
 privates Remote `github.com/JochenBroz/genealogie`). DB, Dokumente und Backups sind bewusst
 ausgeschlossen (`.gitignore`). *Umgesetzt Juli 2026.*
 
----
+### F. Fehlerbehebungen
 
-## Backlog (Ideen, noch nicht diskutiert)
-
-| ID | Titel | Status | Priorität |
-|----|-------|--------|-----------|
-| F-001 | Fehler: Einstellige Tage/Monate löschen Datumsangaben beim Speichern | Implementiert | hoch |
-
-### F-001: Einstellige Tage/Monate löschen Datumsangaben beim Speichern
+#### F-001: Einstellige Tage/Monate löschen Datumsangaben beim Speichern
 **Symptom:** Im Bearbeiten-Dialog werden Tag/Monat ohne führende Null angezeigt (z.B. Tag `3`,
 Monat `5`). Beim Speichern gehen Tag und Monat verloren; zusätzlich wird die Konfidenz still von
 `exact` auf `estimated` herabgestuft. Bereits „Dialog öffnen → unverändert speichern" zerstört Daten.
@@ -195,6 +190,14 @@ Monat `5`). Beim Speichern gehen Tag und Monat verloren; zusätzlich wird die Ko
   mit Fehlermeldung statt stillem Datenverlust.
 - Verifiziert per parse_date-Testfällen, `node --check` des Inline-JS und End-to-End-PUT gegen
   Test-DB-Kopie (Monat/Tag/Konfidenz bleiben erhalten).
+
+---
+
+## Backlog (Ideen, noch nicht diskutiert)
+
+| ID | Titel | Status | Priorität |
+|----|-------|--------|-----------|
+| – | *(hier landen neue Ideen)* | | |
 
 ---
 
