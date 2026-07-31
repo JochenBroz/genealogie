@@ -208,6 +208,16 @@ per `place.country_code`), manuelle Korrektur einzelner Orte per `--manual`. Pro
 (historische Schreibweisen, Mehrdeutigkeiten wie „Fürth", „Kirchlingen/Kanton Bern") werden im
 Report ausgewiesen und von Hand nachgetragen.
 
+**Erkenntnisse aus dem ersten Dry-Run (106 aufgelöst / 35 mehrdeutig / 16 ohne Treffer):**
+- **Umkreis-Bias** ergänzt: Kandidaten im Radius (Default 80 km um Neunkirchen/Saar) werden nach
+  Distanz statt globaler Nominatim-Wichtigkeit gewählt — löst die meisten Mehrdeutigkeiten
+  (Steinbach, Altstadt, St. Johann …); `--near`/`--radius`/`--no-near` zum Steuern.
+- Fehlende Treffer sind überwiegend Transkriptions-Altlasten der Großvater-Ahnentafel
+  (J/I-Verwechslung alter Schrift: „Jmsweiler"→Imsweiler, „Jxheim"→Ixheim; Verkürzungen:
+  „O.Linxweil"→Oberlinxweiler). Korrektur über `modern_name` (historische Schreibweise bleibt),
+  Vorschläge in `SQLite/fix_place_modern_names.sql`; unsichere Fälle dort als Kommentar →
+  offene Forschungsfragen.
+
 ### C-011: Kartenansicht als Alternative zum Ahnenfächer
 Umschalter im Fächer-Bereich zwischen Fächer- und Kartendarstellung (Leaflet + OSM-Tiles).
 

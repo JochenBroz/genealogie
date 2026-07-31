@@ -20,6 +20,7 @@ prüfen und ggf. per --manual korrigieren.
 """
 import argparse
 import json
+import math
 import sqlite3
 import sys
 import time
@@ -29,6 +30,31 @@ import urllib.request
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
 USER_AGENT = "genealogie-familienchronik/1.0 (privates Ahnenforschungsprojekt; jochen.broz@googlemail.com)"
 DELAY_S = 1.1  # Nominatim-Policy: max 1 req/s
+
+# Umkreis-Bias: die Familie stammt überwiegend aus dem Raum Neunkirchen/St. Wendel.
+# Kandidaten innerhalb des Radius werden nach Distanz bevorzugt statt nach
+# Nominatim-"importance" (sonst gewinnt z.B. Frankfurt-Altstadt gegen Altstadt/Saar).
+DEFAULT_NEAR = (49.344, 7.180)   # Neunkirchen/Saar
+DEFAULT_RADIUS_KM = 80.0
+
+
+def haversine_km(lat1, lng1, lat2, lng2):
+    r = 6371.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp, dl = math.radians(lat2 - lat1), math.radians(lng2 - lng1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(a))
+
+
+def dedupe_candidates(results, min_dist_km=3.0):
+    """Kandidaten, die praktisch derselbe Ort sind (PLZ-Varianten etc.), zusammenfassen."""
+    out = []
+    for cand in results:
+        lat, lng = float(cand["lat"]), float(cand["lon"])
+        if any(haversine_km(lat, lng, float(o["lat"]), float(o["lon"])) < min_dist_km for o in out):
+            continue
+        out.append(cand)
+    return out
 
 
 def db_connect(path):
@@ -70,7 +96,7 @@ def query_variants(row):
 
 
 def nominatim_search(query, country_code):
-    params = {"q": query, "format": "jsonv2", "limit": 3, "addressdetails": 0}
+    params = {"q": query, "format": "jsonv2", "limit": 5, "addressdetails": 0}
     if country_code:
         params["countrycodes"] = country_code.lower()
     url = f"{NOMINATIM_URL}?{urllib.parse.urlencode(params)}"
@@ -79,7 +105,40 @@ def nominatim_search(query, country_code):
         return json.loads(resp.read().decode("utf-8"))
 
 
-def geocode_place(row, verbose=False):
+def pick_candidate(results, near, radius_km):
+    """Kandidatenwahl: im Umkreis nach Distanz, sonst nach importance.
+    → (best, warnung|None)"""
+    cands = dedupe_candidates(results)
+    if near:
+        def dist(c):
+            return haversine_km(near[0], near[1], float(c["lat"]), float(c["lon"]))
+        inside = sorted((c for c in cands if dist(c) <= radius_km), key=dist)
+        if inside:
+            best = inside[0]
+            warn = None
+            if len(inside) > 1:
+                alt = "; ".join(f"{c['display_name']} ({dist(c):.0f} km)" for c in inside[1:3])
+                warn = f"mehrere Orte im Umkreis – gewählt: {best['display_name']} ({dist(best):.0f} km); Alternativen: {alt}"
+            return best, warn
+        best = cands[0]
+        warn = None
+        if len(cands) > 1:
+            alt = "; ".join(c["display_name"] for c in cands[1:3])
+            warn = f"außerhalb des Umkreises – gewählt: {best['display_name']}; Alternativen: {alt}"
+        elif dist(best) > radius_km:
+            warn = f"außerhalb des Umkreises ({dist(best):.0f} km) – gewählt: {best['display_name']}"
+        return best, warn
+    best = cands[0]
+    warn = None
+    if len(cands) > 1:
+        imp = [float(c.get("importance", 0)) for c in cands]
+        if imp[0] - imp[1] < 0.1:
+            alt = "; ".join(c["display_name"] for c in cands[1:3])
+            warn = f"mehrdeutig – gewählt: {best['display_name']}; Alternativen: {alt}"
+    return best, warn
+
+
+def geocode_place(row, near, radius_km, verbose=False):
     """→ (lat, lng, display_name, warnung|None) oder (None, None, None, grund)"""
     cc = row["country_code"] or "DE"
     for query in query_variants(row):
@@ -93,13 +152,7 @@ def geocode_place(row, verbose=False):
             if verbose:
                 print(f"    keine Treffer für {query!r}")
             continue
-        best = results[0]
-        warn = None
-        if len(results) > 1:
-            imp = [float(r.get("importance", 0)) for r in results]
-            if len(imp) > 1 and imp[0] - imp[1] < 0.1:
-                alt = "; ".join(r["display_name"] for r in results[1:3])
-                warn = f"mehrdeutig (Alternativen: {alt})"
+        best, warn = pick_candidate(results, near, radius_km)
         return float(best["lat"]), float(best["lon"]), best["display_name"], warn
     return None, None, None, "keine Treffer"
 
@@ -126,17 +179,19 @@ def cmd_manual(conn, place_id, lat, lng, dry_run):
     print("Gespeichert.")
 
 
-def cmd_geocode(conn, dry_run, limit, force, verbose):
+def cmd_geocode(conn, dry_run, limit, force, verbose, near, radius_km):
     rows = pending_places(conn, force)
     if limit:
         rows = rows[:limit]
     if not rows:
         print("Nichts zu tun – alle Orte haben Koordinaten.")
         return
+    if near:
+        print(f"Umkreis-Bias: {near[0]:.3f}, {near[1]:.3f} (Radius {radius_km:.0f} km)")
     print(f"Geocoding von {len(rows)} Orten via Nominatim (≈{len(rows) * DELAY_S:.0f}s) …\n")
     ok, warned, failed = [], [], []
     for r in rows:
-        lat, lng, display, warn = geocode_place(r, verbose)
+        lat, lng, display, warn = geocode_place(r, near, radius_km, verbose)
         label = f"[{r['id']:3d}] {r['historical_name']}"
         if lat is None:
             failed.append(r)
@@ -174,7 +229,20 @@ def main():
     ap.add_argument("--verbose", action="store_true")
     ap.add_argument("--manual", nargs=3, metavar=("PLACE_ID", "LAT", "LNG"),
                     help="Koordinaten eines Ortes von Hand setzen")
+    ap.add_argument("--near", default=f"{DEFAULT_NEAR[0]},{DEFAULT_NEAR[1]}",
+                    help="Bezugspunkt 'lat,lng' für Umkreis-Bias (Default: Neunkirchen/Saar)")
+    ap.add_argument("--radius", type=float, default=DEFAULT_RADIUS_KM,
+                    help=f"Umkreis-Radius in km (Default {DEFAULT_RADIUS_KM:.0f})")
+    ap.add_argument("--no-near", action="store_true", help="Umkreis-Bias abschalten (Ranking nach importance)")
     args = ap.parse_args()
+
+    near = None
+    if not args.no_near:
+        try:
+            lat_s, lng_s = args.near.split(",")
+            near = (float(lat_s), float(lng_s))
+        except ValueError:
+            sys.exit("FEHLER: --near erwartet 'lat,lng', z.B. --near 49.344,7.180")
 
     conn = db_connect(args.db)
     try:
@@ -183,7 +251,7 @@ def main():
         elif args.list:
             cmd_list(conn, args.force)
         else:
-            cmd_geocode(conn, args.dry_run, args.limit, args.force, args.verbose)
+            cmd_geocode(conn, args.dry_run, args.limit, args.force, args.verbose, near, args.radius)
     finally:
         conn.close()
 
