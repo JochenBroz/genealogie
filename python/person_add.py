@@ -30,9 +30,11 @@ def parse_date(s):
     if not s:
         return None, None, None, 'unknown'
     s = s.strip()
-    m = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})', s)
+    # \d{1,2}: auch einstellige Monate/Tage akzeptieren ("1997-5-3"),
+    # sonst gehen beim Web-UI-Speichern vorhandene Monat/Tag-Werte verloren (F-001)
+    m = re.fullmatch(r'(\d{4})-(\d{1,2})-(\d{1,2})', s)
     if m: return int(m[1]), int(m[2]), int(m[3]), 'exact'
-    m = re.fullmatch(r'(\d{4})-(\d{2})', s)
+    m = re.fullmatch(r'(\d{4})-(\d{1,2})', s)
     if m: return int(m[1]), int(m[2]), None, 'exact'
     m = re.fullmatch(r'(\d{4})', s)
     if m: return int(m[1]), None, None, 'exact'

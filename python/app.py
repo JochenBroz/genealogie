@@ -859,9 +859,9 @@ function editPersonForm() {
     nachname: d.birth_name || '',
     geburtsname: '',
     sex: d.sex || '',
-    bt: d.birth_day || '', bm: d.birth_month || '', by: d.birth_year || '',
+    bt: pad2(d.birth_day), bm: pad2(d.birth_month), by: d.birth_year || '',
     birthPlaceId: null, birthPlaceText: d.birth_place || '',
-    dt: d.death?.day || '', dm: d.death?.month || '', dy: d.death?.year || '',
+    dt: pad2(d.death?.day), dm: pad2(d.death?.month), dy: d.death?.year || '',
     deathPlaceId: null, deathPlaceText: d.death?.ort || '',
     notizen: d.notes || '',
     relType: 'none', relLocked: false,
@@ -1094,6 +1094,24 @@ function sSelect(field, value) {
   document.getElementById('right').innerHTML = renderPersonForm();
 }
 
+// F-001: Tag/Monat immer zweistellig (3 → "03"), sonst verwirft parse_date
+// im Backend Monat und Tag. joinDate baut "YYYY-MM-DD"/"YYYY-MM"/"YYYY".
+const pad2 = v => (v == null || v === '') ? '' : String(v).padStart(2, '0');
+const joinDate = (y, m, t) =>
+  [y, pad2(m), pad2(t)].filter(Boolean).join('-') || undefined;
+// Unplausible Kombinationen abfangen (Tag ohne Monat würde als Monat gedeutet)
+function dateError(y, m, t, label) {
+  if ((t && !m) || (m && !y)) return `${label}: unvollständige Angabe – Tag braucht Monat, Monat braucht Jahr.`;
+  if (m && (+m < 1 || +m > 12)) return `${label}: Monat muss 1–12 sein.`;
+  if (t && (+t < 1 || +t > 31)) return `${label}: Tag muss 1–31 sein.`;
+  return null;
+}
+function validateDates(s) {
+  return dateError(s.by, s.bm, s.bt, 'Geburtsdatum')
+      || dateError(s.dy, s.dm, s.dt, 'Sterbedatum')
+      || dateError(s.my, s.mm, s.mt, 'Heiratsdatum');
+}
+
 function buildCommonFields(s) {
   return {
     vorname: s.vorname || undefined,
@@ -1101,11 +1119,11 @@ function buildCommonFields(s) {
     geburtsname: s.geburtsname || undefined,
     sex: s.sex || undefined,
     geburt: (s.by || s.birthPlaceText) ? {
-      datum: [s.by, s.bm, s.bt].some(Boolean) ? [s.by,s.bm,s.bt].filter(Boolean).join('-') : undefined,
+      datum: joinDate(s.by, s.bm, s.bt),
       ort: s.birthPlaceText || undefined,
     } : undefined,
     tod: (s.dy || s.deathPlaceText) ? {
-      datum: [s.dy, s.dm, s.dt].some(Boolean) ? [s.dy,s.dm,s.dt].filter(Boolean).join('-') : undefined,
+      datum: joinDate(s.dy, s.dm, s.dt),
       ort: s.deathPlaceText || undefined,
     } : undefined,
     notizen: s.notizen || undefined,
@@ -1120,6 +1138,12 @@ async function savePerson() {
     document.getElementById('right').innerHTML = renderPersonForm();
     return;
   }
+  const dateErr = validateDates(s);
+  if (dateErr) {
+    s.errorMsg = dateErr;
+    document.getElementById('right').innerHTML = renderPersonForm();
+    return;
+  }
   const payload = { action: 'add', ...buildCommonFields(s), beziehungen: [] };
   if (s.relType === 'child' && s.relFamilyId) {
     payload.beziehungen.push({typ: 'kind_von_family', family_id: s.relFamilyId});
@@ -1131,7 +1155,7 @@ async function savePerson() {
       for_person_id: s.forPersonId,
       union_type: s.unionType,
       heirat: (s.my || s.marriagePlaceText) ? {
-        datum: [s.my,s.mm,s.mt].filter(Boolean).join('-') || undefined,
+        datum: joinDate(s.my, s.mm, s.mt),
         ort: s.marriagePlaceText || undefined,
       } : undefined,
     });
@@ -1166,6 +1190,12 @@ async function saveEditPerson() {
   const s = formState;
   if (!s.vorname.trim() && !s.nachname.trim()) {
     s.errorMsg = 'Bitte mindestens Vor- oder Nachname eingeben.';
+    document.getElementById('right').innerHTML = renderPersonForm();
+    return;
+  }
+  const dateErr = validateDates(s);
+  if (dateErr) {
+    s.errorMsg = dateErr;
     document.getElementById('right').innerHTML = renderPersonForm();
     return;
   }

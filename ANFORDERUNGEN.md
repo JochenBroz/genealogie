@@ -163,7 +163,7 @@ ausgeschlossen (`.gitignore`). *Umgesetzt Juli 2026.*
 
 | ID | Titel | Status | Priorität |
 |----|-------|--------|-----------|
-| F-001 | Fehler: Einstellige Tage/Monate löschen Datumsangaben beim Speichern | Geplant | hoch |
+| F-001 | Fehler: Einstellige Tage/Monate löschen Datumsangaben beim Speichern | Implementiert | hoch |
 
 ### F-001: Einstellige Tage/Monate löschen Datumsangaben beim Speichern
 **Symptom:** Im Bearbeiten-Dialog werden Tag/Monat ohne führende Null angezeigt (z.B. Tag `3`,
@@ -179,10 +179,14 @@ Monat `5`). Beim Speichern gehen Tag und Monat verloren; zusätzlich wird die Ko
 
 **Betroffen:** Geburts-, Sterbe- und Heiratsdatum; sowohl Bearbeiten (PUT) als auch Neuanlage (POST).
 
-**Lösungsvorschlag (zu diskutieren):**
-- a) Frontend: beim Zusammensetzen und beim Befüllen `padStart(2,'0')` anwenden.
-- b) Backend: `parse_date` tolerant machen (`\d{1,2}`) — schützt auch CLI-JSON-Importe.
-- Empfehlung: beides (Defense in Depth), plus Warnung statt stillem Konfidenz-Downgrade.
+**Umsetzung (31.07.2026):**
+- Backend: `parse_date` akzeptiert einstellige Monate/Tage (`\d{1,2}`) — schützt auch CLI-JSON-Importe.
+- Frontend: `pad2`/`joinDate`-Helfer; Padding beim Formular-Befüllen und beim Datum-Zusammenbau
+  (Geburt, Tod, Heirat).
+- Neu: Datums-Validierung vor dem Speichern (Tag ohne Monat, Monat ohne Jahr, Bereiche 1–12/1–31)
+  mit Fehlermeldung statt stillem Datenverlust.
+- Verifiziert per parse_date-Testfällen, `node --check` des Inline-JS und End-to-End-PUT gegen
+  Test-DB-Kopie (Monat/Tag/Konfidenz bleiben erhalten).
 
 ---
 
