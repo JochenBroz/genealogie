@@ -179,7 +179,7 @@ def cmd_manual(conn, place_id, lat, lng, dry_run):
     print("Gespeichert.")
 
 
-def cmd_geocode(conn, dry_run, limit, force, verbose, near, radius_km):
+def cmd_geocode(conn, dry_run, limit, force, verbose, near, radius_km, write_warned=False):
     rows = pending_places(conn, force)
     if limit:
         rows = rows[:limit]
@@ -202,13 +202,20 @@ def cmd_geocode(conn, dry_run, limit, force, verbose, near, radius_km):
             print(f"WARNUNG {label}: {warn}")
         print(f"OK      {label} → {lat:.5f}, {lng:.5f}  ({display})")
         ok.append((r["id"], lat, lng))
-        if not dry_run:
+        # Sicherer Default: Orte mit Warnung werden NICHT geschrieben,
+        # erst nach Prüfung via --write-warned (oder einzeln per --manual).
+        if not dry_run and (not warn or write_warned):
             conn.execute("UPDATE place SET lat=?, lng=? WHERE id=?", (lat, lng, r["id"]))
             conn.commit()
     print(f"\n── Zusammenfassung ──")
-    print(f"aufgelöst: {len(ok)}  ·  davon mehrdeutig (prüfen!): {len(warned)}  ·  ohne Treffer: {len(failed)}")
+    print(f"aufgelöst: {len(ok)}  ·  davon mit Warnung: {len(warned)}  ·  ohne Treffer: {len(failed)}")
+    if warned and not dry_run:
+        if write_warned:
+            print("(Orte mit Warnung wurden geschrieben: --write-warned aktiv)")
+        else:
+            print("(Orte mit Warnung wurden NICHT geschrieben – prüfen, dann --write-warned oder --manual)")
     if warned:
-        print("Mehrdeutige (per --manual korrigierbar):")
+        print("Mit Warnung:")
         for r, warn in warned:
             print(f"  [{r['id']:3d}] {r['historical_name']}: {warn}")
     if failed:
@@ -234,6 +241,8 @@ def main():
     ap.add_argument("--radius", type=float, default=DEFAULT_RADIUS_KM,
                     help=f"Umkreis-Radius in km (Default {DEFAULT_RADIUS_KM:.0f})")
     ap.add_argument("--no-near", action="store_true", help="Umkreis-Bias abschalten (Ranking nach importance)")
+    ap.add_argument("--write-warned", action="store_true",
+                    help="auch Treffer mit Warnung schreiben (Default: nur eindeutige)")
     args = ap.parse_args()
 
     near = None
@@ -251,7 +260,8 @@ def main():
         elif args.list:
             cmd_list(conn, args.force)
         else:
-            cmd_geocode(conn, args.dry_run, args.limit, args.force, args.verbose, near, args.radius)
+            cmd_geocode(conn, args.dry_run, args.limit, args.force, args.verbose, near, args.radius,
+                        write_warned=args.write_warned)
     finally:
         conn.close()
 
