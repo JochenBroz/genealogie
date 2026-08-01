@@ -93,7 +93,7 @@ def get_ancestors(pid, max_gen=10):
 def build_stammdaten(pid):
     conn = db()
     p = conn.execute("""
-        SELECT p.*, pl.historical_name AS birth_place
+        SELECT p.*, pl.historical_name AS birth_place, pl.lat AS birth_lat, pl.lng AS birth_lng
         FROM person p LEFT JOIN place pl ON pl.id=p.birth_place_id
         WHERE p.id=?
     """, (pid,)).fetchone()
@@ -118,7 +118,8 @@ def build_stammdaten(pid):
                     for n in names if n['name_part']=='family' and n['valid_from'] is not None]
 
     death = conn.execute("""
-        SELECT e.year,e.month,e.day,pl.historical_name AS ort
+        SELECT e.year,e.month,e.day,pl.historical_name AS ort,
+               pl.id AS place_id, pl.lat AS lat, pl.lng AS lng
         FROM event_participant ep JOIN event e ON e.id=ep.event_id AND e.event_type='death'
         LEFT JOIN place pl ON pl.id=e.place_id
         WHERE ep.person_id=? AND ep.role='deceased' LIMIT 1
@@ -222,6 +223,7 @@ def build_stammdaten(pid):
         'id': pid, 'sex': p['sex'],
         'birth_year':p['birth_year'],'birth_month':p['birth_month'],'birth_day':p['birth_day'],
         'birth_place':p['birth_place'],'confidence':p['confidence'],'notes':p['notes'],
+        'birth_place_id':p['birth_place_id'],'birth_lat':p['birth_lat'],'birth_lng':p['birth_lng'],
         'death': dict(death) if death else None,
         'birth_name': name_at('birth_name') or name_at('family'),
         'given_name': name_at('given'),
@@ -720,6 +722,9 @@ canvas{display:block;width:100%;height:100%;cursor:default}
 .ahnenkreis-label{font-family:system-ui,-apple-system,sans-serif;font-weight:600;fill:#fff;text-anchor:middle;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .ahnenkreis-icon path{cursor:pointer}
 .ahnenkreis-icon path.highlighted{stroke:var(--ac);stroke-width:3px;filter:brightness(1.15)}
+.active-person-icon{cursor:pointer}
+.active-person-pulse{transform-origin:50% 50%;animation:activePersonPulse 1.8s ease-out infinite}
+@keyframes activePersonPulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.7);opacity:0}}
 .karte-tip{position:absolute;bottom:8px;left:8px;font-size:11px;color:var(--ts);background:var(--s2);padding:4px 8px;border-radius:var(--r);border:.5px solid var(--bd);pointer-events:none;opacity:.9;z-index:400}
 /* ─── Rechts ─── */
 .right{overflow-y:auto;padding:14px;background:var(--bg)}
@@ -1338,6 +1343,7 @@ function setHighlight(pid) {
     el.classList.toggle('highlighted', parseInt(el.dataset.id) === pid);
   });
   drawFaecher();
+  updateKartePlaceHighlight(pid);
 }
 
 // ── Person laden ───────────────────────────────────────────────────────────
@@ -1360,6 +1366,7 @@ async function loadPerson(pid) {
   document.getElementById('right').innerHTML = renderStamm(d);
   document.getElementById('hinfo').textContent =
     `${d.birth_name||'?'}, ${d.given_name||'?'} · ID ${pid}`;
+  updateActiveMarker();
 }
 
 // ── Stammdatenblatt rendern ────────────────────────────────────────────────
@@ -1591,8 +1598,12 @@ let karteMap = null;               // Leaflet-Map-Instanz
 let karteRenderer = null;          // eigener SVG-Renderer (fuer Gradient-Defs)
 let karteLayer = null;             // LayerGroup mit den Orts-Punkten
 let karteMarkersByPlace = {};      // place_id -> Leaflet-Marker
+let karteMarkerColors = {};        // place_id -> urspruengliche Randfarbe (fuer Hover-Reset)
+let karteGroups = {};              // letzte in renderKarte() berechneten Orts-Gruppen
+let karteHighlightedPlace = null;  // aktuell per Hover hervorgehobener Ort
 let ahnenkreisMarker = null;       // aktuell offener Ahnenkreis (divIcon-Marker)
 let ahnenkreisPlaceId = null;
+let activeMarker = null;           // fester Marker fuer die Person im offenen Stammdatenblatt
 
 function switchView(mode) {
   viewMode = mode;
@@ -1613,6 +1624,7 @@ function onBasisChange() {
   mapBasis = document.getElementById('basis-sel').value;
   closeAhnenkreis();
   renderKarte();
+  updateActiveMarker();
 }
 
 function initKarte() {
@@ -1667,6 +1679,7 @@ async function loadKarte(fit) {
   karteData = await res.json();
   closeAhnenkreis();
   renderKarte(fit);
+  updateActiveMarker();
 }
 
 function karteGroupByPlace() {
@@ -1683,11 +1696,18 @@ function karteGroupByPlace() {
   return groups;
 }
 
+function accentColor() {
+  return getComputedStyle(document.body).getPropertyValue('--ac').trim() || '#185fa5';
+}
+
 function renderKarte(fit) {
   if (!karteMap) return;
   karteLayer.clearLayers();
   karteMarkersByPlace = {};
+  karteMarkerColors = {};
+  karteHighlightedPlace = null;
   const groups = karteGroupByPlace();
+  karteGroups = groups;
   const bounds = [];
   const maxGenSlider = parseInt(document.getElementById('gen-sl').value) || 8;
   const defs = ensureKarteDefs();
@@ -1699,16 +1719,71 @@ function renderKarte(fit) {
     const gMin = Math.min(...gens), gMax = Math.max(...gens);
     const gradId = addPlaceGradient(defs, placeId, gMin, gMax, maxGenSlider);
     const radius = 5 + Math.sqrt(n) * 4;
+    const col = genColor(gMax, maxGenSlider);
     const marker = L.circleMarker([g.lat, g.lng], {
       renderer: karteRenderer, radius,
-      color: genColor(gMax, maxGenSlider), weight: 1,
+      color: col, weight: 1,
       fillOpacity: .8, fillColor: `url(#${gradId})`
     }).addTo(karteLayer);
     marker.bindTooltip(`${g.name || 'Unbekannter Ort'} (${n})`, { direction: 'top' });
     marker.on('click', e => { L.DomEvent.stopPropagation(e); openAhnenkreis(placeId, g); });
     karteMarkersByPlace[placeId] = marker;
+    karteMarkerColors[placeId] = col;
   }
   if (fit && bounds.length) karteMap.fitBounds(bounds, { padding: [30, 30], maxZoom: 11 });
+}
+
+// Hebt den Orts-Punkt der Person hervor, ueber die gerade gehovert wird (bzw.
+// setzt ihn zurueck bei pid=null) – dieselbe Aufruf-Kette wie beim Fächer und
+// den Stammdatenblatt-Karten (setHighlight), nur um die Kartenansicht erweitert.
+function updateKartePlaceHighlight(pid) {
+  if (!karteMap) return;
+  if (karteHighlightedPlace != null && karteMarkersByPlace[karteHighlightedPlace]) {
+    karteMarkersByPlace[karteHighlightedPlace].setStyle({
+      weight: 1, color: karteMarkerColors[karteHighlightedPlace]
+    });
+  }
+  karteHighlightedPlace = null;
+  if (pid == null || !karteData) return;
+  const pfx = mapBasis === 'birth' ? 'b' : 'd';
+  const rec = karteData.data.find(p => p.id === pid);
+  if (!rec) return;
+  const placeId = rec[pfx + '_pid'];
+  if (placeId == null || !karteMarkersByPlace[placeId]) return;
+  karteMarkersByPlace[placeId].setStyle({ weight: 4, color: accentColor() });
+  karteHighlightedPlace = placeId;
+}
+
+// C-011: fester, immer sichtbarer Marker fuer die Person, deren Stammdatenblatt
+// gerade offen ist (activePid/lastPersonData) – unabhaengig davon, ob sie Teil
+// der aktuell geladenen Ahnen-Daten ist. Klick oeffnet den Ahnenkreis, falls am
+// Ort bereits Ahnen-Daten vorliegen, sonst wird nur dorthin gezoomt.
+function updateActiveMarker() {
+  if (activeMarker) { karteMap && karteMap.removeLayer(activeMarker); activeMarker = null; }
+  if (!karteMap || !lastPersonData) return;
+  let placeId, lat, lng;
+  if (mapBasis === 'birth') {
+    placeId = lastPersonData.birth_place_id; lat = lastPersonData.birth_lat; lng = lastPersonData.birth_lng;
+  } else {
+    const d = lastPersonData.death;
+    placeId = d && d.place_id; lat = d && d.lat; lng = d && d.lng;
+  }
+  if (lat == null || lng == null) return;
+  // Wenn am selben Ort gerade der Ahnenkreis offen ist, nicht zusaetzlich anzeigen.
+  if (ahnenkreisPlaceId != null && String(ahnenkreisPlaceId) === String(placeId)) return;
+  const svg = `<svg width="26" height="26" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">`
+    + `<circle cx="13" cy="13" r="10" fill="none" stroke="${accentColor()}" stroke-width="2" class="active-person-pulse"/>`
+    + `<circle cx="13" cy="13" r="4" fill="${accentColor()}"/>`
+    + `</svg>`;
+  const icon = L.divIcon({ html: svg, className: 'active-person-icon', iconSize: [26, 26], iconAnchor: [13, 13] });
+  activeMarker = L.marker([lat, lng], { icon, interactive: true, zIndexOffset: 800 }).addTo(karteMap);
+  activeMarker.bindTooltip(`${lastPersonData.given_name || ''} ${lastPersonData.birth_name || ''}`.trim(), { direction: 'top' });
+  activeMarker.on('click', e => {
+    L.DomEvent.stopPropagation(e);
+    const g = karteGroups[placeId];
+    if (g) openAhnenkreis(placeId, g);
+    else karteMap.setView([lat, lng], Math.max(karteMap.getZoom(), 11));
+  });
 }
 
 // ── Ahnenkreis ───────────────────────────────────────────────────────────
@@ -1728,6 +1803,7 @@ function closeAhnenkreis() {
   }
   Object.values(karteMarkersByPlace).forEach(m => m.setStyle({ opacity: 1, fillOpacity: .8 }));
   ahnenkreisPlaceId = null;
+  updateActiveMarker();
 }
 
 function openAhnenkreis(placeId, group) {
@@ -1746,6 +1822,7 @@ function openAhnenkreis(placeId, group) {
   const icon = L.divIcon({ html: svg, className: 'ahnenkreis-icon', iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
   ahnenkreisMarker = L.marker([group.lat, group.lng], { icon, interactive: true, zIndexOffset: 1000 }).addTo(karteMap);
   ahnenkreisMarker.on('click', e => L.DomEvent.stopPropagation(e));
+  updateActiveMarker();
 }
 
 // Baut das Ahnenkreis-SVG: Ring je Generation (kompakter Radius ab juengster
