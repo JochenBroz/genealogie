@@ -229,7 +229,27 @@ geladenen Daten (kein Refetch). Personen ohne Koordinate für den gewählten Mod
 unbekannte Orte behandelt — sie tauchen schlicht nicht auf, keine Sonderbehandlung nötig.
 Verifiziert: `py_compile`, `node --check`, Endpoint-Test gegen echte DB (207 Personen bis Gen 8,
 49 Geburtsorte mit Koordinaten), `buildAhnenkreisSvg` isoliert unter Node getestet (lückenloser
-Fall, Lücken-Fall, Einzelperson — keine NaN, plausible Maße). Browser-Test steht noch aus.
+Fall, Lücken-Fall, Einzelperson — keine NaN, plausible Maße).
+
+**Fehlerbehebung (01.08.2026):** Nach erstem Browser-Test blieb die Kartenansicht leer (kein
+Konsolenfehler). Ursache: `#karte-cv-wrap{display:none}` war als CSS-Regel gesetzt; der JS-Toggle
+setzte nur `style.display=''`, was lediglich eine Inline-Übersteuerung entfernt und die (weiterhin
+greifende) CSS-Regel gewinnen lässt. Fix: `display:none` als Inline-Attribut auf dem Element statt
+als CSS-Regel, damit der Toggle in beide Richtungen greift.
+
+**Radialer Farbverlauf bei Punkten (01.08.2026):** Die unselektierten Kartenpunkte waren zunächst
+einfarbig in Akzentblau gefüllt, was farblich nicht zur Sepia-Skala des Ahnenkreises passte.
+Ersetzt durch einen SVG-`radialGradient` je Ort: Zentrum = jüngste, Rand = älteste am Ort
+vertretene Generation, mit derselben `genColor()`-Skala wie der Ahnenkreis. Technisch: eigener
+`L.svg()`-Renderer (`karteRenderer`) für die Punktkarte, damit gezielt `<defs>` mit den
+Gradienten in dessen SVG-Container eingehängt werden können (`ensureKarteDefs`,
+`addPlaceGradient`); wird bei jedem `renderKarte()` neu aufgebaut. Radius bleibt an die
+Personenzahl gekoppelt (√n), Farbe kodiert zusätzlich die Generationsspanne. Orte mit nur einer
+Generation ergeben automatisch einen entarteten (einfarbigen) Verlauf, keine Sonderbehandlung
+nötig. Verifiziert: `py_compile`, `node --check`, isolierte Node-Tests von `genColor`,
+`ensureKarteDefs`/`addPlaceGradient` (korrekte Farbstops, kein Anwachsen von `<defs>` über
+mehrere Render-Durchläufe) und `renderKarte()` end-to-end mit Fake-Leaflet. Browser-Test steht
+noch aus.
 
 ### D. Export
 
@@ -302,4 +322,4 @@ Report ausgewiesen und von Hand nachgetragen.
 
 ---
 
-*Letzte Aktualisierung: 31.07.2026*
+*Letzte Aktualisierung: 01.08.2026*
