@@ -445,6 +445,7 @@ diesem Fix (betroffene Person hatte schon vorher ein Geburtsjahr < Cutoff und wa
 | ID | Titel | Status | Priorität |
 |----|-------|--------|-----------|
 | B-007 | Safari-Performance beim Ahnenfächer bei hoher Generationstiefe | Geplant | niedrig |
+| B-008 | Mögliche Ortsdoublette Blumental/Blumenthal klären | Erledigt (01.08.2026) | niedrig |
 
 ### B-007: Safari-Performance beim Ahnenfächer bei hoher Generationstiefe
 Beobachtet 01.08.2026: Bei Generationstiefe 12 (bis zu 4096 Canvas-Pfade pro Redraw in
@@ -454,6 +455,27 @@ Generationstiefe (ein SVG-Punkt pro Ort, der Ahnenkreis selbst bleibt klein). Nu
 vorerst mit Chrome weiter, daher niedrige Priorität. Mögliche spätere Ansätze: Redraw-Frequenz
 drosseln, nur sichtbaren Ausschnitt zeichnen, oder ab hoher Generationstiefe auf die
 Kartendarstellung verweisen.
+
+### B-008: Mögliche Ortsdoublette Blumental/Blumenthal klären
+Beobachtet 01.08.2026 bei Bereinigung von Orts-Doubletten (place-Tabelle). Zwei Einträge:
+`place.id=10` „Blumental" (Geburt Heinrich Müller, *1622, event_id=733) und `place.id=11`
+„Blumenthal" (Geburt Barbara Müller, *1658, Tochter von Heinrich, event_id=680) — beide Quelle
+„Ahnentafel JSON". Anders als bei Niederlinxweiler/Schiffweiler/St. Johann/Kindenheim lässt sich
+hier über Websuche keine eindeutige Identifizierung als derselbe Ort treffen: „Blumenthal" ist
+einer der häufigsten Ortsnamen in Deutschland. Die in der DB hinterlegten Koordinaten liegen
+~500 km auseinander (ID 10: 51.13/14.40, Oberlausitz/Sachsen; ID 11: 54.23/10.00, Raum Kiel)
+und wirken wie unzuverlässig automatisch zugeordnet. Vater und Tochter könnten am selben Ort
+geboren sein (Familie nicht umgezogen) oder es handelt sich um zwei verschiedene Orte. Klärung
+erfordert Einsicht in die Originalquelle/das Kirchenbuch hinter dem Ahnentafel-JSON-Import.
+Niedrige Priorität, da keine der beiden Personen in der Hauptlinie zentral ist.
+
+**Erledigt (01.08.2026):** Notiz des Großvaters gefunden: Barbara Müller „aus Blumenthal in
+Schleiderthal in den Niederlanden (auch Eifel)". Recherche bestätigt: Blumenthal, Ortsteil von
+Hellenthal (Kreis Euskirchen, Eifel), ersturkundlich 1282, gehörte zur Herrschaft
+Schleiden/Reifferscheid — passt zu „Schleiderthal". `place.id=10` und `id=11` zu einem Eintrag
+(`id=11`, historical_name „Blumenthal", modern_name „Blumenthal (Hellenthal)") zusammengeführt;
+die bisherigen (offensichtlich falsch automatisch geokodierten) Koordinaten durch Näherungswert
+für Hellenthal ersetzt. Ortsteil-genaue Koordinaten noch offen, aber nicht mehr blockierend.
 
 ---
 
