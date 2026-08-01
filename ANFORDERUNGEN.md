@@ -248,8 +248,18 @@ Personenzahl gekoppelt (√n), Farbe kodiert zusätzlich die Generationsspanne. 
 Generation ergeben automatisch einen entarteten (einfarbigen) Verlauf, keine Sonderbehandlung
 nötig. Verifiziert: `py_compile`, `node --check`, isolierte Node-Tests von `genColor`,
 `ensureKarteDefs`/`addPlaceGradient` (korrekte Farbstops, kein Anwachsen von `<defs>` über
-mehrere Render-Durchläufe) und `renderKarte()` end-to-end mit Fake-Leaflet. Browser-Test steht
-noch aus.
+mehrere Render-Durchläufe) und `renderKarte()` end-to-end mit Fake-Leaflet.
+
+**Fehlerbehebung (01.08.2026):** Beim Browser-Test blieb der Ahnenkreis an Orten mit wenigen
+Vorfahren (z. B. Homburg) leer bzw. zeigte Artefakte (in Safari gar nichts, in Chrome Reste).
+Ursache: `buildAhnenkreisSvg` zeichnete für Ringe mit nur einer Person bewusst einen vollen
+0°→360°-Kreisbogen (kein sichtbarer Spalt). Ein SVG-`A`-Bogen mit identischem Start- und
+Endpunkt hat jedoch Länge null und wird nicht gerendert. Orte mit mehreren Personen je Ring
+(Ottweiler, Wiebelskirchen) waren nicht betroffen, da dort ohnehin ein kleiner Spalt (.8°)
+zwischen den Segmenten existiert. Fix: dieser Spalt wird jetzt einheitlich auch bei genau einer
+Person je Ring angewendet — praktisch ein Vollkreis, aber mathematisch wohldefiniert. Verifiziert
+per isolierten Node-Tests von `buildAhnenkreisSvg` (n=1 im innersten Ring und in äußeren
+Ringen, Regressionstest für Mehrpersonen-Ringe). Browser-Test steht noch aus.
 
 ### D. Export
 
