@@ -245,22 +245,36 @@ Generation am angeklickten Ort sind Segmente innerhalb ihres Rings (1 Person →
 5 Personen → 5 Tortenstücke). Alle Personen, die *nicht* am angeklickten Ort geboren wurden
 (bzw. gestorben sind, s. Umschalter), sind transparent — sie treten als "Geisterringe" zurück,
 sodass die Gesamtform des Kekule-Baums als Kontext sichtbar bleibt, aber der Ort im Fokus ist.
-- **Ringradius = absolute Generation** (nicht Rang der belegten Generationen): Ring "Generation 9"
-  bedeutet an jedem Ort auf der Karte dasselbe. Bei Generationslücken an einem Ort (z.B.
-  Neunkirchen: Personen in Gen 1–4, dann Sprung zu Gen 9–10) bleiben Zwischenringe leer/unsichtbar
-  — akzeptierter Trade-off für ortsübergreifende Vergleichbarkeit.
+- **Ringradius = kompakt ab jüngster belegter Generation am Ort** (überarbeitet 01.08.2026,
+  ersetzt frühere Entscheidung „absolute Generation ab Ring 1"): Der innerste Ring zeigt die
+  jüngste Generation, die an diesem Ort überhaupt vorkommt (nicht zwingend Generation 1) — spart
+  ungenutzten Leerraum bei Orten, deren früheste Nennung erst spät einsetzt (z.B. Zweibrücken:
+  Gen 6/9/10 → Start bei Gen 6 statt 5 leere Rings 1–5 vor Ring 6; Wellesweiler: Gen 4/8/9/10 →
+  Start bei Gen 4). Ab dem innersten Ring wird aber weiter in **echten** Generationsabständen nach
+  außen gezählt — eine Lücke zwischen belegten Generationen (z.B. Ring 5–7 leer zwischen Gen 4 und
+  Gen 8 bei Wellesweiler) bleibt als leerer Zwischenring sichtbar, weil sie eine echte Aussage ist
+  (die Familie taucht dort mehrere Generationen lang nicht auf). Maximale Ringzahl pro Ort ergibt
+  sich automatisch aus dem bestehenden Generationstiefe-Regler (Proband + Tiefe wirken auf Fächer
+  und Karte gleichermaßen, s.o.) — kein zusätzlicher Cap nötig.
+- **Ringfarbe = absolute Generation:** Da der Radius jetzt ortsspezifisch komprimiert ist (Ring 2
+  kann an Ort A Generation 2 sein, an Ort B Generation 6), übernimmt die Farbe die
+  ortsübergreifende Vergleichbarkeit — Farbskala nach absoluter Generation (hell = nah am
+  Proband, dunkel = weit zurück), dieselbe Skala wie später bei den V2-Eltern-Linien. Radius zeigt
+  so die kompakte Struktur eines Ortes, Farbe die tatsächliche Generation im Vergleich zur
+  gesamten Karte.
 - **Segmentwinkel nach Kekule-Bitmuster:** Winkel = (kekule_nr − 2^Generation) / 2^Generation × 360°.
   Die reine Väterlinie (Kekule = 2ⁿ) liegt dadurch immer bei 0° — an jedem Ort, in jeder Generation.
   Segmente verschiedener Orte sind so direkt vergleichbar, Väter-/Mütterlinien-Muster bleiben
   erkennbar (nicht nur eine willkürliche Reihenfolge).
 - **Umschalter Geburts-/Sterbeort:** bestimmt nur, welche Personen als Segmente zählen (Filter auf
-  Event-Typ), ändert nichts an Ringradius-/Winkel-Logik.
+  Event-Typ), ändert nichts an Ringradius-/Winkel-/Farb-Logik.
 - **Geprüfte Grenzfälle (Datenstand 31.07.2026):** Wiebelskirchen (56 Personen, Gen 2–11,
   lückenlos, max. 9 Personen/Ring) und Ottweiler (46 Personen, Gen 5–11, lückenlos, max. 9/Ring)
-  funktionieren gut lesbar. Neunkirchen, Wellesweiler, Zweibrücken haben Generationslücken
-  (bewusst akzeptierter Trade-off, s.o.).
+  funktionieren gut lesbar. Neunkirchen, Wellesweiler, Zweibrücken haben Generationslücken;
+  durch den kompakten Radius-Start ist der Leerraum jetzt minimiert, echte Lücken bleiben sichtbar.
 - **Offen:** Skalierung/Clipping bei großem Kreisdurchmesser (bis zu 10 Ringe) am Kartenrand;
-  minimale Segmentbreite bei sehr vielen Personen in einem Ring.
+  minimale Segmentbreite bei sehr vielen Personen in einem Ring; konkrete Farbskala (Anzahl Stufen,
+  Farbverlauf) für die Generationskodierung.
 
 ---
 
