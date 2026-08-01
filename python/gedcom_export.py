@@ -23,6 +23,7 @@ Upload zu FamilySearch:
 """
 
 import argparse
+import math
 import sqlite3
 import sys
 from datetime import date
@@ -31,6 +32,16 @@ from pathlib import Path
 # GEDCOM-Monatsnamen (Englisch, dreistellig – Standard)
 MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN',
           'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
+
+# Ab dieser Kekule-Generation (0 = Proband, 4 = Ururgroßeltern) gilt eine
+# Person unabhängig vom (fehlenden) Geburtsjahr als nicht mehr lebend.
+# Begründung: selbst im extremsten Fall (nur 15 Jahre Generationsabstand,
+# über vier Generationen hinweg) läge die Geburt >= 60 Jahre vor der des
+# Probanden – bei einer Ahnenforschungs-DB mit i.d.R. deutlich größerem
+# Generationsabstand real eher 100+ Jahre. Behebt den Hauptfall, in dem
+# `find_living()` fehlendes Geburtsjahr faelschlich als "vermutlich noch
+# am Leben" statt als "historisch, nur nicht exakt datiert" interpretiert.
+MIN_LIVING_GENERATION = 4
 
 # confidence → GEDCOM Datums-Präfix
 CONF_PREFIX = {
@@ -203,19 +214,49 @@ def load_all_families(conn):
     return families
 
 
-def find_living(persons, cutoff_year, has_death):
+def load_kekule_generations(conn):
+    """
+    Liefert je Person die flachste (kleinste) Kekule-Generation, in der sie
+    in irgendeiner Ahnentafel vorkommt (0 = Proband, 1 = Eltern, ...).
+    Kommt eine Person in mehreren Ahnentafeln vor, zählt die flachste
+    Generation – das ist die konservativste (am ehesten "noch lebend")
+    Annahme.
+    """
+    gens = {}
+    rows = conn.execute("SELECT person_id, kekule_nr FROM ahnentafel_entry").fetchall()
+    for r in rows:
+        if r['kekule_nr'] <= 0:
+            continue
+        gen = int(math.log2(r['kekule_nr']))
+        if r['person_id'] not in gens or gen < gens[r['person_id']]:
+            gens[r['person_id']] = gen
+    return gens
+
+
+def find_living(persons, cutoff_year, has_death, kekule_gen=None):
     """
     Bestimmt welche Personen als 'lebend' behandelt werden.
 
     Eine Person gilt als lebend wenn:
     - Kein Todesevent vorhanden UND
-    - Geburtsjahr >= cutoff_year ODER Geburtsjahr unbekannt
-      UND nicht in der historischen Ahnentafel
+    - Geburtsjahr >= cutoff_year ODER Geburtsjahr unbekannt UND
+    - nicht ab MIN_LIVING_GENERATION in der Ahnentafel vertreten (siehe dort)
+
+    Der dritte Punkt korrigiert einen Bug: fehlendes Geburtsjahr wurde bisher
+    faktisch wie "vermutlich noch am Leben" behandelt, obwohl es bei einer
+    Ahnenforschungs-DB meist genau das Gegenteil bedeutet – ein historischer
+    Vorfahre, dessen genaues Geburtsjahr nur nicht überliefert ist. Ist die
+    Person über kekule_gen als Vorfahre ab MIN_LIVING_GENERATION identifiziert,
+    kann sie unabhängig vom Geburtsjahr nicht mehr leben.
     """
+    kekule_gen = kekule_gen or {}
     living = set()
     for pid, p in persons.items():
         if pid in has_death:
             continue  # Hat Todesevent → eindeutig verstorben
+        gen = kekule_gen.get(pid)
+        if gen is not None and gen >= MIN_LIVING_GENERATION:
+            continue  # Eindeutig historischer Vorfahre laut Ahnentafel
         by = p['birth_year']
         if by is not None and by < cutoff_year:
             continue  # Zu alt um lebend zu sein
@@ -240,9 +281,10 @@ def write_gedcom(conn, out_path, include_living, cutoff_year, verbose):
         JOIN event e ON e.id=ep.event_id AND e.event_type='death'
         WHERE ep.role='deceased'
     """).fetchall()}
+    kekule_gen = load_kekule_generations(conn)
 
     living = set() if include_living else \
-             find_living(persons, cutoff_year, has_death)
+             find_living(persons, cutoff_year, has_death, kekule_gen)
 
     print(f"  {len(persons)} Personen, {len(families)} Familien")
     print(f"  {len(living)} Personen werden als 'Living' anonymisiert")
