@@ -306,7 +306,22 @@ der Reglerposition — sonst hätte „unbegrenzt" keinen sinnvollen Skalen-Anke
 bestehen. Verifiziert: `py_compile`, `node --check`, Endpunkt-Test gegen echte DB (ohne
 gen-Parameter vs. mit explizitem `gen=5`, Abwärtskompatibilität erhalten), isolierter Node-Test
 (Regler-Sichtbarkeit je View, Farbskala nutzt korrekt `max_gen` statt eines absichtlich
-falschen Regler-Werts). Browser-Test steht noch aus.
+falschen Regler-Werts).
+
+**Ahnenfächer als voller Kreis statt Halbkreis (01.08.2026):** Der Canvas-Fächer nutzte bisher
+nur den unteren Halbkreis (Proband unten am Rand verankert, Generationen wölben sich als Dom
+darüber) — die obere Hälfte der Zeichenfläche blieb ungenutzt. Auf Vorschlag des Nutzers
+("Ahnenfächer auch zum Ahnenkreis umbauen, dann nutzen wir den Platz besser aus") auf den
+vollen Kreis umgestellt: Proband vertikal zentriert (`cy = H/2` statt `H-4`), Außenradius
+symmetrisch (`min(W,H)*0.49`), Winkelbereich pro Generation `(pos/sl2)*2π` statt
+`π+(pos/sl2)*π`. Logik ansonsten unverändert (feste Kekule-Bitposition als Winkel,
+Vater-/Mutterlinien-Farbe über `col(k)`, Highlighting, Hit-Testing — der Winkel-Wraparound in
+`faecherHit()` war bereits generisch für den vollen Kreis ausgelegt). Zusätzlich zur reinen
+Bereichserweiterung nötig: die Namens-Labels je Segment würden in der oberen Kreishälfte sonst
+kopfüber gerendert — Rotation wird deshalb bei Bedarf um 180° gekippt (`cos(rot)<0` → `+π`).
+Verifiziert: `py_compile`, `node --check`, isolierter Node-Test mit Fake-Canvas-Context (`cy`
+konstant `H/2`, Generation 1 deckt 0–360° vollständig ab, keine kopfüber gerenderten Labels).
+Browser-Test für beide Änderungen (Kartentiefe, Fächerkreis) steht noch aus.
 
 ### D. Export
 
