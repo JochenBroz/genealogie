@@ -442,8 +442,16 @@ def api_karte(pid):
     """C-011: Geodaten (Geburts- und Sterbeort) aller Ahnen des aktuellen Probanden,
     für Ahnenkreis-Karte. Personen ohne Ortszuordnung oder ohne Koordinaten für den
     jeweiligen Ort (birth/death) werden vom Client wie unbekannte Orte behandelt –
-    sie tauchen im jeweiligen Modus schlicht nicht auf."""
-    mg = int(request.args.get('gen', 8))
+    sie tauchen im jeweiligen Modus schlicht nicht auf.
+
+    Anders als /api/faecher wird hier standardmäßig keine Generationstiefe vom
+    Regler übernommen (entschieden 01.08.2026): get_ancestors() rekursiert ohnehin
+    nur so tief, wie echte Eltern-Kind-Verknüpfungen existieren, ein künstliches
+    Limit brächte für die Karte keinen Vorteil. GEN_CEILING ist nur ein technisches
+    Sicherheitsnetz gegen pathologische Daten, keine echte fachliche Grenze."""
+    GEN_CEILING = 40
+    gen_param = request.args.get('gen')
+    mg = int(gen_param) if gen_param else GEN_CEILING
     anc = get_ancestors(pid, mg)
     if not anc: abort(404)
     ids = [v['id'] for v in anc.values() if v.get('id')]
@@ -479,8 +487,11 @@ def api_karte(pid):
             'b_pid': g.get('b_pid'), 'b_lat': g.get('b_lat'), 'b_lng': g.get('b_lng'), 'b_name': g.get('b_name'),
             'd_pid': g.get('d_pid'), 'd_lat': g.get('d_lat'), 'd_lng': g.get('d_lng'), 'd_name': g.get('d_name'),
         })
+    # ungecappt (anders als /api/faecher): Karte hat keine feste Regler-Tiefe mehr,
+    # max_gen spiegelt die tatsaechlich tiefste vorkommende Generation als
+    # Skalen-Anker fuer die Farbdarstellung (genColor auf dem Client).
     max_gen = max((d['gen'] for d in data), default=0)
-    return jsonify({'data': data, 'max_gen': min(max_gen, 12)})
+    return jsonify({'data': data, 'max_gen': max(max_gen, 1)})
 
 # ── Autocomplete-Endpunkte für das Formular ────────────────────────────────
 
@@ -854,7 +865,7 @@ canvas{display:block;width:100%;height:100%;cursor:default}
             <button id="proband-pull" onclick="pullProband()" disabled
                     title="Geöffnete Person als Proband übernehmen">← aktuelle Person</button>
           </div>
-          <div class="gen-ctrl">
+          <div class="gen-ctrl" id="gen-ctrl">
             <span id="gen-label">Gen 7</span>
             <input type="range" id="gen-sl" min="2" max="12" value="7" step="1" oninput="onGenChange()">
           </div>
@@ -1613,6 +1624,9 @@ function switchView(mode) {
   document.getElementById('faecher-wrap').style.display = mode === 'faecher' ? '' : 'none';
   document.getElementById('karte-cv-wrap').style.display = mode === 'karte' ? '' : 'none';
   document.getElementById('basis-ctrl').style.display = mode === 'karte' ? 'flex' : 'none';
+  // C-011 (01.08.2026): Kartenansicht arbeitet ohne Generationstiefe-Limit,
+  // der Regler bleibt nur fuer den Ahnenfaecher relevant und wird hier ausgeblendet.
+  document.getElementById('gen-ctrl').style.display = mode === 'karte' ? 'none' : 'flex';
   if (mode === 'karte') {
     if (!karteMap) initKarte();
     loadKarte(true);
@@ -1673,8 +1687,9 @@ function addPlaceGradient(defs, placeId, gMin, gMax, maxGenSlider) {
 async function loadKarte(fit) {
   const pid = parseInt(document.getElementById('proband-id').value) || 1;
   faecherProband = pid;
-  const gen = parseInt(document.getElementById('gen-sl').value);
-  const res = await fetch(`/api/karte/${pid}?gen=${gen}`);
+  // Kein Gen-Parameter (01.08.2026): die Karte arbeitet ohne Generationstiefe-Limit,
+  // get_ancestors() rekursiert serverseitig ohnehin nur so tief wie echte Daten reichen.
+  const res = await fetch(`/api/karte/${pid}`);
   if (!res.ok) return;
   karteData = await res.json();
   closeAhnenkreis();
@@ -1709,7 +1724,10 @@ function renderKarte(fit) {
   const groups = karteGroupByPlace();
   karteGroups = groups;
   const bounds = [];
-  const maxGenSlider = parseInt(document.getElementById('gen-sl').value) || 8;
+  // Farbskala-Anker (01.08.2026): seit die Karte ohne Regler-Limit arbeitet,
+  // orientiert sich genColor() an der tatsaechlich tiefsten vorkommenden
+  // Generation (vom Server geliefert) statt an der Reglerposition.
+  const maxGenKarte = (karteData && karteData.max_gen) || 1;
   const defs = ensureKarteDefs();
   for (const placeId in groups) {
     const g = groups[placeId];
@@ -1717,9 +1735,9 @@ function renderKarte(fit) {
     const n = g.persons.length;
     const gens = g.persons.map(p => p.gen);
     const gMin = Math.min(...gens), gMax = Math.max(...gens);
-    const gradId = addPlaceGradient(defs, placeId, gMin, gMax, maxGenSlider);
+    const gradId = addPlaceGradient(defs, placeId, gMin, gMax, maxGenKarte);
     const radius = 5 + Math.sqrt(n) * 4;
-    const col = genColor(gMax, maxGenSlider);
+    const col = genColor(gMax, maxGenKarte);
     const marker = L.circleMarker([g.lat, g.lng], {
       renderer: karteRenderer, radius,
       color: col, weight: 1,
@@ -1810,7 +1828,7 @@ function openAhnenkreis(placeId, group) {
   if (ahnenkreisPlaceId === placeId) { closeAhnenkreis(); return; }
   closeAhnenkreis();
   ahnenkreisPlaceId = placeId;
-  const maxGen = parseInt(document.getElementById('gen-sl').value) || 8;
+  const maxGen = (karteData && karteData.max_gen) || 1;
 
   // andere Orte treten transparent zurueck
   Object.entries(karteMarkersByPlace).forEach(([pid, m]) => {
