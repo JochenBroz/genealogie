@@ -1927,10 +1927,14 @@ function drawFaecher() {
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
 
+  // C-011 (01.08.2026): Ahnenfaecher als voller Ahnenkreis statt Halbkreis --
+  // nutzt die Canvas-Flaeche besser aus. Logik (Kekule-Bitposition = fester
+  // Winkel, Vater-/Mutterlinien-Farbe, Highlighting) bleibt unveraendert,
+  // nur der Winkelbereich wechselt von [pi, 2*pi] auf den vollen Kreis.
   const mg = parseInt(document.getElementById('gen-sl').value);
-  const cx = W/2, cy = H-4;
+  const cx = W/2, cy = H/2;
   const ir = Math.min(W,H)*0.06;
-  const or = Math.min(W*0.49, H*0.97);
+  const or = Math.min(W,H)*0.49;
   const rw = (or-ir)/Math.max(mg,1);
   faecherHits = [];
 
@@ -1945,8 +1949,8 @@ function drawFaecher() {
     for (let pos=0; pos<sl2; pos++) {
       const k = Math.pow(2,g)+pos;
       const p = lk[k] || null;
-      const aS = Math.PI+(pos/sl2)*Math.PI;
-      const aE = Math.PI+((pos+1)/sl2)*Math.PI;
+      const aS = (pos/sl2)*2*Math.PI;
+      const aE = ((pos+1)/sl2)*2*Math.PI;
 
       const isHL = p && (p.id === highlightPid || p.id === activePid);
       const isEmpty = !p;
@@ -1978,7 +1982,12 @@ function drawFaecher() {
         if (al>20) {
           ctx.save();
           ctx.translate(cx+rm*Math.cos(am), cy+rm*Math.sin(am));
-          ctx.rotate(am+Math.PI/2);
+          // Im vollen Kreis (anders als im frueheren Halbkreis) landet die
+          // obere Haelfte sonst kopfueber -- Rotation bei Bedarf um 180° kippen,
+          // damit der Text ueberall lesbar bleibt.
+          let rot = am+Math.PI/2;
+          if (Math.cos(rot) < 0) rot += Math.PI;
+          ctx.rotate(rot);
           ctx.fillStyle='#fff';
           ctx.font=`500 ${Math.min(Math.max(rw*0.26,7),12)}px system-ui,sans-serif`;
           ctx.textAlign='center'; ctx.textBaseline='middle';
