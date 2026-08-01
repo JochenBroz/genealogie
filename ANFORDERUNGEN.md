@@ -272,9 +272,16 @@ sodass die Gesamtform des Kekule-Baums als Kontext sichtbar bleibt, aber der Ort
   lückenlos, max. 9 Personen/Ring) und Ottweiler (46 Personen, Gen 5–11, lückenlos, max. 9/Ring)
   funktionieren gut lesbar. Neunkirchen, Wellesweiler, Zweibrücken haben Generationslücken;
   durch den kompakten Radius-Start ist der Leerraum jetzt minimiert, echte Lücken bleiben sichtbar.
+- **Farbskala (entschieden 01.08.2026):** einfarbige Helligkeits-Rampe in Sepia/Bernstein
+  (`hsl(35, 55%, L%)`), `L` linear interpoliert von 88 % (Gen 1, hell) bis 20 % (Gen = aktueller
+  Wert des Generationstiefe-Reglers, dunkel). Bewusst einfarbig statt Regenbogen → kolorblind-sicher
+  und klar unterscheidbar von der bestehenden Blau/Magenta-Vater-/Mutterlinien-Farbe im Fächer
+  (`col()` in app.py) sowie vom Bernstein-Ton der Konfidenz-Badges (kein gleichzeitiges Auftreten
+  im Blickfeld). Passt zusätzlich thematisch zum „Jahresringe"-Bild. Skala ist an den
+  Generationstiefe-Regler gekoppelt, damit sie ortsübergreifend vergleichbar bleibt, auch wenn
+  sich der Regler ändert.
 - **Offen:** Skalierung/Clipping bei großem Kreisdurchmesser (bis zu 10 Ringe) am Kartenrand;
-  minimale Segmentbreite bei sehr vielen Personen in einem Ring; konkrete Farbskala (Anzahl Stufen,
-  Farbverlauf) für die Generationskodierung.
+  minimale Segmentbreite bei sehr vielen Personen in einem Ring.
 
 ---
 
