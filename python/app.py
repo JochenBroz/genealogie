@@ -718,6 +718,8 @@ canvas{display:block;width:100%;height:100%;cursor:default}
 #karte-cv{width:100%;height:100%;background:var(--s1)}
 .leaflet-div-icon{background:transparent;border:none}
 .ahnenkreis-label{font-family:system-ui,-apple-system,sans-serif;font-weight:600;fill:#fff;text-anchor:middle;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.ahnenkreis-icon path{cursor:pointer}
+.ahnenkreis-icon path.highlighted{stroke:var(--ac);stroke-width:3px;filter:brightness(1.15)}
 .karte-tip{position:absolute;bottom:8px;left:8px;font-size:11px;color:var(--ts);background:var(--s2);padding:4px 8px;border-radius:var(--r);border:.5px solid var(--bd);pointer-events:none;opacity:.9;z-index:400}
 /* ─── Rechts ─── */
 .right{overflow-y:auto;padding:14px;background:var(--bg)}
@@ -1793,8 +1795,14 @@ function buildAhnenkreisSvg(persons, maxGen, placeName) {
       // gar nicht, in Chrome nur als Artefakt) – siehe ANFORDERUNGEN.md C-011.
       const a0 = (360 / n) * i + .8, a1 = (360 / n) * (i + 1) - .8;
       const title = escHtml(`${p.vn || '?'} ${p.nn || '?'}${p.by ? ' *' + p.by : ''} · Gen ${gen}`);
+      // data-id + setHighlight() statt eigener Farblogik: nutzt dieselbe
+      // Hervorhebung wie im Rest der App (Stammdatenblatt-Karten <-> Fächer),
+      // damit Hover in beide Richtungen synchron bleibt. Klick oeffnet die
+      // Person wie im Ahnenfaecher.
       paths += `<path d="${wedgePath(r0, r1, a0, a1)}" `
-             + `fill="${col}" stroke="${escHtml(getBg())}" stroke-width="1" data-pid="${p.id}"><title>${title}</title></path>`;
+             + `fill="${col}" stroke="${escHtml(getBg())}" stroke-width="1" data-id="${p.id}" `
+             + `onmouseenter="setHighlight(${p.id})" onmouseleave="setHighlight(null)" `
+             + `onclick="loadPerson(${p.id})"><title>${title}</title></path>`;
     });
   });
   // Fuehrungslinien fuer unbelegte (Luecken-)Ringe
