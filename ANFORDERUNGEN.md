@@ -42,6 +42,7 @@ festhalten) → *Geplant* → Implementierung → *Implementiert* (mit Commit-Ve
 | E-001 | Datenbank-Backups | Implementiert | – |
 | E-002 | Versionsverwaltung des Codes (git + GitHub) | Implementiert | – |
 | F-001 | Fehler: Einstellige Tage/Monate löschen Datumsangaben beim Speichern | Implementiert | hoch |
+| F-002 | Fehler: GEDCOM-Export markiert historische Vorfahren ohne Geburtsjahr als „Living" | Implementiert | hoch |
 
 ---
 
@@ -408,6 +409,34 @@ Monat `5`). Beim Speichern gehen Tag und Monat verloren; zusätzlich wird die Ko
   mit Fehlermeldung statt stillem Datenverlust.
 - Verifiziert per parse_date-Testfällen, `node --check` des Inline-JS und End-to-End-PUT gegen
   Test-DB-Kopie (Monat/Tag/Konfidenz bleiben erhalten).
+
+#### F-002: GEDCOM-Export markiert historische Vorfahren ohne Geburtsjahr als „Living"
+**Symptom:** `find_living()` (`gedcom_export.py`) behandelte fehlendes Geburtsjahr faktisch wie
+„vermutlich noch am Leben" — bei einer Ahnenforschungs-DB meist das Gegenteil: ein historischer
+Vorfahre, dessen genaues Geburtsjahr nur nicht überliefert ist. Der Docstring beschrieb das
+korrekte Kriterium („nicht in der historischen Ahnentafel") bereits, es war aber nie
+implementiert.
+
+**Ausmaß (verifiziert 01.08.2026 an echter DB):** 226 von 624 Personen wurden als „Living"
+anonymisiert (Name/Daten durch „Living" ersetzt), davon 210 einzig weil kein Geburtsjahr
+vorlag. 182 davon (87 %) haben eine Kekule-Nummer ab Generation 5 aufwärts (bis Generation 19)
+— zweifelsfrei Blutsvorfahren, die unmöglich noch leben können.
+
+**Umsetzung (01.08.2026):** `find_living()` bezieht jetzt die Kekule-Generation aus
+`ahnentafel_entry` mit ein (`load_kekule_generations()`). Ab `MIN_LIVING_GENERATION = 4`
+(Ururgroßeltern — selbst im Extremfall mit nur 15 Jahren Generationsabstand über vier
+Generationen hinweg mindestens 60 Jahre vor dem Probanden geboren, real deutlich mehr) gilt
+eine Person unabhängig vom fehlenden Geburtsjahr als nicht mehr lebend.
+
+**Ergebnis:** 226 → 44 als „Living" markiert. Stichprobe bestätigt: tatsächlich junge/lebende
+Personen (z. B. *1976, *2009, *2014, *1947) bleiben unverändert geschützt. Verifiziert per
+Vorher/Nachher-Vergleich an echter DB (read-only) und vollem Export gegen Testkopie
+(624 Personen, 326 Familien).
+
+**Separat notiert, nicht Teil dieses Fixes:** Ein vorbestehender NOTE/CONT-Formatierungsfehler
+betrifft eine einzelne Person mit mehrzeiliger Notiz (`ged_line()` behandelt eingebettete
+Zeilenumbrüche nicht als CONT-Fortsetzung) — durch Codepfad-Analyse bestätigt unabhängig von
+diesem Fix (betroffene Person hatte schon vorher ein Geburtsjahr < Cutoff und war nie „Living").
 
 ---
 
