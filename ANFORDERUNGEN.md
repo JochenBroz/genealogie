@@ -1,8 +1,8 @@
 # Anforderungen Genealogie-App
 
 Dieses Dokument beschreibt die Anforderungen an die Genealogie-App (Familienchronik Hoffmann/Broz).
-Es ist das **Soll-Dokument** (Backlog + umgesetzte Anforderungen); der Ist-Zustand ist in
-`GENEALOGIE_PROJEKT.md` und `python/CLAUDE.md` dokumentiert.
+Es ist das **Soll-Dokument** (Backlog + umgesetzte Anforderungen); der Ist-Zustand des Codes ist
+in `python/CLAUDE.md` dokumentiert.
 
 **Workflow:** Neue Idee → Eintrag mit Status *Idee* → Diskussion (Entscheidungen im Detail-Abschnitt
 festhalten) → *Geplant* → Implementierung → *Implementiert* (mit Commit-Verweis).
@@ -26,6 +26,7 @@ festhalten) → *Geplant* → Implementierung → *Implementiert* (mit Commit-Ve
 | B-003 | Kekule-Neuberechnung mit Diff-Report | Implementiert | – |
 | B-004 | Dokumenten-Import und -Verifikation (CLI) | Implementiert | – |
 | B-005 | Sichere Defaults bei allen schreibenden Scripts | Implementiert | – |
+| B-006 | Geocoding der Orte-Tabelle | Implementiert | hoch |
 | C-001 | Dreiteilige Web-Oberfläche | Implementiert | – |
 | C-002 | Personensuche nach Name und Ort | Implementiert | – |
 | C-003 | Interaktives Fächerdiagramm | Implementiert | – |
@@ -103,6 +104,30 @@ Thumbnail-Erzeugung (Pillow optional). Subkommandos `verify` (Hash-Abgleich Date
 #### B-005: Sichere Defaults bei allen schreibenden Scripts
 Alle mutierenden Scripts bieten `--dry-run`, setzen `PRAGMA foreign_keys = ON` und nutzen das
 Upsert-Muster `INSERT OR IGNORE` + Read-back für Orte/Namen.
+
+#### B-006: Geocoding der Orte-Tabelle
+Voraussetzung für C-011 (Kartenansicht): Die Orte in `place` hatten ursprünglich keine
+Koordinaten. Script `geocode_places.py` löst Ortsnamen per Nominatim (OpenStreetMap) auf:
+`--dry-run`-Report zuerst, Rate-Limit ≥1 s/Anfrage (Nominatim-Policy), Umkreis-Bias (Default
+80 km um Neunkirchen/Saar, `--near`/`--radius`/`--no-near`) bevorzugt lokal plausible Kandidaten
+vor globaler Nominatim-Wichtigkeit, Länder-Bias DE (überstimmbar per `place.country_code`),
+manuelle Korrektur einzelner Orte per `--manual`. Nur eindeutige Treffer werden ohne
+`--write-warned` automatisch geschrieben.
+
+Historische Schreibweisen/Mehrdeutigkeiten (ca. 15 Fälle: „Fürth" → Fürth im Ostertal,
+„Kirchlingen" → Kirchlindach/Kanton Bern, „Jmsweiler"/„Jxheim" als J/I-Verwechslung alter
+Schrift → Imsweiler/Ixheim, „Sulzbach/Rhaun" als Schreibfehler → Sulzbach/Rhaunen, u.a.) wurden
+einzeln recherchiert und über `modern_name` korrigiert (`SQLite/fix_place_modern_names.sql` für
+die sicheren Fälle, weitere per Ad-hoc-`UPDATE`). Zwei Fundstellen wurden dabei außerdem als
+Dubletten erkannt und zusammengeführt (z. B. „Bubach"/„Bubach/Ostert." → ein Ortsdatensatz,
+01.08.2026).
+
+**Stand 01.08.2026:** 119 von 121 Orten haben Koordinaten. Bewusst offen gelassen (mehrdeutig,
+keine eindeutige Zuordnung ohne weitere Quellen): Rosentalerhof (mehrere gleichnamige Höfe,
+keine unterscheidenden Merkmale zur Saanen-Linie) und Weitsberg/Veitsberg (zu viele
+Kandidaten-Orte ohne Familienbezug). Nachträglich einzeln korrigiert: Steinbach → Steinbach
+(Ottweiler) statt eines ca. 20 km entfernten falschen Treffers (01.08.2026, betrifft die
+Familien Neufang/Bleymehl).
 
 ### C. Web-App (`app.py` v3)
 
@@ -390,26 +415,7 @@ Monat `5`). Beim Speichern gehen Tag und Monat verloren; zusätzlich wird die Ko
 
 | ID | Titel | Status | Priorität |
 |----|-------|--------|-----------|
-| B-006 | Geocoding der Orte-Tabelle | Geplant | hoch |
 | B-007 | Safari-Performance beim Ahnenfächer bei hoher Generationstiefe | Geplant | niedrig |
-
-### B-006: Geocoding der Orte-Tabelle
-Voraussetzung für C-011: Die 122 Orte in `place` haben bisher keine Koordinaten (`lat`/`lng` leer,
-Stand 31.07.2026). Script `geocode_places.py` löst Ortsnamen per Nominatim (OpenStreetMap) auf:
-`--dry-run`-Report zuerst, Rate-Limit ≥1 s/Anfrage (Nominatim-Policy), Länder-Bias DE (überstimmbar
-per `place.country_code`), manuelle Korrektur einzelner Orte per `--manual`. Problemfälle
-(historische Schreibweisen, Mehrdeutigkeiten wie „Fürth", „Kirchlingen/Kanton Bern") werden im
-Report ausgewiesen und von Hand nachgetragen.
-
-**Erkenntnisse aus dem ersten Dry-Run (106 aufgelöst / 35 mehrdeutig / 16 ohne Treffer):**
-- **Umkreis-Bias** ergänzt: Kandidaten im Radius (Default 80 km um Neunkirchen/Saar) werden nach
-  Distanz statt globaler Nominatim-Wichtigkeit gewählt — löst die meisten Mehrdeutigkeiten
-  (Steinbach, Altstadt, St. Johann …); `--near`/`--radius`/`--no-near` zum Steuern.
-- Fehlende Treffer sind überwiegend Transkriptions-Altlasten der Großvater-Ahnentafel
-  (J/I-Verwechslung alter Schrift: „Jmsweiler"→Imsweiler, „Jxheim"→Ixheim; Verkürzungen:
-  „O.Linxweil"→Oberlinxweiler). Korrektur über `modern_name` (historische Schreibweise bleibt),
-  Vorschläge in `SQLite/fix_place_modern_names.sql`; unsichere Fälle dort als Kommentar →
-  offene Forschungsfragen.
 
 ### B-007: Safari-Performance beim Ahnenfächer bei hoher Generationstiefe
 Beobachtet 01.08.2026: Bei Generationstiefe 12 (bis zu 4096 Canvas-Pfade pro Redraw in

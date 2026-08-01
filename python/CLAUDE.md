@@ -6,7 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A personal genealogy (Ahnenforschung) toolkit: a SQLite database plus a set of standalone Python scripts (no package structure, no `requirements.txt`, no tests, no linter config). One script runs a local Flask web UI for browsing the family tree; the others are one-shot CLI tools for importing/exporting data. All UI text, CLI output, and most comments are in German — match that when editing user-facing strings.
 
-There is no git repository here (`git init` has not been run), so there is no commit history to consult for context.
+This is a git repository with a private GitHub remote (`github.com/JochenBroz/genealogie`). `.gitignore` excludes the DB, backups, and the data/document staging folders (`Documents/`, `JSON/`, `toImport/`, `to-extern/`, `from-extern/`) — only code, schema, and JSON import files are tracked. Commit after meaningful changes with a descriptive German message; the user pushes personally (don't `git push`).
+
+## Requirements & decision log
+
+`../ANFORDERUNGEN.md` (project root) is the living requirements/backlog document and the actual source of truth for *why* the code looks the way it does — read it before non-trivial changes. Workflow: new ideas start as Backlog entries, get discussed (decisions and rationale recorded inline, including reversed/superseded decisions), then implemented and moved to the matching section (`A`–`F`) with a dated implementation note. Propose non-trivial changes before implementing them; update `ANFORDERUNGEN.md` and commit alongside the code change, not as an afterthought.
 
 ## Directory layout
 
@@ -73,11 +77,17 @@ python3 gedcom_export.py --db genealogie.db --out export.ged
 python3 gedcom_export.py --db genealogie.db --out export.ged --include-living --verbose
 ```
 
+**Geocode `place` rows** (`geocode_places.py`) — resolves `historical_name`/`modern_name` via Nominatim (OpenStreetMap), writes `lat`/`lng`. Safe by default: `--dry-run` first, only unambiguous matches are written unless `--write-warned`; distance-bias re-ranking (`--near`/`--radius`, default 80 km around Neunkirchen/Saar) picks the locally plausible candidate over global Nominatim "importance"; `--manual <place_id> <lat> <lng>` for one-off corrections. Rate-limited to ≥1 req/s per Nominatim's usage policy — a full `--dry-run` over ~120 places takes a couple of minutes.
+```bash
+python3 geocode_places.py --db genealogie.db --dry-run
+python3 geocode_places.py --db genealogie.db --manual 97 49.4071 7.2107
+```
+
 ## Two Flask apps — read this before editing either
 
 `app.py` and `app-2.py` are two *different* UIs over the same DB/API shape, and the naming is misleading:
 
-- **`app.py`** is the current one (its own docstring calls itself "v2"): a single-page, three-pane layout (search + fan chart on the left, Stammdatenblatt on the right), fan chart drawn on an inline `<canvas>`, all in one file with an f-string `HTML` blob. This is the one to modify for UI work unless told otherwise.
+- **`app.py`** is the current one (its own docstring calls itself "v2"): a single-page, three-pane layout (search + a Fächer/Karte view-toggle on the left, Stammdatenblatt on the right), all in one file with an f-string `HTML` blob. The left pane has two interchangeable views sharing the same Proband/Generationstiefe controls: the classic Ahnenfächer (full-circle radial diagram on an inline `<canvas>`, Kekule-bit-position angles, `drawFaecher()`) and the Ahnenkarte (Leaflet/OSM map, one point per birthplace/deathplace sized by ancestor count, `renderKarte()`/`/api/karte/<pid>`) — clicking a map point expands it in-place into an "Ahnenkreis" (concentric per-generation ring SVG, `buildAhnenkreisSvg()`). This is the one to modify for UI work unless told otherwise.
 - **`app-2.py`** is the older, multi-page predecessor (separate `/person/<id>` and `/faecher/<id>` routes via `render_template_string`, Jinja `{{ }}` templating for the fan chart data). Treat it as legacy/reference, not the active app.
 
 Both independently re-implement the same DB-reading helpers (`get_ancestors`, `build_stammdaten`, `search_persons`, the `NAME_SQL`/`FAECHER_QUERY` snippets, `person_name_at`/`pname`) — there is no shared module. If you fix a bug in one app's query logic, check whether the same bug exists in the other file.
