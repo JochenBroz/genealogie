@@ -330,8 +330,16 @@ Randbreite `1` → `1.5` für mehr Präsenz. Die Füllung (radialer Gradient) bl
 eigentliche Generations-Information. Verifiziert: `py_compile`, `node --check`, isolierter
 Node-Test (Kontur für Ort mit nur jungen und Ort mit alter Generation identisch, Füllung
 weiterhin pro Ort unterschiedlich, Hover-Highlight/Reset stellt den korrekten Default-Wert
-wieder her). Browser-Test für alle drei Änderungen dieser Runde (Kartentiefe, Fächerkreis,
-Außenkontur) steht noch aus.
+wieder her).
+
+**Zeichenreihenfolge nach Größe (01.08.2026):** Große Punkte konnten kleinere an nahegelegenen
+Orten vollständig verdecken. Orte werden vor dem Zeichnen jetzt nach Personenzahl absteigend
+sortiert, sodass große Kreise zuerst (unten) und kleine zuletzt (oben) gezeichnet werden —
+SVG-Malreihenfolge entspricht der Hinzufüge-Reihenfolge im gemeinsamen Renderer. Verifiziert:
+`py_compile`, `node --check`, isolierter Node-Test mit absichtlich „falscher" Eingabereihenfolge
+(klein/riesig/mittel in den Rohdaten) — tatsächliche Zeichenreihenfolge ist trotzdem korrekt
+absteigend nach Radius. Browser-Test für alle Änderungen dieser Runde (Kartentiefe, Fächerkreis,
+Außenkontur, Zeichenreihenfolge) steht noch aus.
 
 ### D. Export
 
