@@ -259,7 +259,18 @@ Endpunkt hat jedoch Länge null und wird nicht gerendert. Orte mit mehreren Pers
 zwischen den Segmenten existiert. Fix: dieser Spalt wird jetzt einheitlich auch bei genau einer
 Person je Ring angewendet — praktisch ein Vollkreis, aber mathematisch wohldefiniert. Verifiziert
 per isolierten Node-Tests von `buildAhnenkreisSvg` (n=1 im innersten Ring und in äußeren
-Ringen, Regressionstest für Mehrpersonen-Ringe). Browser-Test steht noch aus.
+Ringen, Regressionstest für Mehrpersonen-Ringe).
+
+**Klick/Highlighting am Ahnenkreis (01.08.2026):** Segmente sind jetzt klickbar (`loadPerson`,
+öffnet das Stammdatenblatt wie im Fächer) und tragen `data-id` statt eines bloßen `data-pid` —
+Hover nutzt damit die bestehende generische `setHighlight()`-Kette (Suchtreffer,
+Eltern-/Geschwister-/Kinder-Karten, Fächer), Highlight läuft also bidirektional zwischen
+Stammdatenblatt und Ahnenkreis. Farblich bewusst nicht das Fächer-eigene Canvas-Amber
+(`#FFB800`) übernommen, sondern die App-weite Akzentfarbe `var(--ac)` per `stroke` +
+`filter:brightness()` (SVG-Äquivalent zum `outline`-Highlight der DOM-Karten) — konsistenter
+mit dem Rest der App. Verifiziert: `py_compile`, `node --check`, isolierter Node-Test von
+`buildAhnenkreisSvg` (korrekt generiertes `data-id`/`onclick`/`onmouseenter`/`onmouseleave`).
+Browser-Test steht noch aus.
 
 ### D. Export
 
@@ -311,6 +322,7 @@ Monat `5`). Beim Speichern gehen Tag und Monat verloren; zusätzlich wird die Ko
 | ID | Titel | Status | Priorität |
 |----|-------|--------|-----------|
 | B-006 | Geocoding der Orte-Tabelle | Geplant | hoch |
+| B-007 | Safari-Performance beim Ahnenfächer bei hoher Generationstiefe | Geplant | niedrig |
 
 ### B-006: Geocoding der Orte-Tabelle
 Voraussetzung für C-011: Die 122 Orte in `place` haben bisher keine Koordinaten (`lat`/`lng` leer,
@@ -329,6 +341,15 @@ Report ausgewiesen und von Hand nachgetragen.
   „O.Linxweil"→Oberlinxweiler). Korrektur über `modern_name` (historische Schreibweise bleibt),
   Vorschläge in `SQLite/fix_place_modern_names.sql`; unsichere Fälle dort als Kommentar →
   offene Forschungsfragen.
+
+### B-007: Safari-Performance beim Ahnenfächer bei hoher Generationstiefe
+Beobachtet 01.08.2026: Bei Generationstiefe 12 (bis zu 4096 Canvas-Pfade pro Redraw in
+`drawFaecher()`) bleibt Chrome flüssig, Safari zeigt Performance-Probleme. Die Kartenansicht
+(C-011) ist davon nicht betroffen — dort skaliert die Zeichenlast nicht mit der
+Generationstiefe (ein SVG-Punkt pro Ort, der Ahnenkreis selbst bleibt klein). Nutzer arbeitet
+vorerst mit Chrome weiter, daher niedrige Priorität. Mögliche spätere Ansätze: Redraw-Frequenz
+drosseln, nur sichtbaren Ausschnitt zeichnen, oder ab hoher Generationstiefe auf die
+Kartendarstellung verweisen.
 
 ---
 
