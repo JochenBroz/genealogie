@@ -715,7 +715,6 @@ canvas{display:block;width:100%;height:100%;cursor:default}
 .view-toggle button:not(.active):hover{background:var(--s0)}
 .basis-ctrl{display:flex;align-items:center;gap:4px}
 .basis-ctrl span{font-size:11px;color:var(--ts)}
-#karte-cv-wrap{display:none}
 #karte-cv{width:100%;height:100%;background:var(--s1)}
 .leaflet-div-icon{background:transparent;border:none}
 .ahnenkreis-label{font-family:system-ui,-apple-system,sans-serif;font-weight:600;fill:#fff;text-anchor:middle;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.5)}
@@ -857,7 +856,7 @@ canvas{display:block;width:100%;height:100%;cursor:default}
       <div class="faecher-canvas" id="faecher-wrap">
         <canvas id="faecher-cv"></canvas>
       </div>
-      <div class="faecher-canvas" id="karte-cv-wrap">
+      <div class="faecher-canvas" id="karte-cv-wrap" style="display:none">
         <div id="karte-cv"></div>
         <div class="karte-tip">Punktgröße = Personenzahl · Klick auf einen Ort öffnet den Ahnenkreis</div>
       </div>
