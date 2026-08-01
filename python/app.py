@@ -1735,7 +1735,11 @@ function renderKarte(fit) {
   // Generation (vom Server geliefert) statt an der Reglerposition.
   const maxGenKarte = (karteData && karteData.max_gen) || 1;
   const defs = ensureKarteDefs();
-  for (const placeId in groups) {
+  // Groesste zuerst zeichnen, kleinste zuletzt (01.08.2026): SVG-Malreihenfolge
+  // entspricht der Hinzufuege-Reihenfolge -- so liegen kleine Punkte oben und
+  // werden nicht von grossen verdeckt.
+  const placeIds = Object.keys(groups).sort((a, b) => groups[b].persons.length - groups[a].persons.length);
+  for (const placeId of placeIds) {
     const g = groups[placeId];
     bounds.push([g.lat, g.lng]);
     const n = g.persons.length;
