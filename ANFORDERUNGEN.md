@@ -227,13 +227,40 @@ Umschalter im Fächer-Bereich zwischen Fächer- und Kartendarstellung (Leaflet +
 - **Punkte:** ein Punkt pro Geburtsort, Fläche ∝ Personenzahl (Wurzel-Skalierung; Wiebelskirchen
   allein hat 57 Geburten). Punktfarbe neutral — Generationsfarbe scheidet aus, da Orte viele
   Generationen mischen.
-- **Interaktion:** Klick → Popup mit Personenliste, Klick auf Person lädt Stammdatenblatt;
-  Anbindung an bestehende Highlight-Synchronisation.
-- **Stufen:** V1 nur Geburtsorts-Punkte. V2 zuschaltbare Eltern-Linien (Geburtsort Kind →
-  Geburtsort Elternteil), Linienfarbe nach Generationsabstand — zeigt Zuwanderung der Linien
-  (z.B. Einz aus Kanton Bern, Reinshagen aus Hessen). Sterbeorte ggf. später als eigener Layer.
+- **Interaktion:** Klick auf einen Ort verwandelt den Punkt in-place in den **Ahnenkreis** (s. u.);
+  alle anderen Orte treten transparent zurück. Klick ins Leere schließt den Ahnenkreis wieder und
+  stellt die normale Punktkarte her. Klick auf ein Segment/eine Person im Ahnenkreis lädt das
+  Stammdatenblatt; Anbindung an bestehende Highlight-Synchronisation.
+- **Stufen:** V1 nur Geburtsorts-Punkte + Ahnenkreis. V2 zuschaltbare Eltern-Linien (Geburtsort
+  Kind → Geburtsort Elternteil), Linienfarbe nach Generationsabstand — zeigt Zuwanderung der
+  Linien (z.B. Einz aus Kanton Bern, Reinshagen aus Hessen). Sterbeorte ggf. später als eigener
+  Layer.
 - **Verworfen:** Geburt-Tod-Linien pro Person (meist identische/benachbarte Orte, viel Clutter,
   wenig Erkenntnis).
+
+**Ahnenkreis (Detailansicht eines Ortes, Entscheidungen aus Diskussion 01.08.2026):**
+Statt eines Ahnenfächers (Halbkreis-Segmente) ein konzentrisches Ringdiagramm ("Jahresringe"):
+jede Generation (Kekule-Generation = ⌊log₂(kekule_nr)⌋) ist ein Ring, die Personen dieser
+Generation am angeklickten Ort sind Segmente innerhalb ihres Rings (1 Person → voller Ring,
+5 Personen → 5 Tortenstücke). Alle Personen, die *nicht* am angeklickten Ort geboren wurden
+(bzw. gestorben sind, s. Umschalter), sind transparent — sie treten als "Geisterringe" zurück,
+sodass die Gesamtform des Kekule-Baums als Kontext sichtbar bleibt, aber der Ort im Fokus ist.
+- **Ringradius = absolute Generation** (nicht Rang der belegten Generationen): Ring "Generation 9"
+  bedeutet an jedem Ort auf der Karte dasselbe. Bei Generationslücken an einem Ort (z.B.
+  Neunkirchen: Personen in Gen 1–4, dann Sprung zu Gen 9–10) bleiben Zwischenringe leer/unsichtbar
+  — akzeptierter Trade-off für ortsübergreifende Vergleichbarkeit.
+- **Segmentwinkel nach Kekule-Bitmuster:** Winkel = (kekule_nr − 2^Generation) / 2^Generation × 360°.
+  Die reine Väterlinie (Kekule = 2ⁿ) liegt dadurch immer bei 0° — an jedem Ort, in jeder Generation.
+  Segmente verschiedener Orte sind so direkt vergleichbar, Väter-/Mütterlinien-Muster bleiben
+  erkennbar (nicht nur eine willkürliche Reihenfolge).
+- **Umschalter Geburts-/Sterbeort:** bestimmt nur, welche Personen als Segmente zählen (Filter auf
+  Event-Typ), ändert nichts an Ringradius-/Winkel-Logik.
+- **Geprüfte Grenzfälle (Datenstand 31.07.2026):** Wiebelskirchen (56 Personen, Gen 2–11,
+  lückenlos, max. 9 Personen/Ring) und Ottweiler (46 Personen, Gen 5–11, lückenlos, max. 9/Ring)
+  funktionieren gut lesbar. Neunkirchen, Wellesweiler, Zweibrücken haben Generationslücken
+  (bewusst akzeptierter Trade-off, s.o.).
+- **Offen:** Skalierung/Clipping bei großem Kreisdurchmesser (bis zu 10 Ringe) am Kartenrand;
+  minimale Segmentbreite bei sehr vielen Personen in einem Ring.
 
 ---
 
