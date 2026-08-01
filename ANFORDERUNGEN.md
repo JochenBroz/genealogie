@@ -270,7 +270,26 @@ Stammdatenblatt und Ahnenkreis. Farblich bewusst nicht das Fächer-eigene Canvas
 `filter:brightness()` (SVG-Äquivalent zum `outline`-Highlight der DOM-Karten) — konsistenter
 mit dem Rest der App. Verifiziert: `py_compile`, `node --check`, isolierter Node-Test von
 `buildAhnenkreisSvg` (korrekt generiertes `data-id`/`onclick`/`onmouseenter`/`onmouseleave`).
-Browser-Test steht noch aus.
+
+**Hover-Highlight + fester Marker für aktive Person (01.08.2026):** Workflow-Lücke behoben —
+im nicht aufgefalteten Modus war nicht erkennbar, wo eine Person gelebt hat, und der Weg zum
+Ahnenkreis am richtigen Ort war umständlich. Zwei ergänzende Mechaniken, beide auf dem
+bestehenden Highlight-System aufgesetzt:
+- **Hover:** `setHighlight()` hebt jetzt zusätzlich den passenden Orts-Punkt hervor (dickerer
+  Rand in Akzentfarbe), sobald die Maus über eine Person zeigt (Stammdatenblatt-Karten,
+  Ahnenkreis-Segmente, Suchtreffer) — reines Zeigen, kein Auto-Auffalten (würde beim schnellen
+  Durchfahren mehrerer Karten nur flackern).
+- **Fester Marker:** Die Person, deren Stammdatenblatt offen ist, bekommt unabhängig davon, ob
+  sie Teil der aktuell geladenen Ahnen-Daten ist, einen bleibenden, pulsierenden Punkt am
+  Geburts-/Sterbeort (je nach Umschalter). Klick öffnet den Ahnenkreis, falls am Ort bereits
+  Ahnen-Daten vorliegen, sonst wird nur dorthin gezoomt (z. B. bei Geschwistern, Partnern,
+  Nachkommen außerhalb des Ahnentafel-Datensatzes — dafür liefert `/api/person/<pid>` jetzt
+  zusätzlich Geokoordinaten). Entscheidung auf Rückfrage bestätigt: soll für *jede* offene
+  Person funktionieren, nicht nur für Ahnen im aktuellen Kartenumfang.
+Verifiziert: `py_compile`, `node --check`, Endpoint-Test gegen echte DB, isolierter Node-Test
+mit Fake-Leaflet (7 Szenarien: Hover setzen/zurücksetzen, Marker für Person im/außerhalb des
+Datensatzes, fehlende Koordinaten, Todesort-Basis, Ausblenden bei offenem Ahnenkreis am selben
+Ort). Browser-Test steht noch aus.
 
 ### D. Export
 
