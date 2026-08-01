@@ -1586,6 +1586,7 @@ let viewMode = 'faecher';          // 'faecher' | 'karte'
 let mapBasis = 'birth';            // 'birth' | 'death'
 let karteData = null;              // letzte /api/karte-Antwort (roh)
 let karteMap = null;               // Leaflet-Map-Instanz
+let karteRenderer = null;          // eigener SVG-Renderer (fuer Gradient-Defs)
 let karteLayer = null;             // LayerGroup mit den Orts-Punkten
 let karteMarkersByPlace = {};      // place_id -> Leaflet-Marker
 let ahnenkreisMarker = null;       // aktuell offener Ahnenkreis (divIcon-Marker)
@@ -1617,8 +1618,42 @@ function initKarte() {
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18, attribution: '&copy; OpenStreetMap-Mitwirkende'
   }).addTo(karteMap);
+  karteRenderer = L.svg({ padding: 0.5 }).addTo(karteMap);
   karteLayer = L.layerGroup().addTo(karteMap);
   karteMap.on('click', () => closeAhnenkreis());
+}
+
+// Liefert das <defs>-Element im eigenen SVG-Renderer (angelegt falls noetig)
+// und leert es, damit bei jedem renderKarte() nur die aktuell gueltigen
+// Gradienten enthalten sind.
+function ensureKarteDefs() {
+  const svg = karteRenderer._container;
+  let defs = svg.querySelector('defs');
+  if (!defs) {
+    defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+    svg.insertBefore(defs, svg.firstChild);
+  }
+  defs.innerHTML = '';
+  return defs;
+}
+
+// Radialer Farbverlauf je Ort: Zentrum = juengste dort vertretene Generation,
+// Rand = aelteste – nutzt dieselbe Sepia-Skala wie der Ahnenkreis (genColor),
+// damit Punkt- und Kreisdarstellung farblich konsistent bleiben.
+function addPlaceGradient(defs, placeId, gMin, gMax, maxGenSlider) {
+  const id = `karte-grad-${placeId}`;
+  const grad = document.createElementNS('http://www.w3.org/2000/svg', 'radialGradient');
+  grad.setAttribute('id', id);
+  grad.setAttribute('cx', '50%'); grad.setAttribute('cy', '50%'); grad.setAttribute('r', '50%');
+  const stop0 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
+  stop0.setAttribute('offset', '0%');
+  stop0.setAttribute('stop-color', genColor(gMin, maxGenSlider));
+  const stop1 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
+  stop1.setAttribute('offset', '100%');
+  stop1.setAttribute('stop-color', genColor(gMax, maxGenSlider));
+  grad.appendChild(stop0); grad.appendChild(stop1);
+  defs.appendChild(grad);
+  return id;
 }
 
 async function loadKarte(fit) {
@@ -1646,24 +1681,26 @@ function karteGroupByPlace() {
   return groups;
 }
 
-function accentColor() {
-  return getComputedStyle(document.body).getPropertyValue('--ac').trim() || '#185fa5';
-}
-
 function renderKarte(fit) {
   if (!karteMap) return;
   karteLayer.clearLayers();
   karteMarkersByPlace = {};
   const groups = karteGroupByPlace();
   const bounds = [];
-  const ac = accentColor();
+  const maxGenSlider = parseInt(document.getElementById('gen-sl').value) || 8;
+  const defs = ensureKarteDefs();
   for (const placeId in groups) {
     const g = groups[placeId];
     bounds.push([g.lat, g.lng]);
     const n = g.persons.length;
+    const gens = g.persons.map(p => p.gen);
+    const gMin = Math.min(...gens), gMax = Math.max(...gens);
+    const gradId = addPlaceGradient(defs, placeId, gMin, gMax, maxGenSlider);
     const radius = 5 + Math.sqrt(n) * 4;
     const marker = L.circleMarker([g.lat, g.lng], {
-      radius, color: ac, weight: 1, fillOpacity: .55, fillColor: ac
+      renderer: karteRenderer, radius,
+      color: genColor(gMax, maxGenSlider), weight: 1,
+      fillOpacity: .8, fillColor: `url(#${gradId})`
     }).addTo(karteLayer);
     marker.bindTooltip(`${g.name || 'Unbekannter Ort'} (${n})`, { direction: 'top' });
     marker.on('click', e => { L.DomEvent.stopPropagation(e); openAhnenkreis(placeId, g); });
@@ -1685,9 +1722,9 @@ function genColor(gen, maxGen) {
 function closeAhnenkreis() {
   if (ahnenkreisMarker) { karteMap.removeLayer(ahnenkreisMarker); ahnenkreisMarker = null; }
   if (ahnenkreisPlaceId != null && karteMarkersByPlace[ahnenkreisPlaceId]) {
-    karteMarkersByPlace[ahnenkreisPlaceId].setStyle({ opacity: 1, fillOpacity: .55 });
+    karteMarkersByPlace[ahnenkreisPlaceId].setStyle({ opacity: 1, fillOpacity: .8 });
   }
-  Object.values(karteMarkersByPlace).forEach(m => m.setStyle({ opacity: 1, fillOpacity: .55 }));
+  Object.values(karteMarkersByPlace).forEach(m => m.setStyle({ opacity: 1, fillOpacity: .8 }));
   ahnenkreisPlaceId = null;
 }
 
