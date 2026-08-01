@@ -435,6 +435,51 @@ def api_faecher(pid):
     max_gen = max((int(math.log2(k)) for k in anc if k>0), default=0)
     return jsonify({'data':data,'max_gen':min(max_gen,12)})
 
+@app.route("/api/karte/<int:pid>")
+def api_karte(pid):
+    """C-011: Geodaten (Geburts- und Sterbeort) aller Ahnen des aktuellen Probanden,
+    für Ahnenkreis-Karte. Personen ohne Ortszuordnung oder ohne Koordinaten für den
+    jeweiligen Ort (birth/death) werden vom Client wie unbekannte Orte behandelt –
+    sie tauchen im jeweiligen Modus schlicht nicht auf."""
+    mg = int(request.args.get('gen', 8))
+    anc = get_ancestors(pid, mg)
+    if not anc: abort(404)
+    ids = [v['id'] for v in anc.values() if v.get('id')]
+    conn = db()
+    geo = {}
+    if ids:
+        placeholders = ','.join('?' * len(ids))
+        rows = conn.execute(f"""
+            SELECT p.id,
+                   p.birth_place_id AS b_pid, bpl.lat AS b_lat, bpl.lng AS b_lng,
+                   COALESCE(bpl.modern_name, bpl.historical_name) AS b_name,
+                   ds.place_id AS d_pid, dpl.lat AS d_lat, dpl.lng AS d_lng,
+                   COALESCE(dpl.modern_name, dpl.historical_name) AS d_name
+            FROM person p
+            LEFT JOIN place bpl ON bpl.id = p.birth_place_id
+            LEFT JOIN (
+                SELECT ep.person_id, e.place_id FROM event_participant ep
+                JOIN event e ON e.id = ep.event_id
+                WHERE e.event_type='death' AND ep.role='deceased'
+            ) ds ON ds.person_id = p.id
+            LEFT JOIN place dpl ON dpl.id = ds.place_id
+            WHERE p.id IN ({placeholders})
+        """, ids).fetchall()
+        geo = {r['id']: dict(r) for r in rows}
+    conn.close()
+    data = []
+    for k, v in anc.items():
+        g = geo.get(v.get('id'), {})
+        gen = int(math.log2(k)) if k > 0 else 0
+        data.append({
+            'k': k, 'gen': gen, 'id': v.get('id'), 'vn': v.get('vn', ''), 'nn': v.get('nn', ''),
+            'by': v.get('birth_year'),
+            'b_pid': g.get('b_pid'), 'b_lat': g.get('b_lat'), 'b_lng': g.get('b_lng'), 'b_name': g.get('b_name'),
+            'd_pid': g.get('d_pid'), 'd_lat': g.get('d_lat'), 'd_lng': g.get('d_lng'), 'd_name': g.get('d_name'),
+        })
+    max_gen = max((d['gen'] for d in data), default=0)
+    return jsonify({'data': data, 'max_gen': min(max_gen, 12)})
+
 # ── Autocomplete-Endpunkte für das Formular ────────────────────────────────
 
 @app.route("/api/places")
@@ -611,6 +656,8 @@ HTML = r"""<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Genealogie</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -662,6 +709,17 @@ header span{color:var(--ts);font-size:13px}
 .gen-ctrl input[type=range]{width:60px}
 canvas{display:block;width:100%;height:100%;cursor:default}
 .faecher-canvas{flex:1;min-height:0;position:relative;border:.5px solid var(--bd);border-radius:var(--r);overflow:hidden;background:var(--s1)}
+.view-toggle{display:flex;border:.5px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.view-toggle button{font-size:11px;padding:3px 10px;border:none;background:var(--s1);color:var(--ts);cursor:pointer}
+.view-toggle button.active{background:var(--ac);color:#fff}
+.view-toggle button:not(.active):hover{background:var(--s0)}
+.basis-ctrl{display:flex;align-items:center;gap:4px}
+.basis-ctrl span{font-size:11px;color:var(--ts)}
+#karte-cv-wrap{display:none}
+#karte-cv{width:100%;height:100%;background:var(--s1)}
+.leaflet-div-icon{background:transparent;border:none}
+.ahnenkreis-label{font-family:system-ui,-apple-system,sans-serif;font-weight:600;fill:#fff;text-anchor:middle;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.karte-tip{position:absolute;bottom:8px;left:8px;font-size:11px;color:var(--ts);background:var(--s2);padding:4px 8px;border-radius:var(--r);border:.5px solid var(--bd);pointer-events:none;opacity:.9;z-index:400}
 /* ─── Rechts ─── */
 .right{overflow-y:auto;padding:14px;background:var(--bg)}
 .stamp-section{margin-bottom:10px}
@@ -771,11 +829,22 @@ canvas{display:block;width:100%;height:100%;cursor:default}
     </div>
     <div class="faecher-wrap">
       <div class="faecher-header">
-        <label>Ahnenfächer</label>
+        <label id="view-label">Ahnenfächer</label>
         <div style="display:flex;gap:8px;align-items:center">
+          <div class="view-toggle">
+            <button id="view-btn-faecher" class="active" onclick="switchView('faecher')">Fächer</button>
+            <button id="view-btn-karte" onclick="switchView('karte')">Karte</button>
+          </div>
+          <div class="basis-ctrl" id="basis-ctrl" style="display:none">
+            <span>Ort:</span>
+            <select id="basis-sel" onchange="onBasisChange()">
+              <option value="birth">Geburt</option>
+              <option value="death">Tod</option>
+            </select>
+          </div>
           <div class="proband-ctrl">
             <span>Proband:</span>
-            <input type="number" id="proband-id" value="1" min="1" onchange="loadFaecher()">
+            <input type="number" id="proband-id" value="1" min="1" onchange="loadCurrentView(true)">
             <button id="proband-pull" onclick="pullProband()" disabled
                     title="Geöffnete Person als Proband übernehmen">← aktuelle Person</button>
           </div>
@@ -787,6 +856,10 @@ canvas{display:block;width:100%;height:100%;cursor:default}
       </div>
       <div class="faecher-canvas" id="faecher-wrap">
         <canvas id="faecher-cv"></canvas>
+      </div>
+      <div class="faecher-canvas" id="karte-cv-wrap">
+        <div id="karte-cv"></div>
+        <div class="karte-tip">Punktgröße = Personenzahl · Klick auf einen Ort öffnet den Ahnenkreis</div>
       </div>
     </div>
   </div>
@@ -1271,7 +1344,7 @@ function setHighlight(pid) {
 function pullProband() {
   if (!activePid) return;
   document.getElementById('proband-id').value = activePid;
-  loadFaecher();
+  loadCurrentView(true);
 }
 
 async function loadPerson(pid) {
@@ -1500,8 +1573,206 @@ async function loadFaecher() {
 function onGenChange() {
   const v = document.getElementById('gen-sl').value;
   document.getElementById('gen-label').textContent = `Gen ${v}`;
-  loadFaecher();
+  loadCurrentView(false);
 }
+
+function loadCurrentView(fit) {
+  if (viewMode === 'karte') loadKarte(!!fit); else loadFaecher();
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// C-011: Ahnenkarte – Punkte je Ort + Ahnenkreis beim Anklicken
+// ══════════════════════════════════════════════════════════════════════════
+let viewMode = 'faecher';          // 'faecher' | 'karte'
+let mapBasis = 'birth';            // 'birth' | 'death'
+let karteData = null;              // letzte /api/karte-Antwort (roh)
+let karteMap = null;               // Leaflet-Map-Instanz
+let karteLayer = null;             // LayerGroup mit den Orts-Punkten
+let karteMarkersByPlace = {};      // place_id -> Leaflet-Marker
+let ahnenkreisMarker = null;       // aktuell offener Ahnenkreis (divIcon-Marker)
+let ahnenkreisPlaceId = null;
+
+function switchView(mode) {
+  viewMode = mode;
+  document.getElementById('view-btn-faecher').classList.toggle('active', mode === 'faecher');
+  document.getElementById('view-btn-karte').classList.toggle('active', mode === 'karte');
+  document.getElementById('view-label').textContent = mode === 'faecher' ? 'Ahnenfächer' : 'Ahnenkarte';
+  document.getElementById('faecher-wrap').style.display = mode === 'faecher' ? '' : 'none';
+  document.getElementById('karte-cv-wrap').style.display = mode === 'karte' ? '' : 'none';
+  document.getElementById('basis-ctrl').style.display = mode === 'karte' ? 'flex' : 'none';
+  if (mode === 'karte') {
+    if (!karteMap) initKarte();
+    loadKarte(true);
+    setTimeout(() => karteMap && karteMap.invalidateSize(), 60);
+  }
+}
+
+function onBasisChange() {
+  mapBasis = document.getElementById('basis-sel').value;
+  closeAhnenkreis();
+  renderKarte();
+}
+
+function initKarte() {
+  karteMap = L.map('karte-cv', { zoomControl: true }).setView([49.35, 7.18], 8);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18, attribution: '&copy; OpenStreetMap-Mitwirkende'
+  }).addTo(karteMap);
+  karteLayer = L.layerGroup().addTo(karteMap);
+  karteMap.on('click', () => closeAhnenkreis());
+}
+
+async function loadKarte(fit) {
+  const pid = parseInt(document.getElementById('proband-id').value) || 1;
+  faecherProband = pid;
+  const gen = parseInt(document.getElementById('gen-sl').value);
+  const res = await fetch(`/api/karte/${pid}?gen=${gen}`);
+  if (!res.ok) return;
+  karteData = await res.json();
+  closeAhnenkreis();
+  renderKarte(fit);
+}
+
+function karteGroupByPlace() {
+  const groups = {};
+  if (!karteData) return groups;
+  const pfx = mapBasis === 'birth' ? 'b' : 'd';
+  for (const p of karteData.data) {
+    const placeId = p[pfx + '_pid'], lat = p[pfx + '_lat'], lng = p[pfx + '_lng'];
+    // Personen ohne Ort oder ohne Koordinaten: wie unbekannter Ort behandelt, tauchen nicht auf.
+    if (placeId == null || lat == null || lng == null) continue;
+    if (!groups[placeId]) groups[placeId] = { lat, lng, name: p[pfx + '_name'], persons: [] };
+    groups[placeId].persons.push(p);
+  }
+  return groups;
+}
+
+function accentColor() {
+  return getComputedStyle(document.body).getPropertyValue('--ac').trim() || '#185fa5';
+}
+
+function renderKarte(fit) {
+  if (!karteMap) return;
+  karteLayer.clearLayers();
+  karteMarkersByPlace = {};
+  const groups = karteGroupByPlace();
+  const bounds = [];
+  const ac = accentColor();
+  for (const placeId in groups) {
+    const g = groups[placeId];
+    bounds.push([g.lat, g.lng]);
+    const n = g.persons.length;
+    const radius = 5 + Math.sqrt(n) * 4;
+    const marker = L.circleMarker([g.lat, g.lng], {
+      radius, color: ac, weight: 1, fillOpacity: .55, fillColor: ac
+    }).addTo(karteLayer);
+    marker.bindTooltip(`${g.name || 'Unbekannter Ort'} (${n})`, { direction: 'top' });
+    marker.on('click', e => { L.DomEvent.stopPropagation(e); openAhnenkreis(placeId, g); });
+    karteMarkersByPlace[placeId] = marker;
+  }
+  if (fit && bounds.length) karteMap.fitBounds(bounds, { padding: [30, 30], maxZoom: 11 });
+}
+
+// ── Ahnenkreis ───────────────────────────────────────────────────────────
+// Farbskala: einfarbige Sepia-Helligkeitsrampe nach absoluter Generation
+// (siehe ANFORDERUNGEN.md C-011). L interpoliert 88% (Gen 1) → 20% (Gen = Regler-Max).
+function genColor(gen, maxGen) {
+  const span = Math.max(maxGen - 1, 1);
+  const t = Math.min(Math.max((gen - 1) / span, 0), 1);
+  const L = 88 - t * (88 - 20);
+  return `hsl(35,55%,${L.toFixed(0)}%)`;
+}
+
+function closeAhnenkreis() {
+  if (ahnenkreisMarker) { karteMap.removeLayer(ahnenkreisMarker); ahnenkreisMarker = null; }
+  if (ahnenkreisPlaceId != null && karteMarkersByPlace[ahnenkreisPlaceId]) {
+    karteMarkersByPlace[ahnenkreisPlaceId].setStyle({ opacity: 1, fillOpacity: .55 });
+  }
+  Object.values(karteMarkersByPlace).forEach(m => m.setStyle({ opacity: 1, fillOpacity: .55 }));
+  ahnenkreisPlaceId = null;
+}
+
+function openAhnenkreis(placeId, group) {
+  if (ahnenkreisPlaceId === placeId) { closeAhnenkreis(); return; }
+  closeAhnenkreis();
+  ahnenkreisPlaceId = placeId;
+  const maxGen = parseInt(document.getElementById('gen-sl').value) || 8;
+
+  // andere Orte treten transparent zurueck
+  Object.entries(karteMarkersByPlace).forEach(([pid, m]) => {
+    if (pid !== String(placeId)) m.setStyle({ opacity: .15, fillOpacity: .08 });
+  });
+  karteMarkersByPlace[placeId].setStyle({ opacity: 0, fillOpacity: 0 });
+
+  const { svg, size } = buildAhnenkreisSvg(group.persons, maxGen, group.name);
+  const icon = L.divIcon({ html: svg, className: 'ahnenkreis-icon', iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
+  ahnenkreisMarker = L.marker([group.lat, group.lng], { icon, interactive: true, zIndexOffset: 1000 }).addTo(karteMap);
+  ahnenkreisMarker.on('click', e => L.DomEvent.stopPropagation(e));
+}
+
+// Baut das Ahnenkreis-SVG: Ring je Generation (kompakter Radius ab juengster
+// belegter Generation, echte Luecken bleiben sichtbar), Segmente je Person
+// innerhalb eines Rings gleich breit, aber nach Kekule-Bitmuster sortiert/
+// gruppiert (Vaterlinie = gerade Kekule-Nr. zuerst, Mutterlinie danach) –
+// siehe ANFORDERUNGEN.md C-011 fuer die Begruendung dieses Kompromisses.
+function buildAhnenkreisSvg(persons, maxGen, placeName) {
+  const byGen = {};
+  persons.forEach(p => { (byGen[p.gen] = byGen[p.gen] || []).push(p); });
+  const gens = Object.keys(byGen).map(Number).sort((a, b) => a - b);
+  const base = gens[0];
+  const ringW = 16, pad = 4;
+  const outerR = pad + (gens[gens.length - 1] - base + 1) * ringW;
+  const size = outerR * 2 + 20;
+  const cx = size / 2, cy = size / 2;
+
+  const polar = (r, aDeg) => {
+    const a = (aDeg - 90) * Math.PI / 180;
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  };
+  const wedgePath = (r0, r1, a0, a1) => {
+    const [x0a, y0a] = polar(r1, a0), [x1a, y1a] = polar(r1, a1);
+    const large = (a1 - a0) % 360 > 180 ? 1 : 0;
+    if (r0 <= 0.01) {
+      const [cx0, cy0] = [cx, cy];
+      return `M ${cx0} ${cy0} L ${x0a} ${y0a} A ${r1} ${r1} 0 ${large} 1 ${x1a} ${y1a} Z`;
+    }
+    const [x0b, y0b] = polar(r0, a1), [x1b, y1b] = polar(r0, a0);
+    return `M ${x0a} ${y0a} A ${r1} ${r1} 0 ${large} 1 ${x1a} ${y1a} L ${x0b} ${y0b} A ${r0} ${r0} 0 ${large} 0 ${x1b} ${y1b} Z`;
+  };
+
+  let paths = '';
+  gens.forEach(gen => {
+    const slot = gen - base;
+    const r0 = slot * ringW, r1 = (slot + 1) * ringW;
+    const ppl = byGen[gen].slice().sort((a, b) => {
+      const pa = a.k % 2, pb = b.k % 2; // 0 = Vaterlinie zuerst, 1 = Mutterlinie
+      if (pa !== pb) return pa - pb;
+      return a.k - b.k;
+    });
+    const n = ppl.length;
+    const col = genColor(gen, maxGen);
+    ppl.forEach((p, i) => {
+      const a0 = (360 / n) * i, a1 = (360 / n) * (i + 1);
+      const title = escHtml(`${p.vn || '?'} ${p.nn || '?'}${p.by ? ' *' + p.by : ''} · Gen ${gen}`);
+      paths += `<path d="${wedgePath(r0, r1, n === 1 ? 0 : a0 + .8, n === 1 ? 360 : a1 - .8)}" `
+             + `fill="${col}" stroke="${escHtml(getBg())}" stroke-width="1" data-pid="${p.id}"><title>${title}</title></path>`;
+    });
+  });
+  // Fuehrungslinien fuer unbelegte (Luecken-)Ringe
+  let guides = '';
+  for (let g = gens[0]; g <= gens[gens.length - 1]; g++) {
+    if (byGen[g]) continue;
+    const slot = g - base, r = (slot + 1) * ringW;
+    guides += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--border,#d8d5ce)" stroke-width="1" stroke-dasharray="2,3"/>`;
+  }
+  const label = escHtml(placeName || '');
+  const svg = `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">`
+    + guides + paths
+    + `<text x="${cx}" y="${size - 4}" class="ahnenkreis-label" font-size="11">${label}</text>`
+    + `</svg>`;
+  return { svg, size };
+}
+function getBg() { return getComputedStyle(document.body).getPropertyValue('--s1').trim() || '#f0ede8'; }
 
 function drawFaecher() {
   const cv = document.getElementById('faecher-cv');

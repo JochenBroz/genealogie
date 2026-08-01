@@ -36,6 +36,7 @@ festhalten) → *Geplant* → Implementierung → *Implementiert* (mit Commit-Ve
 | C-008 | Dokumente aus der Web-App öffnen | Implementiert | – |
 | C-009 | Konfigurierbarer App-Start | Implementiert | – |
 | C-010 | Fächer-Proband aus geöffneter Person übernehmen | Implementiert | mittel |
+| C-011 | Kartenansicht als Alternative zum Ahnenfächer (V1) | Implementiert | mittel |
 | D-001 | GEDCOM-Export mit Schutz lebender Personen | Implementiert | – |
 | E-001 | Datenbank-Backups | Implementiert | – |
 | E-002 | Versionsverwaltung des Codes (git + GitHub) | Implementiert | – |
@@ -148,6 +149,88 @@ geöffnete Person als Fächer-Proband und lädt den Fächer neu; ohne geöffnete
 Button deaktiviert. Entscheidung Pull statt Push: Fächer-Steuerung bleibt beisammen,
 Stammdatenblatt bleibt unverändert. *Umgesetzt 31.07.2026.*
 
+#### C-011: Kartenansicht als Alternative zum Ahnenfächer
+Umschalter im Fächer-Bereich zwischen Fächer- und Kartendarstellung (Leaflet + OSM-Tiles).
+
+**Entscheidungen aus Diskussion (31.07.2026):**
+- **Datenbasis:** Ahnen des aktuellen Fächer-Probanden (Proband + Generationstiefe wirken auf
+  Fächer und Karte gleichermaßen).
+- **Punkte:** ein Punkt pro Geburtsort, Fläche ∝ Personenzahl (Wurzel-Skalierung; Wiebelskirchen
+  allein hat 57 Geburten). Punktfarbe neutral — Generationsfarbe scheidet aus, da Orte viele
+  Generationen mischen.
+- **Interaktion:** Klick auf einen Ort verwandelt den Punkt in-place in den **Ahnenkreis** (s. u.);
+  alle anderen Orte treten transparent zurück. Klick ins Leere schließt den Ahnenkreis wieder und
+  stellt die normale Punktkarte her. Klick auf ein Segment/eine Person im Ahnenkreis lädt das
+  Stammdatenblatt; Anbindung an bestehende Highlight-Synchronisation.
+- **Stufen:** V1 nur Geburtsorts-Punkte + Ahnenkreis. V2 zuschaltbare Eltern-Linien (Geburtsort
+  Kind → Geburtsort Elternteil), Linienfarbe nach Generationsabstand — zeigt Zuwanderung der
+  Linien (z.B. Einz aus Kanton Bern, Reinshagen aus Hessen). Sterbeorte ggf. später als eigener
+  Layer.
+- **Verworfen:** Geburt-Tod-Linien pro Person (meist identische/benachbarte Orte, viel Clutter,
+  wenig Erkenntnis).
+
+**Ahnenkreis (Detailansicht eines Ortes, Entscheidungen aus Diskussion 01.08.2026):**
+Statt eines Ahnenfächers (Halbkreis-Segmente) ein konzentrisches Ringdiagramm ("Jahresringe"):
+jede Generation (Kekule-Generation = ⌊log₂(kekule_nr)⌋) ist ein Ring, die Personen dieser
+Generation am angeklickten Ort sind Segmente innerhalb ihres Rings (1 Person → voller Ring,
+5 Personen → 5 Tortenstücke). Alle Personen, die *nicht* am angeklickten Ort geboren wurden
+(bzw. gestorben sind, s. Umschalter), sind transparent — sie treten als "Geisterringe" zurück,
+sodass die Gesamtform des Kekule-Baums als Kontext sichtbar bleibt, aber der Ort im Fokus ist.
+- **Ringradius = kompakt ab jüngster belegter Generation am Ort** (überarbeitet 01.08.2026,
+  ersetzt frühere Entscheidung „absolute Generation ab Ring 1"): Der innerste Ring zeigt die
+  jüngste Generation, die an diesem Ort überhaupt vorkommt (nicht zwingend Generation 1) — spart
+  ungenutzten Leerraum bei Orten, deren früheste Nennung erst spät einsetzt (z.B. Zweibrücken:
+  Gen 6/9/10 → Start bei Gen 6 statt 5 leere Rings 1–5 vor Ring 6; Wellesweiler: Gen 4/8/9/10 →
+  Start bei Gen 4). Ab dem innersten Ring wird aber weiter in **echten** Generationsabständen nach
+  außen gezählt — eine Lücke zwischen belegten Generationen (z.B. Ring 5–7 leer zwischen Gen 4 und
+  Gen 8 bei Wellesweiler) bleibt als leerer Zwischenring sichtbar, weil sie eine echte Aussage ist
+  (die Familie taucht dort mehrere Generationen lang nicht auf). Maximale Ringzahl pro Ort ergibt
+  sich automatisch aus dem bestehenden Generationstiefe-Regler (Proband + Tiefe wirken auf Fächer
+  und Karte gleichermaßen, s.o.) — kein zusätzlicher Cap nötig.
+- **Ringfarbe = absolute Generation:** Da der Radius jetzt ortsspezifisch komprimiert ist (Ring 2
+  kann an Ort A Generation 2 sein, an Ort B Generation 6), übernimmt die Farbe die
+  ortsübergreifende Vergleichbarkeit — Farbskala nach absoluter Generation (hell = nah am
+  Proband, dunkel = weit zurück), dieselbe Skala wie später bei den V2-Eltern-Linien. Radius zeigt
+  so die kompakte Struktur eines Ortes, Farbe die tatsächliche Generation im Vergleich zur
+  gesamten Karte.
+- **Segmentwinkel (überarbeitet bei Umsetzung 01.08.2026):** Die ursprünglich entschiedene feste
+  Kekule-Bitposition (Winkel = (kekule_nr − 2^Generation) / 2^Generation × 360°) würde bei hohen
+  Generationen zu unsichtbar dünnen Splittern führen (Gen 9 hat 512 mögliche Slots) und widerspräche
+  damit dem Grundprinzip „1 Person = volle Scheibe". Umgesetzter Kompromiss: Segmente innerhalb
+  eines Rings teilen sich die volle Breite lokal gleichmäßig auf (1 Person = voller Ring, N Personen
+  = N gleich breite Segmente), aber in der Reihenfolge nach Kekule-Parität sortiert (gerade
+  Kekule-Nummer/Väterlinie zuerst im Uhrzeigersinn, ungerade/Mütterlinie danach) — Väter-/
+  Mütterlinien-Häufung bleibt so als Muster erkennbar, ohne unsichtbare Segmente zu riskieren.
+- **Umschalter Geburts-/Sterbeort:** bestimmt nur, welche Personen als Segmente zählen (Filter auf
+  Event-Typ), ändert nichts an Ringradius-/Winkel-/Farb-Logik.
+- **Geprüfte Grenzfälle (Datenstand 31.07.2026):** Wiebelskirchen (56 Personen, Gen 2–11,
+  lückenlos, max. 9 Personen/Ring) und Ottweiler (46 Personen, Gen 5–11, lückenlos, max. 9/Ring)
+  funktionieren gut lesbar. Neunkirchen, Wellesweiler, Zweibrücken haben Generationslücken;
+  durch den kompakten Radius-Start ist der Leerraum jetzt minimiert, echte Lücken bleiben sichtbar.
+- **Farbskala (entschieden 01.08.2026):** einfarbige Helligkeits-Rampe in Sepia/Bernstein
+  (`hsl(35, 55%, L%)`), `L` linear interpoliert von 88 % (Gen 1, hell) bis 20 % (Gen = aktueller
+  Wert des Generationstiefe-Reglers, dunkel). Bewusst einfarbig statt Regenbogen → kolorblind-sicher
+  und klar unterscheidbar von der bestehenden Blau/Magenta-Vater-/Mutterlinien-Farbe im Fächer
+  (`col()` in app.py) sowie vom Bernstein-Ton der Konfidenz-Badges (kein gleichzeitiges Auftreten
+  im Blickfeld). Passt zusätzlich thematisch zum „Jahresringe"-Bild. Skala ist an den
+  Generationstiefe-Regler gekoppelt, damit sie ortsübergreifend vergleichbar bleibt, auch wenn
+  sich der Regler ändert.
+- **Offen:** Skalierung/Clipping bei großem Kreisdurchmesser (bis zu 10 Ringe) am Kartenrand;
+  minimale Segmentbreite bei sehr vielen Personen in einem Ring.
+
+**Umsetzung V1 (01.08.2026):** `app.py` — neuer Endpoint `/api/karte/<pid>` (Geburts- *und*
+Sterbeort-Geodaten je Ahne, Kekule/Generation, wiederverwendet `get_ancestors()`); Leaflet 1.9.4
+über cdnjs eingebunden; View-Toggle Fächer/Karte im bestehenden Kopfbereich (Proband und
+Generationstiefe-Regler bleiben gemeinsam genutzt); Punktkarte mit
+`L.circleMarker` (Radius ∝ √Personenzahl); Klick baut den Ahnenkreis als Inline-SVG
+(`buildAhnenkreisSvg`) über `L.divIcon`, andere Orte treten transparent zurück, Klick auf die
+Karte schließt wieder. Geburts-/Sterbeort-Umschalter arbeitet rein clientseitig auf bereits
+geladenen Daten (kein Refetch). Personen ohne Koordinate für den gewählten Modus werden wie
+unbekannte Orte behandelt — sie tauchen schlicht nicht auf, keine Sonderbehandlung nötig.
+Verifiziert: `py_compile`, `node --check`, Endpoint-Test gegen echte DB (207 Personen bis Gen 8,
+49 Geburtsorte mit Koordinaten), `buildAhnenkreisSvg` isoliert unter Node getestet (lückenloser
+Fall, Lücken-Fall, Einzelperson — keine NaN, plausible Maße). Browser-Test steht noch aus.
+
 ### D. Export
 
 #### D-001: GEDCOM-Export mit Schutz lebender Personen (`gedcom_export.py`)
@@ -198,7 +281,6 @@ Monat `5`). Beim Speichern gehen Tag und Monat verloren; zusätzlich wird die Ko
 | ID | Titel | Status | Priorität |
 |----|-------|--------|-----------|
 | B-006 | Geocoding der Orte-Tabelle | Geplant | hoch |
-| C-011 | Kartenansicht als Alternative zum Ahnenfächer | Diskutiert | mittel |
 
 ### B-006: Geocoding der Orte-Tabelle
 Voraussetzung für C-011: Die 122 Orte in `place` haben bisher keine Koordinaten (`lat`/`lng` leer,
@@ -217,71 +299,6 @@ Report ausgewiesen und von Hand nachgetragen.
   „O.Linxweil"→Oberlinxweiler). Korrektur über `modern_name` (historische Schreibweise bleibt),
   Vorschläge in `SQLite/fix_place_modern_names.sql`; unsichere Fälle dort als Kommentar →
   offene Forschungsfragen.
-
-### C-011: Kartenansicht als Alternative zum Ahnenfächer
-Umschalter im Fächer-Bereich zwischen Fächer- und Kartendarstellung (Leaflet + OSM-Tiles).
-
-**Entscheidungen aus Diskussion (31.07.2026):**
-- **Datenbasis:** Ahnen des aktuellen Fächer-Probanden (Proband + Generationstiefe wirken auf
-  Fächer und Karte gleichermaßen).
-- **Punkte:** ein Punkt pro Geburtsort, Fläche ∝ Personenzahl (Wurzel-Skalierung; Wiebelskirchen
-  allein hat 57 Geburten). Punktfarbe neutral — Generationsfarbe scheidet aus, da Orte viele
-  Generationen mischen.
-- **Interaktion:** Klick auf einen Ort verwandelt den Punkt in-place in den **Ahnenkreis** (s. u.);
-  alle anderen Orte treten transparent zurück. Klick ins Leere schließt den Ahnenkreis wieder und
-  stellt die normale Punktkarte her. Klick auf ein Segment/eine Person im Ahnenkreis lädt das
-  Stammdatenblatt; Anbindung an bestehende Highlight-Synchronisation.
-- **Stufen:** V1 nur Geburtsorts-Punkte + Ahnenkreis. V2 zuschaltbare Eltern-Linien (Geburtsort
-  Kind → Geburtsort Elternteil), Linienfarbe nach Generationsabstand — zeigt Zuwanderung der
-  Linien (z.B. Einz aus Kanton Bern, Reinshagen aus Hessen). Sterbeorte ggf. später als eigener
-  Layer.
-- **Verworfen:** Geburt-Tod-Linien pro Person (meist identische/benachbarte Orte, viel Clutter,
-  wenig Erkenntnis).
-
-**Ahnenkreis (Detailansicht eines Ortes, Entscheidungen aus Diskussion 01.08.2026):**
-Statt eines Ahnenfächers (Halbkreis-Segmente) ein konzentrisches Ringdiagramm ("Jahresringe"):
-jede Generation (Kekule-Generation = ⌊log₂(kekule_nr)⌋) ist ein Ring, die Personen dieser
-Generation am angeklickten Ort sind Segmente innerhalb ihres Rings (1 Person → voller Ring,
-5 Personen → 5 Tortenstücke). Alle Personen, die *nicht* am angeklickten Ort geboren wurden
-(bzw. gestorben sind, s. Umschalter), sind transparent — sie treten als "Geisterringe" zurück,
-sodass die Gesamtform des Kekule-Baums als Kontext sichtbar bleibt, aber der Ort im Fokus ist.
-- **Ringradius = kompakt ab jüngster belegter Generation am Ort** (überarbeitet 01.08.2026,
-  ersetzt frühere Entscheidung „absolute Generation ab Ring 1"): Der innerste Ring zeigt die
-  jüngste Generation, die an diesem Ort überhaupt vorkommt (nicht zwingend Generation 1) — spart
-  ungenutzten Leerraum bei Orten, deren früheste Nennung erst spät einsetzt (z.B. Zweibrücken:
-  Gen 6/9/10 → Start bei Gen 6 statt 5 leere Rings 1–5 vor Ring 6; Wellesweiler: Gen 4/8/9/10 →
-  Start bei Gen 4). Ab dem innersten Ring wird aber weiter in **echten** Generationsabständen nach
-  außen gezählt — eine Lücke zwischen belegten Generationen (z.B. Ring 5–7 leer zwischen Gen 4 und
-  Gen 8 bei Wellesweiler) bleibt als leerer Zwischenring sichtbar, weil sie eine echte Aussage ist
-  (die Familie taucht dort mehrere Generationen lang nicht auf). Maximale Ringzahl pro Ort ergibt
-  sich automatisch aus dem bestehenden Generationstiefe-Regler (Proband + Tiefe wirken auf Fächer
-  und Karte gleichermaßen, s.o.) — kein zusätzlicher Cap nötig.
-- **Ringfarbe = absolute Generation:** Da der Radius jetzt ortsspezifisch komprimiert ist (Ring 2
-  kann an Ort A Generation 2 sein, an Ort B Generation 6), übernimmt die Farbe die
-  ortsübergreifende Vergleichbarkeit — Farbskala nach absoluter Generation (hell = nah am
-  Proband, dunkel = weit zurück), dieselbe Skala wie später bei den V2-Eltern-Linien. Radius zeigt
-  so die kompakte Struktur eines Ortes, Farbe die tatsächliche Generation im Vergleich zur
-  gesamten Karte.
-- **Segmentwinkel nach Kekule-Bitmuster:** Winkel = (kekule_nr − 2^Generation) / 2^Generation × 360°.
-  Die reine Väterlinie (Kekule = 2ⁿ) liegt dadurch immer bei 0° — an jedem Ort, in jeder Generation.
-  Segmente verschiedener Orte sind so direkt vergleichbar, Väter-/Mütterlinien-Muster bleiben
-  erkennbar (nicht nur eine willkürliche Reihenfolge).
-- **Umschalter Geburts-/Sterbeort:** bestimmt nur, welche Personen als Segmente zählen (Filter auf
-  Event-Typ), ändert nichts an Ringradius-/Winkel-/Farb-Logik.
-- **Geprüfte Grenzfälle (Datenstand 31.07.2026):** Wiebelskirchen (56 Personen, Gen 2–11,
-  lückenlos, max. 9 Personen/Ring) und Ottweiler (46 Personen, Gen 5–11, lückenlos, max. 9/Ring)
-  funktionieren gut lesbar. Neunkirchen, Wellesweiler, Zweibrücken haben Generationslücken;
-  durch den kompakten Radius-Start ist der Leerraum jetzt minimiert, echte Lücken bleiben sichtbar.
-- **Farbskala (entschieden 01.08.2026):** einfarbige Helligkeits-Rampe in Sepia/Bernstein
-  (`hsl(35, 55%, L%)`), `L` linear interpoliert von 88 % (Gen 1, hell) bis 20 % (Gen = aktueller
-  Wert des Generationstiefe-Reglers, dunkel). Bewusst einfarbig statt Regenbogen → kolorblind-sicher
-  und klar unterscheidbar von der bestehenden Blau/Magenta-Vater-/Mutterlinien-Farbe im Fächer
-  (`col()` in app.py) sowie vom Bernstein-Ton der Konfidenz-Badges (kein gleichzeitiges Auftreten
-  im Blickfeld). Passt zusätzlich thematisch zum „Jahresringe"-Bild. Skala ist an den
-  Generationstiefe-Regler gekoppelt, damit sie ortsübergreifend vergleichbar bleibt, auch wenn
-  sich der Regler ändert.
-- **Offen:** Skalierung/Clipping bei großem Kreisdurchmesser (bis zu 10 Ringe) am Kartenrand;
-  minimale Segmentbreite bei sehr vielen Personen in einem Ring.
 
 ---
 
