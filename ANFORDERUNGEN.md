@@ -289,7 +289,24 @@ bestehenden Highlight-System aufgesetzt:
 Verifiziert: `py_compile`, `node --check`, Endpoint-Test gegen echte DB, isolierter Node-Test
 mit Fake-Leaflet (7 Szenarien: Hover setzen/zurücksetzen, Marker für Person im/außerhalb des
 Datensatzes, fehlende Koordinaten, Todesort-Basis, Ausblenden bei offenem Ahnenkreis am selben
-Ort). Browser-Test steht noch aus.
+Ort).
+
+**Kein Generationstiefe-Limit mehr für die Karte (01.08.2026):** Der gemeinsam mit dem
+Ahnenfächer genutzte Generationstiefe-Regler brachte für die Kartenansicht keinen Vorteil —
+`get_ancestors()` rekursiert ohnehin nur so tief, wie echte Eltern-Kind-Verknüpfungen
+existieren, ein künstliches Limit hat dort also keine fachliche Funktion (anders als beim
+Fächer, der als feste radiale Grafik lesbar bleiben muss). `/api/karte/<pid>` akzeptiert den
+`gen`-Parameter weiterhin, nutzt aber ohne Angabe einen rein technischen Sicherheitsdeckel
+(`GEN_CEILING=40`) statt der Regler-Vorgabe; `max_gen` in der Antwort ist nicht mehr auf 12
+gedeckelt, sondern die tatsächlich tiefste vorkommende Generation (Datenstand: Gen 19,
+583 Personen statt bisher Gen 8 mit Regler-Vorgabe/207 Personen). Die Sepia-Farbskala
+(`renderKarte`, `openAhnenkreis`) orientiert sich jetzt an diesem `karteData.max_gen` statt an
+der Reglerposition — sonst hätte „unbegrenzt" keinen sinnvollen Skalen-Anker mehr. Der Regler
+(`#gen-ctrl`) wird beim Wechsel in die Kartenansicht ausgeblendet, bleibt für den Fächer
+bestehen. Verifiziert: `py_compile`, `node --check`, Endpunkt-Test gegen echte DB (ohne
+gen-Parameter vs. mit explizitem `gen=5`, Abwärtskompatibilität erhalten), isolierter Node-Test
+(Regler-Sichtbarkeit je View, Farbskala nutzt korrekt `max_gen` statt eines absichtlich
+falschen Regler-Werts). Browser-Test steht noch aus.
 
 ### D. Export
 
