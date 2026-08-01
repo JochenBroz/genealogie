@@ -1715,6 +1715,12 @@ function accentColor() {
   return getComputedStyle(document.body).getPropertyValue('--ac').trim() || '#185fa5';
 }
 
+// Fixer dunkler Sepia-Ton fuer die Aussenkontur der unaufgefalteten Karten-
+// Punkte (01.08.2026) -- gleiche Farbfamilie wie genColor(), aber unabhaengig
+// von der jeweiligen Generation, damit auch Orte mit nur jungen (hellen)
+// Generationen als Punkt klar erkennbar bleiben.
+const KARTE_STROKE = 'hsl(35,60%,26%)';
+
 function renderKarte(fit) {
   if (!karteMap) return;
   karteLayer.clearLayers();
@@ -1737,10 +1743,15 @@ function renderKarte(fit) {
     const gMin = Math.min(...gens), gMax = Math.max(...gens);
     const gradId = addPlaceGradient(defs, placeId, gMin, gMax, maxGenKarte);
     const radius = 5 + Math.sqrt(n) * 4;
-    const col = genColor(gMax, maxGenKarte);
+    // Aussenkontur (01.08.2026): bewusst NICHT genColor(gMax,...), das war bei
+    // Orten mit nur jungen Generationen (heller Farbanteil der Skala) selbst
+    // zu hell und ging auf hellem Kartenuntergrund unter. Fester dunkler
+    // Sepia-Ton statt datenabhaengiger Farbe, damit die Kontur immer erkennbar
+    // bleibt -- Faellung bleibt die eigentliche Generations-Information.
+    const col = KARTE_STROKE;
     const marker = L.circleMarker([g.lat, g.lng], {
       renderer: karteRenderer, radius,
-      color: col, weight: 1,
+      color: col, weight: 1.5,
       fillOpacity: .8, fillColor: `url(#${gradId})`
     }).addTo(karteLayer);
     marker.bindTooltip(`${g.name || 'Unbekannter Ort'} (${n})`, { direction: 'top' });
@@ -1758,7 +1769,7 @@ function updateKartePlaceHighlight(pid) {
   if (!karteMap) return;
   if (karteHighlightedPlace != null && karteMarkersByPlace[karteHighlightedPlace]) {
     karteMarkersByPlace[karteHighlightedPlace].setStyle({
-      weight: 1, color: karteMarkerColors[karteHighlightedPlace]
+      weight: 1.5, color: karteMarkerColors[karteHighlightedPlace]
     });
   }
   karteHighlightedPlace = null;
