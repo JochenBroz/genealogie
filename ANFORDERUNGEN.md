@@ -321,7 +321,17 @@ Bereichserweiterung nötig: die Namens-Labels je Segment würden in der oberen K
 kopfüber gerendert — Rotation wird deshalb bei Bedarf um 180° gekippt (`cos(rot)<0` → `+π`).
 Verifiziert: `py_compile`, `node --check`, isolierter Node-Test mit Fake-Canvas-Context (`cy`
 konstant `H/2`, Generation 1 deckt 0–360° vollständig ab, keine kopfüber gerenderten Labels).
-Browser-Test für beide Änderungen (Kartentiefe, Fächerkreis) steht noch aus.
+
+**Feste dunkle Außenkontur für Kartenpunkte (01.08.2026):** Orte mit ausschließlich jungen
+Generationen hatten auch einen hellen Rand (`color: genColor(gMax,...)` — bei kleinem `gMax`
+nahe am hellen Skalenende) und gingen dadurch auf dem hellen Kartenuntergrund unter. Kontur
+jetzt fest auf einen dunklen Sepia-Ton (`KARTE_STROKE = hsl(35,60%,26%)`) statt datenabhängig,
+Randbreite `1` → `1.5` für mehr Präsenz. Die Füllung (radialer Gradient) bleibt unverändert die
+eigentliche Generations-Information. Verifiziert: `py_compile`, `node --check`, isolierter
+Node-Test (Kontur für Ort mit nur jungen und Ort mit alter Generation identisch, Füllung
+weiterhin pro Ort unterschiedlich, Hover-Highlight/Reset stellt den korrekten Default-Wert
+wieder her). Browser-Test für alle drei Änderungen dieser Runde (Kartentiefe, Fächerkreis,
+Außenkontur) steht noch aus.
 
 ### D. Export
 
