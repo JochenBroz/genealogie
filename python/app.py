@@ -11,7 +11,7 @@ from pathlib import Path
 from flask import Flask, Response, jsonify, request, abort, send_from_directory
 
 # person_add.py und rebuild_kekule.py liegen im selben Verzeichnis wie
-# app.py (siehe GENEALOGIE_PROJEKT.md, Abschnitt "Python-Scripts").
+# app.py (siehe python/CLAUDE.md).
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import person_add
 import rebuild_kekule
