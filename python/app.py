@@ -1788,9 +1788,12 @@ function buildAhnenkreisSvg(persons, maxGen, placeName) {
     const n = ppl.length;
     const col = genColor(gen, maxGen);
     ppl.forEach((p, i) => {
-      const a0 = (360 / n) * i, a1 = (360 / n) * (i + 1);
+      // Kleiner Spalt (.8°) auch bei n===1: ein SVG-Kreisbogen mit identischem
+      // Start-/Endpunkt (0°/360°) hat Laenge null und rendert nicht (in Safari
+      // gar nicht, in Chrome nur als Artefakt) – siehe ANFORDERUNGEN.md C-011.
+      const a0 = (360 / n) * i + .8, a1 = (360 / n) * (i + 1) - .8;
       const title = escHtml(`${p.vn || '?'} ${p.nn || '?'}${p.by ? ' *' + p.by : ''} · Gen ${gen}`);
-      paths += `<path d="${wedgePath(r0, r1, n === 1 ? 0 : a0 + .8, n === 1 ? 360 : a1 - .8)}" `
+      paths += `<path d="${wedgePath(r0, r1, a0, a1)}" `
              + `fill="${col}" stroke="${escHtml(getBg())}" stroke-width="1" data-pid="${p.id}"><title>${title}</title></path>`;
     });
   });
