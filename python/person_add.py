@@ -1,9 +1,30 @@
 #!/usr/bin/env python3
 """
-person_add.py  v2
+person_add.py  v3
 =================
 Personen in die Genealogie-Datenbank einfügen oder aktualisieren.
 Unterstützt beliebig viele Einträge pro JSON-Datei.
+
+Neu in v3 (abwärtskompatibel):
+  "ref": "kurzname"          – neue Person unter einem Kurznamen merken;
+                               spätere Einträge verweisen mit "@kurzname"
+                               überall dort, wo eine person_id erwartet wird
+                               (person_id, heirat.partner_id, child_id, eltern).
+  {"typ": "kind_von", "eltern": [id|"@ref", id|"@ref"]}
+                             – Kind einer Familie aus diesen Eltern; die
+                               Familie wird gesucht oder angelegt.
+  "heirat": {...} | [{...}, {...}]
+                             – auch mehrere Ehen; auch ohne Datum/Ort, sobald
+                               partner_id angegeben ist. "typ": married
+                               (Default) | partnership | unknown
+                               (nur married erzeugt ein marriage-Ereignis).
+  update verarbeitet jetzt auch "tod" (nur wenn noch keins existiert) und "heirat".
+  "notizen_anhaengen": "..." – hängt an bestehende person.notes an (statt
+                               zu ersetzen wie "notizen").
+  "quelle": "..."            – event.source für alle Ereignisse des Eintrags
+                               (Default: 'Manueller Import').
+  Validierung warnt vor möglichen Dubletten (gleicher Vor-/Nachname, ±2 Jahre).
+  Ein Fehler in Phase 2 verwirft jetzt den gesamten Lauf (alles oder nichts).
 
 Verwendung:
   python person_add.py import.json --db genealogie.db
@@ -89,14 +110,123 @@ def short(conn, person_id):
     return f"id={person_id} {row[1] or '?'} {row[2] or '?'} *{row[0] or '?'}"
 
 
+def is_ref(v):
+    return isinstance(v, str) and v.startswith('@')
+
+
+def resolve(v, refs):
+    """'@kurzname' → person_id aus refs, sonst unverändert."""
+    return refs[v[1:]] if is_ref(v) else v
+
+
+def heiraten(entry):
+    h = entry.get('heirat')
+    if not h: return []
+    return h if isinstance(h, list) else [h]
+
+
+def person_sex(conn, pid):
+    r = conn.execute("SELECT sex FROM person WHERE id=?", (pid,)).fetchone()
+    return r[0] if r else None
+
+
+def find_or_create_family(conn, a, b, sex_a, union_type, conf, verbose):
+    """Familie mit genau diesen Eltern (Reihenfolge egal) suchen oder anlegen.
+    b darf None sein (nur ein bekannter Elternteil)."""
+    if b is None:
+        row = conn.execute("""SELECT id FROM family WHERE
+            (parent_1_id=? AND parent_2_id IS NULL) OR
+            (parent_2_id=? AND parent_1_id IS NULL)""", (a, a)).fetchone()
+    else:
+        row = conn.execute("""SELECT id FROM family WHERE
+            (parent_1_id=? AND parent_2_id=?) OR
+            (parent_1_id=? AND parent_2_id=?)""", (a, b, b, a)).fetchone()
+    if row:
+        if union_type == 'married':
+            conn.execute("UPDATE family SET union_type='married' "
+                         "WHERE id=? AND union_type='unknown'", (row[0],))
+        if verbose: print(f"    → Bestehende Familie id={row[0]} gefunden")
+        return row[0]
+    # Konvention wie bisher: Mann = parent_1, Frau = parent_2
+    p1, p2 = (b, a) if sex_a == 'F' else (a, b)
+    cur = conn.execute("""INSERT INTO family (parent_1_id, parent_2_id,
+                          union_type, confidence) VALUES (?,?,?,?)""",
+                       (p1, p2, union_type, conf))
+    if verbose: print(f"    → Neue Familie angelegt: id={cur.lastrowid}")
+    return cur.lastrowid
+
+
+def add_death(conn, pid, tod, place_cache, source):
+    ty, tm, td, tc = parse_date(tod.get('datum') or '')
+    tp = upsert_place(conn, (tod.get('ort') or '').strip(), place_cache)
+    cur = conn.execute("""
+        INSERT INTO event (event_type, year, month, day, place_id,
+                           confidence, source, notes)
+        VALUES ('death',?,?,?,?,?,?,?)
+    """, (ty, tm, td, tp, tc, source, tod.get('notizen')))
+    conn.execute("""
+        INSERT OR IGNORE INTO event_participant
+          (event_id, person_id, role, confidence)
+        VALUES (?,?,'deceased',?)
+    """, (cur.lastrowid, pid, tc))
+
+
+def add_marriage(conn, pid, sex, heirat, place_cache, source, refs, verbose):
+    union_type = heirat.get('typ', 'married')
+    partner_id = resolve(heirat.get('partner_id'), refs)
+    ev_id = None
+    if union_type == 'married':
+        hy, hm, hd, hc = parse_date(heirat.get('datum') or '')
+        hp = upsert_place(conn, (heirat.get('ort') or '').strip(), place_cache)
+        cur = conn.execute("""
+            INSERT INTO event (event_type, year, month, day, place_id,
+                               confidence, source, notes)
+            VALUES ('marriage',?,?,?,?,?,?,?)
+        """, (hy, hm, hd, hp, hc, source, heirat.get('notizen')))
+        ev_id = cur.lastrowid
+        rolle     = 'groom' if sex=='M' else 'bride' if sex=='F' else 'participant'
+        r_partner = 'bride' if sex=='M' else 'groom' if sex=='F' else 'participant'
+        conn.execute("""INSERT OR IGNORE INTO event_participant
+              (event_id, person_id, role, confidence) VALUES (?,?,?,?)""",
+                     (ev_id, pid, rolle, hc))
+        if partner_id:
+            conn.execute("""INSERT OR IGNORE INTO event_participant
+                  (event_id, person_id, role, confidence) VALUES (?,?,?,?)""",
+                         (ev_id, partner_id, r_partner, hc))
+    if partner_id:
+        fam_id = find_or_create_family(conn, pid, partner_id, sex, union_type,
+                                       'exact', verbose)
+        if ev_id:
+            conn.execute("INSERT OR IGNORE INTO family_event (family_id, event_id) "
+                         "VALUES (?,?)", (fam_id, ev_id))
+
+
 # ──────────────────────────────────────────────────────────────
 # Beziehungen verarbeiten (gemeinsam für add + update)
 # ──────────────────────────────────────────────────────────────
 
-def process_beziehungen(conn, person_id, sex, beziehungen, verbose):
+def process_beziehungen(conn, person_id, sex, beziehungen, verbose, refs=None):
     """Verarbeitet die 'beziehungen'-Liste für eine Person."""
+    refs = refs or {}
     for bez in beziehungen:
         typ = bez.get('typ')
+
+        # ── kind_von (v3) ────────────────────────────────────
+        if typ == 'kind_von':
+            eltern = [resolve(e, refs) for e in bez['eltern'] if e is not None]
+            a = eltern[0]
+            b = eltern[1] if len(eltern) > 1 else None
+            fid = find_or_create_family(conn, a, b, person_sex(conn, a),
+                                        'unknown', 'exact', verbose)
+            conn.execute("""
+                INSERT OR IGNORE INTO family_child
+                  (family_id, child_id, relation_type, confidence)
+                VALUES (?, ?, ?, ?)
+            """, (fid, person_id, bez.get('relation_type', 'biological'),
+                  bez.get('confidence', 'exact')))
+            if verbose:
+                print(f"    → Kind von Familie id={fid}")
+            continue
 
         # ── kind_von_family ──────────────────────────────────
         if typ == 'kind_von_family':
@@ -113,7 +243,7 @@ def process_beziehungen(conn, person_id, sex, beziehungen, verbose):
 
         # ── elternteil_von ───────────────────────────────────
         elif typ == 'elternteil_von':
-            cid = bez['child_id']
+            cid = resolve(bez['child_id'], refs)
             # Gibt es schon eine Familie für dieses Kind?
             existing = conn.execute("""
                 SELECT f.id, f.parent_1_id, f.parent_2_id
@@ -169,31 +299,44 @@ def process_beziehungen(conn, person_id, sex, beziehungen, verbose):
 # Aktionen
 # ──────────────────────────────────────────────────────────────
 
-def do_add(conn, entry, place_cache, name_cache, dry_run, verbose):
+def dry_run_print(conn, entry, refs):
+    for h in heiraten(entry):
+        if h.get('partner_id'):
+            print(f"    [dry-run] {h.get('typ','married')} mit person_id="
+                  f"{h['partner_id']} {h.get('datum') or ''}")
+    tod = entry.get('tod') or {}
+    if tod.get('datum') or tod.get('ort'):
+        print(f"    [dry-run] Tod {tod.get('datum') or '?'} in {tod.get('ort') or '?'}")
+    for bez in entry.get('beziehungen', []):
+        typ = bez.get('typ')
+        if typ == 'kind_von_family':
+            print(f"    [dry-run] Kind von family_id={bez['family_id']} "
+                  f"[{bez.get('relation_type','biological')}]")
+        elif typ == 'kind_von':
+            print(f"    [dry-run] Kind von {bez['eltern']} "
+                  f"[{bez.get('relation_type','biological')}]")
+        elif typ == 'elternteil_von':
+            print(f"    [dry-run] Elternteil von person_id={bez['child_id']}")
+        elif typ == 'event_teilnehmer':
+            print(f"    [dry-run] Teilnehmer an event_id={bez['event_id']} "
+                  f"[{bez.get('rolle','?')}]")
+
+
+def do_add(conn, entry, place_cache, name_cache, dry_run, verbose, refs=None):
+    refs = refs if refs is not None else {}
     gb     = entry.get('geburt') or {}
     gb_ort = (gb.get('ort') or '').strip()
     by, bm, bd, conf = parse_date(gb.get('datum') or '')
     sex    = entry.get('sex') or None
+    source = entry.get('quelle') or 'Manueller Import'
 
     if dry_run:
         print(f"    [dry-run] Person anlegen: "
               f"{entry.get('vorname','?')} {entry.get('nachname','?')} "
               f"sex={sex or '?'} *{by or '?'} in {gb_ort or '?'}")
-        # Beziehungen im dry-run ebenfalls anzeigen
-        heirat = entry.get('heirat') or {}
-        if isinstance(heirat, dict) and heirat.get('partner_id'):
-            print(f"    [dry-run] Heirat mit person_id={heirat['partner_id']} "
-                  f"→ Familie wird angelegt")
-        for bez in entry.get('beziehungen', []):
-            typ = bez.get('typ')
-            if typ == 'kind_von_family':
-                print(f"    [dry-run] Kind von family_id={bez['family_id']} "
-                      f"[{bez.get('relation_type','biological')}]")
-            elif typ == 'elternteil_von':
-                print(f"    [dry-run] Elternteil von person_id={bez['child_id']}")
-            elif typ == 'event_teilnehmer':
-                print(f"    [dry-run] Teilnehmer an event_id={bez['event_id']} "
-                      f"[{bez.get('rolle','?')}]")
+        dry_run_print(conn, entry, refs)
+        if entry.get('ref'):
+            refs[entry['ref']] = f"neu:{entry['ref']}"
         return None
 
     birth_place_id = upsert_place(conn, gb_ort, place_cache)
@@ -204,6 +347,8 @@ def do_add(conn, entry, place_cache, name_cache, dry_run, verbose):
         VALUES (?,?,?,?,?,?,?)
     """, (sex, by, bm, bd, birth_place_id, conf, entry.get('notizen')))
     pid = cur.lastrowid
+    if entry.get('ref'):
+        refs[entry['ref']] = pid
 
     # Vor- und Nachname
     for field, part in [('vorname','given'), ('nachname','family'),
@@ -222,8 +367,8 @@ def do_add(conn, entry, place_cache, name_cache, dry_run, verbose):
         cur2 = conn.execute("""
             INSERT INTO event (event_type, year, month, day, place_id,
                                confidence, source)
-            VALUES ('birth',?,?,?,?,?,'Manueller Import')
-        """, (by, bm, bd, birth_place_id, conf))
+            VALUES ('birth',?,?,?,?,?,?)
+        """, (by, bm, bd, birth_place_id, conf, source))
         conn.execute("""
             INSERT OR IGNORE INTO event_participant
               (event_id, person_id, role, confidence)
@@ -233,93 +378,34 @@ def do_add(conn, entry, place_cache, name_cache, dry_run, verbose):
     # Todesevent
     tod = entry.get('tod') or {}
     if isinstance(tod, dict) and (tod.get('datum') or tod.get('ort')):
-        ty, tm, td, tc = parse_date(tod.get('datum') or '')
-        tp = upsert_place(conn, (tod.get('ort') or '').strip(), place_cache)
-        cur2 = conn.execute("""
-            INSERT INTO event (event_type, year, month, day, place_id,
-                               confidence, source)
-            VALUES ('death',?,?,?,?,?,'Manueller Import')
-        """, (ty, tm, td, tp, tc))
-        conn.execute("""
-            INSERT OR IGNORE INTO event_participant
-              (event_id, person_id, role, confidence)
-            VALUES (?,?,'deceased',?)
-        """, (cur2.lastrowid, pid, tc))
+        add_death(conn, pid, tod, place_cache, source)
 
-    # Heirat
-    heirat = entry.get('heirat') or {}
-    if isinstance(heirat, dict) and (heirat.get('datum') or heirat.get('ort')):
-        hy, hm, hd, hc = parse_date(heirat.get('datum') or '')
-        hp = upsert_place(conn, (heirat.get('ort') or '').strip(), place_cache)
-        partner_id = heirat.get('partner_id')
-        cur2 = conn.execute("""
-            INSERT INTO event (event_type, year, month, day, place_id,
-                               confidence, source)
-            VALUES ('marriage',?,?,?,?,?,'Manueller Import')
-        """, (hy, hm, hd, hp, hc))
-        ev_id = cur2.lastrowid
-        rolle     = 'groom' if sex=='M' else 'bride' if sex=='F' else 'participant'
-        r_partner = 'bride' if sex=='M' else 'groom' if sex=='F' else 'participant'
-        conn.execute("""
-            INSERT OR IGNORE INTO event_participant
-              (event_id, person_id, role, confidence)
-            VALUES (?,?,?,?)
-        """, (ev_id, pid, rolle, hc))
-        if partner_id:
-            conn.execute("""
-                INSERT OR IGNORE INTO event_participant
-                  (event_id, person_id, role, confidence)
-                VALUES (?,?,?,?)
-            """, (ev_id, partner_id, r_partner, hc))
-            p1 = pid if sex=='M' else partner_id
-            p2 = partner_id if sex=='M' else pid
-            row = conn.execute(
-                "SELECT id FROM family WHERE parent_1_id=? AND parent_2_id=?",
-                (p1, p2)).fetchone()
-            if row:
-                fam_id = row[0]
-                if verbose: print(f"    → Bestehende Familie id={fam_id} gefunden")
-            else:
-                cur3 = conn.execute("""
-                    INSERT INTO family (parent_1_id, parent_2_id,
-                                       union_type, confidence)
-                    VALUES (?,?,'married',?)
-                """, (p1, p2, hc))
-                fam_id = cur3.lastrowid
-                if verbose: print(f"    → Neue Familie angelegt: id={fam_id}")
-            conn.execute("""
-                INSERT OR IGNORE INTO family_event (family_id, event_id)
-                VALUES (?,?)
-            """, (fam_id, ev_id))
+    # Heirat(en)
+    for h in heiraten(entry):
+        if h.get('datum') or h.get('ort') or h.get('partner_id'):
+            add_marriage(conn, pid, sex, h, place_cache, source, refs, verbose)
 
     # Beziehungen
     process_beziehungen(conn, pid, sex,
-                        entry.get('beziehungen', []), verbose)
+                        entry.get('beziehungen', []), verbose, refs)
     return pid
 
 
-def do_update(conn, entry, place_cache, name_cache, dry_run, verbose):
-    pid = entry['person_id']
-    sex_row = conn.execute("SELECT sex FROM person WHERE id=?", (pid,)).fetchone()
-    sex = sex_row[0] if sex_row else None
+def do_update(conn, entry, place_cache, name_cache, dry_run, verbose, refs=None):
+    refs = refs if refs is not None else {}
+    source = entry.get('quelle') or 'Manueller Import'
 
     if dry_run:
-        print(f"    [dry-run] Person aktualisieren: {short(conn, pid)}")
-        heirat = entry.get('heirat') or {}
-        if isinstance(heirat, dict) and heirat.get('partner_id'):
-            print(f"    [dry-run] Heirat mit person_id={heirat['partner_id']} "
-                  f"→ Familie wird angelegt")
-        for bez in entry.get('beziehungen', []):
-            typ = bez.get('typ')
-            if typ == 'kind_von_family':
-                print(f"    [dry-run] Kind von family_id={bez['family_id']} "
-                      f"[{bez.get('relation_type','biological')}]")
-            elif typ == 'elternteil_von':
-                print(f"    [dry-run] Elternteil von person_id={bez['child_id']}")
-            elif typ == 'event_teilnehmer':
-                print(f"    [dry-run] Teilnehmer an event_id={bez['event_id']} "
-                      f"[{bez.get('rolle','?')}]")
+        pid = entry['person_id']
+        if is_ref(pid):
+            print(f"    [dry-run] Person aktualisieren: {pid} (neu in dieser Datei)")
+        else:
+            print(f"    [dry-run] Person aktualisieren: {short(conn, pid)}")
+        dry_run_print(conn, entry, refs)
         return
+
+    pid = resolve(entry['person_id'], refs)
+    sex = person_sex(conn, pid)
 
     updates = {}
     if 'sex' in entry:
@@ -327,6 +413,9 @@ def do_update(conn, entry, place_cache, name_cache, dry_run, verbose):
         sex = entry['sex']
     if 'notizen' in entry:
         updates['notes'] = entry['notizen']
+    elif entry.get('notizen_anhaengen'):
+        old = conn.execute("SELECT notes FROM person WHERE id=?", (pid,)).fetchone()[0]
+        updates['notes'] = (old + '\n' if old else '') + entry['notizen_anhaengen']
 
     gb = entry.get('geburt') or {}
     if gb.get('datum'):
@@ -360,17 +449,44 @@ def do_update(conn, entry, place_cache, name_cache, dry_run, verbose):
             """, (pid, nid, part))
             if verbose: print(f"    → Name [{part}] = {val!r}")
 
-    # Beziehungen – jetzt auch im update-Pfad unterstützt
+    # Tod (nur wenn noch kein Todesereignis existiert)
+    tod = entry.get('tod') or {}
+    if isinstance(tod, dict) and (tod.get('datum') or tod.get('ort')):
+        has = conn.execute("""SELECT 1 FROM event e JOIN event_participant ep
+            ON ep.event_id=e.id WHERE ep.person_id=? AND e.event_type='death'""",
+                           (pid,)).fetchone()
+        if has:
+            print(f"    ⚠ person_id={pid} hat bereits ein Todesereignis – 'tod' übersprungen")
+        else:
+            add_death(conn, pid, tod, place_cache, source)
+
+    # Heirat(en)
+    for h in heiraten(entry):
+        if h.get('datum') or h.get('ort') or h.get('partner_id'):
+            add_marriage(conn, pid, sex, h, place_cache, source, refs, verbose)
+
+    # Beziehungen
     process_beziehungen(conn, pid, sex,
-                        entry.get('beziehungen', []), verbose)
+                        entry.get('beziehungen', []), verbose, refs)
 
 
 # ──────────────────────────────────────────────────────────────
 # Validierung
 # ──────────────────────────────────────────────────────────────
 
-def validate(conn, entry, idx):
+def validate(conn, entry, idx, known_refs=None):
+    """Prüft einen Eintrag. known_refs: Kurznamen, die in früheren Einträgen
+    per "ref" definiert wurden (wird hier fortgeschrieben)."""
     errs = []
+    known_refs = known_refs if known_refs is not None else set()
+
+    def check_person(v, what):
+        if is_ref(v):
+            if v[1:] not in known_refs:
+                errs.append(f"  [{idx}] {what}={v}: Kurzname nicht (vorher) definiert")
+        elif not exists(conn, 'person', v):
+            errs.append(f"  [{idx}] {what}={v} nicht in DB")
+
     action = entry.get('action')
     if action not in ('add', 'update'):
         errs.append(f"  [{idx}] 'action' muss 'add' oder 'update' sein "
@@ -381,8 +497,8 @@ def validate(conn, entry, idx):
         pid = entry.get('person_id')
         if not pid:
             errs.append(f"  [{idx}] 'update' benötigt 'person_id'")
-        elif not exists(conn, 'person', pid):
-            errs.append(f"  [{idx}] person_id={pid} nicht in DB")
+        else:
+            check_person(pid, 'person_id')
 
     if action == 'add':
         if not entry.get('vorname') and not entry.get('nachname'):
@@ -391,12 +507,17 @@ def validate(conn, entry, idx):
         sex = entry.get('sex')
         if sex and sex not in ('M', 'F', 'X'):
             errs.append(f"  [{idx}] 'sex' muss M, F oder X sein")
+        ref = entry.get('ref')
+        if ref:
+            if ref in known_refs:
+                errs.append(f"  [{idx}] ref '{ref}' doppelt vergeben")
+            known_refs.add(ref)
 
-    heirat = entry.get('heirat') or {}
-    if isinstance(heirat, dict) and heirat.get('partner_id'):
-        if not exists(conn, 'person', heirat['partner_id']):
-            errs.append(f"  [{idx}] heirat.partner_id={heirat['partner_id']} "
-                        f"nicht in DB")
+    for h in heiraten(entry):
+        if h.get('partner_id'):
+            check_person(h['partner_id'], 'heirat.partner_id')
+        if h.get('typ', 'married') not in ('married', 'partnership', 'unknown'):
+            errs.append(f"  [{idx}] heirat.typ '{h.get('typ')}' ungültig")
 
     for bez in entry.get('beziehungen', []):
         typ = bez.get('typ')
@@ -408,11 +529,19 @@ def validate(conn, entry, idx):
             rt = bez.get('relation_type', 'biological')
             if rt not in ('biological','adoptive','step','foster'):
                 errs.append(f"  [{idx}] relation_type '{rt}' ungültig")
+        elif typ == 'kind_von':
+            eltern = [e for e in (bez.get('eltern') or []) if e is not None]
+            if not 1 <= len(eltern) <= 2:
+                errs.append(f"  [{idx}] kind_von: 1–2 Eltern erwartet")
+            for e in eltern:
+                check_person(e, 'kind_von.eltern')
+            rt = bez.get('relation_type', 'biological')
+            if rt not in ('biological','adoptive','step','foster'):
+                errs.append(f"  [{idx}] relation_type '{rt}' ungültig")
         elif typ == 'elternteil_von':
             cid = bez.get('child_id')
             if not cid: errs.append(f"  [{idx}] elternteil_von: 'child_id' fehlt")
-            elif not exists(conn, 'person', cid):
-                errs.append(f"  [{idx}] child_id={cid} nicht in DB")
+            else: check_person(cid, 'child_id')
         elif typ == 'event_teilnehmer':
             eid  = bez.get('event_id')
             role = bez.get('rolle')
@@ -426,6 +555,24 @@ def validate(conn, entry, idx):
             errs.append(f"  [{idx}] Unbekannter Beziehungstyp: {typ!r}")
 
     return errs
+
+
+def possible_duplicate(conn, entry):
+    """Warnung (kein Fehler): gleiche Vor-/Nachname-Kombination existiert schon
+    (Geburtsjahr ±2 oder unbekannt)."""
+    vn = (entry.get('vorname') or '').split()
+    names = [n for n in (entry.get('nachname'), entry.get('geburtsname')) if n]
+    if not vn or not names: return []
+    by = parse_date((entry.get('geburt') or {}).get('datum') or '')[0]
+    q = f"""
+        SELECT DISTINCT p.id, p.birth_year FROM person p
+        JOIN person_name g ON g.person_id=p.id AND g.name_part='given'
+        JOIN name gn ON gn.id=g.name_id
+        JOIN person_name f ON f.person_id=p.id AND f.name_part IN ('family','birth_name')
+        JOIN name fn ON fn.id=f.name_id
+        WHERE gn.value=? AND fn.value IN ({','.join('?'*len(names))})"""
+    rows = conn.execute(q, [vn[0]] + names).fetchall()
+    return [(pid, y) for pid, y in rows if not by or not y or abs(y - by) <= 2]
 
 
 # ──────────────────────────────────────────────────────────────
@@ -470,8 +617,13 @@ def main():
     # Phase 1: Validierung
     print("── Phase 1: Validierung ──")
     all_errors = []
+    known = set()
     for i, e in enumerate(entries, 1):
-        all_errors.extend(validate(conn, e, i))
+        all_errors.extend(validate(conn, e, i, known))
+        if e.get('action') == 'add':
+            for pid, y in possible_duplicate(conn, e):
+                print(f"  ⚠ [{i}] {e.get('vorname')} {e.get('nachname')}: "
+                      f"mögliche Dublette {short(conn, pid)}")
     if all_errors:
         print(f"  {len(all_errors)} Fehler:\n")
         for err in all_errors: print(err)
@@ -482,25 +634,29 @@ def main():
     # Phase 2: Import
     print("── Phase 2: Import ──")
     n_add = n_upd = n_err = 0
+    refs = {}
     for i, entry in enumerate(entries, 1):
         action = entry.get('action')
         label  = f"{entry.get('vorname','')} {entry.get('nachname','')}".strip() \
                  or f"Eintrag {i}"
         try:
             if action == 'add':
-                pid = do_add(conn, entry, pc, nc, args.dry_run, args.verbose)
+                pid = do_add(conn, entry, pc, nc, args.dry_run, args.verbose, refs)
                 if not args.dry_run:
                     print(f"  ✓ ADD  {label} → person_id={pid}")
                 n_add += 1
             elif action == 'update':
-                do_update(conn, entry, pc, nc, args.dry_run, args.verbose)
+                do_update(conn, entry, pc, nc, args.dry_run, args.verbose, refs)
                 if not args.dry_run:
                     print(f"  ✓ UPD  person_id={entry['person_id']}  {label}")
                 n_upd += 1
         except Exception as e:
+            # alles oder nichts: ein Fehler verwirft den gesamten Lauf
             print(f"  ✗ FEHLER Eintrag {i} ({label}): {e}")
+            print("  → Abbruch, alle Änderungen dieses Laufs verworfen.")
             conn.rollback()
-            n_err += 1
+            conn.close()
+            sys.exit(1)
 
     if not args.dry_run:
         conn.commit()

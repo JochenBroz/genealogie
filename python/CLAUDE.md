@@ -49,6 +49,7 @@ pip install Pillow         # optional, for doc_import.py thumbnails (degrades gr
 python3 person_add.py import.json --db genealogie.db --dry-run   # preview first
 python3 person_add.py import.json --db genealogie.db --verbose
 ```
+Since v3 (2026-09-26) a JSON file can reference persons created earlier in the same file (`"ref": "x"` → `"@x"` wherever a person id is expected), link children via `{"typ": "kind_von", "eltern": [...]}` (family found or created), list multiple marriages, add `tod`/`heirat` in `update`, append notes (`notizen_anhaengen`) and set `event.source` via `quelle`. Any error in phase 2 now aborts and rolls back the whole run.
 
 **Bulk ancestor import from JSON** (`import_ahnen.py`) — loads `ahnen_daten_gesamt.json` (a flat list keyed by Kekule number) in five ordered, independently re-runnable steps: `1 places`, `2 persons`, `3 events`, `4 families`, `5 ahnentafel`.
 ```bash

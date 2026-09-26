@@ -1,0 +1,4462 @@
+[
+ {
+  "action": "update",
+  "person_id": 2,
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 008",
+  "notizen_anhaengen": "Beruf: Maschinenbau-Ingenieur (grad.) [Chronik Erwin Hoffmann, Bild 008]"
+ },
+ {
+  "action": "update",
+  "person_id": 3,
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 008",
+  "notizen_anhaengen": "Beruf: Bürogehilfin [Chronik Erwin Hoffmann, Bild 008]"
+ },
+ {
+  "action": "update",
+  "person_id": 4,
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 012/017-024",
+  "notizen_anhaengen": "Laut Chronik (eigener Lebenslauf, Bilder 017-024): 1921-1929 Verwaltungslehrling/-gehilfe Bürgermeisteramt Wiebelskirchen; 1931/32 Freiwilliger Arbeitsdienst/Artamane (Ostpreußen, Pommern); Pfadfinder-Feldmeister; ab 1933 FAD/NSAD/RAD (Verwalter, 1936 Feldmeister, zuletzt Oberstfeldmeister VW); 1942-45 Wehrmacht (Krim, Sewastopol, Ladogasee, Newel; 1.12.1944 Leutnant d.R.; EK II 26.11.1943); 6.5.1945 US-Gefangenschaft, Entlassung 27.6.1945; 1945 Lanz AG Zweibrücken, 1946/47 Minensucher/Schachtmeister/Bauführer (Fa. Reinecke, Bergzabern), 1950-1966 Buchhalter bei Julius Hollemeyer. Familie 1945 nach Beutelsbach (Niederbayern) evakuiert."
+ },
+ {
+  "action": "update",
+  "person_id": 5,
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 012",
+  "notizen_anhaengen": "Beruf: Schneiderin [Chronik Erwin Hoffmann, Bild 012]"
+ },
+ {
+  "action": "update",
+  "person_id": 6,
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 045-049",
+  "heirat": [
+   {
+    "partner_id": 7,
+    "datum": "1940-08-31",
+    "ort": "Neunkirchen"
+   }
+  ],
+  "notizen_anhaengen": "Beruf: Bergmann; Wehrmacht 1936-1945 (Nachrichtenabteilung 12 Schwerin, N.A. 175, ab 1943 Feldgendarmerie-Abt. 531), zuletzt Oberschirrmeister; EK II 10.8.1942 [Chronik Erwin Hoffmann, Bilder 045-054, Wehrpass-Abschrift]"
+ },
+ {
+  "action": "update",
+  "person_id": 7,
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 055",
+  "notizen_anhaengen": "1938/39 Arbeitsmaid im Reichsarbeitsdienst [Chronik Erwin Hoffmann, Bild 055]"
+ },
+ {
+  "action": "update",
+  "person_id": 8,
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 061/063-068",
+  "notizen_anhaengen": "Beruf: Bergmann, Küster an der ev. Kirche Wiebelskirchen, Ersatzreservist; Mitbegründer Männergesangverein; Inf.-Rgt. 70 / 4. Komp. Inf.-Rgt. 60; verwundet im Priesterwald, gest. im Reservelazarett Landau (Granatsplitter am Hals), beerdigt 9.5.1915 Ehrenfriedhof Wiebelskirchen [Chronik Erwin Hoffmann, Bilder 061-068]"
+ },
+ {
+  "action": "update",
+  "person_id": 9,
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 061",
+  "notizen_anhaengen": "Gest. im Ev. Krankenhaus Neunkirchen (Chronik Bild 061; Sterbeort am 26.09.2026 von Wiebelskirchen auf Neunkirchen korrigiert). 2. Ehe mit Philipp Möll aus Hüffelsheim."
+ },
+ {
+  "action": "update",
+  "person_id": 11,
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 070/071",
+  "notizen_anhaengen": "Diskrepanz: Chronik nennt als Todesdatum 11.1.1971 (Bild 070), im Text aber 'im Jahre 1970' (Bild 071); DB-Wert 11.01.1970 beibehalten."
+ },
+ {
+  "action": "update",
+  "person_id": 12,
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 094",
+  "notizen_anhaengen": "Diskrepanz: Chronik (Bild 094, handschriftlich) nennt Heirat 'oo 15.10.1914 Boizenburg'; DB 15.08.1914 (Nothochzeit Mobilmachung) beibehalten."
+ },
+ {
+  "action": "update",
+  "person_id": 13,
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 094",
+  "notizen_anhaengen": "Diskrepanz: Chronik (Bild 094) nennt Geburt 21.12.1889 in 'Grenzlin-Hütte'; DB-Werte 14.12.1889 Krenzlin beibehalten (Entscheidung 26.09.2026, ungeklärt)."
+ },
+ {
+  "action": "update",
+  "person_id": 19,
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 155/164",
+  "notizen_anhaengen": "Geburtsjahr am 26.09.2026 von 1864 auf 1856 korrigiert nach Chronik Erwin Hoffmann (Bild 155); 1864 hätte Heirat mit 13 Jahren (26.01.1878) bedeutet; Foto 'im 68. Lebensjahr' (Bild 164)."
+ },
+ {
+  "action": "update",
+  "person_id": 21,
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 196",
+  "notizen_anhaengen": "Diskrepanz: Chronik (Bild 196) nennt den Vornamen 'Margaretha' Mäsch und den Vater 'Johann Mesch (!)'; DB-Vorname Katharina beibehalten (Entscheidung 26.09.2026, ungeklärt)."
+ },
+ {
+  "action": "update",
+  "person_id": 10,
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 070-071",
+  "notizen_anhaengen": "Beruf: Hüttenarbeiter, Reservist Res.-Inf.-Rgt. 97; gest. im Feldlazarett 'Biedersdorf' (evtl. Biedesdorf/Beidersdorf bei Dieuze oder Steinbiedersdorf); beerdigt linkes Massengrab Friedhof Mörchingen [Chronik Erwin Hoffmann, Bilder 070/071/197]"
+ },
+ {
+  "action": "update",
+  "person_id": 12,
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 094",
+  "notizen_anhaengen": "Beruf: Schlosser, Seemann [Chronik Erwin Hoffmann, Bild 094]"
+ },
+ {
+  "action": "update",
+  "person_id": 14,
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 101-103",
+  "notizen_anhaengen": "Beruf: Bergmann (ab 21.4.1909 Grube Heinitz, 1914 Lehrhauer I. Kl.), 1914-1918 Soldat, EK II. Trauung 3.4.1915 in der Methodistenkirche Neunkirchen, Zeugen Fritz Brenner und Peter Morsch [Chronik Erwin Hoffmann, Bilder 101-103, Knappschaftsbuch/Bibel]"
+ },
+ {
+  "action": "update",
+  "person_id": 16,
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 115/116",
+  "notizen_anhaengen": "Beruf: Schuhmacher und Küster; 1873 beim 9. Husarenregiment in Trier [Chronik Erwin Hoffmann, Bilder 115/116]"
+ },
+ {
+  "action": "update",
+  "person_id": 18,
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 155-161",
+  "notizen_anhaengen": "Beruf: Bergmann (Kohlwald, Annaschacht) und Bauer; genannt 'Frühe Johann'; Haus Neunkircher Str. 12 (Reichsstr. 12) Wiebelskirchen; 1906 Uhr für 40 Jahre Dienst; Goldene Hochzeit 26.1.1928; Nachlass 1930: 7.631,95 GM [Chronik Erwin Hoffmann, Bilder 155-162, 193-195]"
+ },
+ {
+  "action": "update",
+  "person_id": 20,
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 196",
+  "notizen_anhaengen": "Beruf: Hüttenarbeiter; Geburt beurkundet Wiebelskirchen 82/1853 [Chronik Erwin Hoffmann, Bild 196]"
+ },
+ {
+  "action": "add",
+  "ref": "guenther_h",
+  "vorname": "Günther",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 063/066",
+  "nachname": "Hoffmann",
+  "geburt": {
+   "datum": "ca. 1914",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1914-08-14",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     8,
+     9
+    ]
+   }
+  ],
+  "notizen": "Starb ½ Jahr alt an Herzschlag, 4 Tage vor der Entlassung des Vaters am 18.8.1914 (Bild 063); auf Familienfoto 2.8.1914 (Bild 066). Todesdatum aus dem Text errechnet."
+ },
+ {
+  "action": "add",
+  "ref": "moell",
+  "vorname": "Philipp",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 061/195",
+  "nachname": "Möll",
+  "heirat": [
+   {
+    "partner_id": 9
+   }
+  ],
+  "notizen": "Aus Hüffelsheim; 2. Ehemann von Mina Schild verw. Hoffmann (Bild 061, 195 Nr. 37)"
+ },
+ {
+  "action": "add",
+  "ref": "maerkel",
+  "vorname": "Stanislaus",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 094",
+  "nachname": "Märkel",
+  "geburt": {
+   "datum": "1891-09-23",
+   "ort": "Hindenburg O.S."
+  },
+  "notizen": "Bergmann. '+ 13.02.74' in der Chronik steht hinter seinem Eintrag – vermutlich sein Todesdatum."
+ },
+ {
+  "action": "add",
+  "ref": "wally",
+  "vorname": "Erna Maria",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 094",
+  "nachname": "Märkel",
+  "geburtsname": "Kuckfitz",
+  "geburt": {
+   "datum": "1916-07-31",
+   "ort": "Hamburg-Uhlenhorst"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     12,
+     13
+    ]
+   }
+  ],
+  "heirat": [
+   {
+    "partner_id": "@maerkel"
+   }
+  ],
+  "notizen": "Genannt Wally"
+ },
+ {
+  "action": "add",
+  "ref": "willi_k",
+  "vorname": "Wilhelm Heinrich",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 094",
+  "nachname": "Kuckfitz",
+  "geburt": {
+   "datum": "1920-04-13",
+   "ort": "Boizenburg"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     12,
+     13
+    ]
+   }
+  ],
+  "notizen": "Genannt Willi; Drehermeister. Handschriftlich am Rand: '+ 17.2.95' (Zuordnung unsicher)."
+ },
+ {
+  "action": "add",
+  "ref": "maelk",
+  "vorname": "Johanna Anneliese Hedwig Friedericke",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 094",
+  "nachname": "Kuckfitz",
+  "geburtsname": "Mälk",
+  "geburt": {
+   "datum": "1920-03-20",
+   "ort": "Lüttenmark"
+  },
+  "heirat": [
+   {
+    "partner_id": "@willi_k",
+    "datum": "1950-12-09"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "helga_k",
+  "vorname": "Helga Hanna Hermine",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 094/056",
+  "nachname": "Jakobs",
+  "geburtsname": "Kuckfitz",
+  "geburt": {
+   "datum": "1926-03-01",
+   "ort": "Hamburg-Finkenau"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     12,
+     13
+    ]
+   }
+  ],
+  "notizen": "Auf Bild 056 als Schwägerin von Ruth Commerçon genannt"
+ },
+ {
+  "action": "add",
+  "ref": "jakobs",
+  "vorname": "Günther",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 094",
+  "nachname": "Jakobs",
+  "geburt": {
+   "datum": "1928-08-29",
+   "ort": "Bell (Kr. Simmern)"
+  },
+  "heirat": [
+   {
+    "partner_id": "@helga_k"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "uwe_j",
+  "vorname": "Uwe Reiner",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 094",
+  "nachname": "Jakobs",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@jakobs",
+     "@helga_k"
+    ]
+   }
+  ],
+  "notizen": "Schlosser"
+ },
+ {
+  "action": "add",
+  "ref": "renita_j",
+  "vorname": "Renita Petra Elvera",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 094",
+  "nachname": "Jakobs",
+  "geburt": {
+   "datum": "1961-01-27",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@jakobs",
+     "@helga_k"
+    ]
+   }
+  ],
+  "notizen": "Verkäuferin"
+ },
+ {
+  "action": "add",
+  "ref": "walter_k",
+  "vorname": "Walter Ernst Otto Max",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 095",
+  "nachname": "Kuckfitz",
+  "geburt": {
+   "datum": "1935-05-21",
+   "ort": "Granzin"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     12,
+     13
+    ]
+   }
+  ],
+  "notizen": "Landwirt, später Verkaufsfahrer; Geburtsort lt. Chronik 'Granzin Ausheim Nr. 7, Post Lüttenmark'"
+ },
+ {
+  "action": "add",
+  "ref": "wagner_g",
+  "vorname": "Gerda",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 095",
+  "nachname": "Kuckfitz",
+  "geburtsname": "Wagner",
+  "geburt": {
+   "datum": "1944-03-18",
+   "ort": "Warthegau"
+  },
+  "heirat": [
+   {
+    "partner_id": "@walter_k"
+   }
+  ],
+  "notizen": "Buchhalterin"
+ },
+ {
+  "action": "add",
+  "ref": "joerg_k",
+  "vorname": "Jörg",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 095",
+  "nachname": "Kuckfitz",
+  "geburt": {
+   "datum": "1970-12-23",
+   "ort": "Wittbräuke"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@walter_k",
+     "@wagner_g"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "santra_k",
+  "vorname": "Santra",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 095",
+  "nachname": "Kuckfitz",
+  "geburt": {
+   "datum": "1973-06-10",
+   "ort": "Wittbräuke"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@walter_k",
+     "@wagner_g"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "else_c",
+  "vorname": "Else",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 101",
+  "nachname": "Arend",
+  "geburtsname": "Commercon",
+  "geburt": {
+   "datum": "1915-04-28",
+   "ort": "Neunkirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     14,
+     15
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "arend",
+  "vorname": "Hans",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 101/109",
+  "nachname": "Arend",
+  "heirat": [
+   {
+    "partner_id": "@else_c"
+   }
+  ],
+  "notizen": "In der Chronik mit + als verstorben gekennzeichnet"
+ },
+ {
+  "action": "add",
+  "ref": "georg_c",
+  "vorname": "Georg Samuel",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 101/110",
+  "nachname": "Commercon",
+  "geburt": {
+   "datum": "1922-01-03",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     14,
+     15
+    ]
+   }
+  ],
+  "notizen": "Kraftfahrer; zweiter Vorname 'Samuel' nur auf Bild 107/110"
+ },
+ {
+  "action": "add",
+  "ref": "stiebitz",
+  "vorname": "Marianne",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 101/110",
+  "nachname": "Commercon",
+  "geburtsname": "Stiebitz",
+  "heirat": [
+   {
+    "partner_id": "@georg_c"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "inge_c",
+  "vorname": "Ingeborg",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 101/112",
+  "nachname": "Journaux",
+  "geburtsname": "Commercon",
+  "geburt": {
+   "datum": "1925-02-20",
+   "ort": "Neunkirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     14,
+     15
+    ]
+   }
+  ],
+  "notizen": "Genannt Inge; lebte in Fougères (Bretagne)"
+ },
+ {
+  "action": "add",
+  "ref": "journaux",
+  "vorname": "Yvon",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 101/113",
+  "nachname": "Journaux",
+  "heirat": [
+   {
+    "partner_id": "@inge_c"
+   }
+  ],
+  "notizen": "Aus Fougères, Bretagne"
+ },
+ {
+  "action": "add",
+  "ref": "margot_c",
+  "vorname": "Margot",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 101/111",
+  "nachname": "Spengler",
+  "geburtsname": "Commercon",
+  "geburt": {
+   "datum": "1928-05-18",
+   "ort": "Neunkirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     14,
+     15
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "spengler",
+  "vorname": "Arno",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 101/111",
+  "nachname": "Spengler",
+  "heirat": [
+   {
+    "partner_id": "@margot_c"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "dieter_c",
+  "vorname": "Dieter",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 101/114",
+  "nachname": "Commercon",
+  "geburt": {
+   "datum": "1938-09-14",
+   "ort": "Neunkirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     14,
+     15
+    ]
+   }
+  ],
+  "notizen": "Gärtnermeister"
+ },
+ {
+  "action": "add",
+  "ref": "lehmann_m",
+  "vorname": "Marliese",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 101/114",
+  "nachname": "Commercon",
+  "geburtsname": "Lehmann",
+  "heirat": [
+   {
+    "partner_id": "@dieter_c"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "berta_h",
+  "vorname": "Berta",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 121",
+  "nachname": "Volz",
+  "geburtsname": "Hoffmann",
+  "geburt": {
+   "datum": "1883-07-27",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1958-06-01",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     16,
+     17
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "volz_fritz",
+  "vorname": "Fritz",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 121/125",
+  "nachname": "Volz",
+  "geburt": {
+   "datum": "1883-07-16",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1939-02-08",
+   "ort": "Wiebelskirchen"
+  },
+  "heirat": [
+   {
+    "partner_id": "@berta_h"
+   }
+  ],
+  "notizen": "Kaufmann ('Schäfersch Fritz'), Textilhaus in Wiebelskirchen (1932 abgebrannt), Hausierhandel, Vorstand einer Bank, Vorsitzender Verein für Handel und Gewerbe"
+ },
+ {
+  "action": "add",
+  "ref": "volz_fritz_jr",
+  "vorname": "Fritz",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 121/126",
+  "nachname": "Volz",
+  "geburt": {
+   "datum": "1908-01-23",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@volz_fritz",
+     "@berta_h"
+    ]
+   }
+  ],
+  "notizen": "Übernahm das Geschäft; später Konkurs; zog nach Spiesen"
+ },
+ {
+  "action": "add",
+  "ref": "kisch",
+  "vorname": "Luise",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 121",
+  "nachname": "Volz",
+  "geburtsname": "Kisch",
+  "heirat": [
+   {
+    "partner_id": "@volz_fritz_jr"
+   }
+  ],
+  "notizen": "Aus St. Arnual"
+ },
+ {
+  "action": "add",
+  "ref": "volz_fritz3",
+  "vorname": "Fritz",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 121",
+  "nachname": "Volz",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@volz_fritz_jr",
+     "@kisch"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "volz_marliese",
+  "vorname": "Marliese",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 121",
+  "nachname": "Volz",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@volz_fritz_jr",
+     "@kisch"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "volz_guenther",
+  "vorname": "Günther",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 121/127/128",
+  "nachname": "Volz",
+  "tod": {
+   "datum": "1971-11-12",
+   "ort": "Wellesweiler"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@volz_fritz",
+     "@berta_h"
+    ]
+   }
+  ],
+  "notizen": "Berufssoldat (Leutnant, Nachrichteneinheit); nach 1945 Bierniederlage (Donnerbräu), Buchhalter bei Schwager Willi Tschofen"
+ },
+ {
+  "action": "add",
+  "ref": "moehringer",
+  "vorname": "Franziska",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 121",
+  "nachname": "Volz",
+  "geburtsname": "Möhringer",
+  "heirat": [
+   {
+    "partner_id": "@volz_guenther"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "volz_gisela",
+  "vorname": "Gisela",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 121",
+  "nachname": "Volz",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@volz_guenther",
+     "@moehringer"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "volz_renate",
+  "vorname": "Renate",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 121",
+  "nachname": "Volz",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@volz_guenther",
+     "@moehringer"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "richard_h",
+  "vorname": "Richard",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 128/129/130",
+  "nachname": "Hoffmann",
+  "geburt": {
+   "datum": "1886-01-18",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     16,
+     17
+    ]
+   }
+  ],
+  "notizen": "Bergmann, Sozialdemokrat; übernahm das väterliche Haus Römerstr. 3"
+ },
+ {
+  "action": "add",
+  "ref": "amalie_k",
+  "vorname": "Amalie",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 128/129",
+  "nachname": "Hoffmann",
+  "geburtsname": "Keßler",
+  "heirat": [
+   {
+    "partner_id": "@richard_h"
+   }
+  ],
+  "notizen": "Aus der Keßler-Linie der Sippe Schild"
+ },
+ {
+  "action": "add",
+  "ref": "kurt_h",
+  "vorname": "Kurt",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 128/015",
+  "nachname": "Hoffmann",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@richard_h",
+     "@amalie_k"
+    ]
+   }
+  ],
+  "notizen": "Kaufmann; in Russland vermisst"
+ },
+ {
+  "action": "add",
+  "ref": "baeuer_k",
+  "vorname": "Kläre",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 128",
+  "nachname": "Hoffmann",
+  "geburtsname": "Bauer",
+  "heirat": [
+   {
+    "partner_id": "@kurt_h"
+   }
+  ],
+  "notizen": "Aus Neunkirchen"
+ },
+ {
+  "action": "add",
+  "ref": "rita_h",
+  "vorname": "Rita",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 128",
+  "nachname": "Keller",
+  "geburtsname": "Hoffmann",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@kurt_h",
+     "@baeuer_k"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "keller_g",
+  "vorname": "Gustav",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 128",
+  "nachname": "Keller",
+  "geburt": {
+   "datum": "1935-08-23",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1978-08-29",
+   "ort": null
+  },
+  "heirat": [
+   {
+    "partner_id": "@rita_h"
+   }
+  ],
+  "notizen": "Randnotiz 'Y 23.08.1935 + 29.08.1978 Gerüstabsturz' – Zuordnung zu Gustav (statt Rita) wahrscheinlich, nicht sicher"
+ },
+ {
+  "action": "add",
+  "ref": "emma_h",
+  "vorname": "Emma",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 128/131/132",
+  "nachname": "Mohr",
+  "geburtsname": "Hoffmann",
+  "geburt": {
+   "datum": "1888-03-02",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     16,
+     17
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "mohr_karl",
+  "vorname": "Karl Benjamin",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 128",
+  "nachname": "Mohr",
+  "heirat": [
+   {
+    "partner_id": "@emma_h",
+    "datum": "1907-05-11",
+    "ort": "Wiebelskirchen"
+   }
+  ],
+  "notizen": "Hüttenarbeiter aus Neunkirchen"
+ },
+ {
+  "action": "add",
+  "ref": "erich_m",
+  "vorname": "Erich",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 128/133/015",
+  "nachname": "Mohr",
+  "geburt": {
+   "datum": "1907-09-02",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1978-09-17",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@mohr_karl",
+     "@emma_h"
+    ]
+   }
+  ],
+  "notizen": "Hüttenbeamter/Lohnbuchhalter in Homburg; Todesdatum aus Randnotiz"
+ },
+ {
+  "action": "add",
+  "ref": "backes",
+  "vorname": "Elfriede",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 128",
+  "nachname": "Mohr",
+  "geburtsname": "Backes",
+  "heirat": [
+   {
+    "partner_id": "@erich_m"
+   }
+  ],
+  "notizen": "Vom Kohlhof"
+ },
+ {
+  "action": "add",
+  "ref": "hansjuergen_m",
+  "vorname": "Hans Jürgen",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 133",
+  "nachname": "Mohr",
+  "geburt": {
+   "datum": "1941-07-04",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1946-04-16",
+   "ort": "Mittelbexbach"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@erich_m",
+     "@backes"
+    ]
+   }
+  ],
+  "notizen": "Von unbekanntem Radfahrer angefahren (Verkehrsunfall Bahnhofstraße Höcherberg-Mittelbexbach)"
+ },
+ {
+  "action": "add",
+  "ref": "gertrud_m",
+  "vorname": "Gertrud",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 128/134",
+  "nachname": "Volz",
+  "geburtsname": "Mohr",
+  "geburt": {
+   "datum": "1910-07-30",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@mohr_karl",
+     "@emma_h"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "volz_fritz1910",
+  "vorname": "Fritz",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 128",
+  "nachname": "Volz",
+  "geburt": {
+   "datum": "1910-10-11",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1959-12-14",
+   "ort": null
+  },
+  "heirat": [
+   {
+    "partner_id": "@gertrud_m",
+    "datum": "1939-05-13"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "volz_fritz1939",
+  "vorname": "Fritz",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 135",
+  "nachname": "Volz",
+  "geburt": {
+   "datum": "1939-10-07",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@volz_fritz1910",
+     "@gertrud_m"
+    ]
+   }
+  ],
+  "notizen": "Stadtverwaltungsbeamter"
+ },
+ {
+  "action": "add",
+  "ref": "elke_h",
+  "vorname": "Elke",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 135",
+  "nachname": "Volz",
+  "geburtsname": "Hoffmann",
+  "heirat": [
+   {
+    "partner_id": "@volz_fritz1939"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "sigrid_v",
+  "vorname": "Sigrid",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 135",
+  "nachname": "Schneider",
+  "geburtsname": "Volz",
+  "geburt": {
+   "datum": "1943-10-31",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@volz_fritz1910",
+     "@gertrud_m"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "schneider_h",
+  "vorname": "Hartwig",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 135",
+  "nachname": "Schneider",
+  "geburt": {
+   "datum": "1939-10-15",
+   "ort": null
+  },
+  "heirat": [
+   {
+    "partner_id": "@sigrid_v"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "jensuwe",
+  "vorname": "Jens Uwe",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 135",
+  "nachname": "Schneider",
+  "geburt": {
+   "datum": "1975-04-04",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@schneider_h",
+     "@sigrid_v"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "else_m",
+  "vorname": "Else",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 131/135",
+  "nachname": "Burck",
+  "geburtsname": "Mohr",
+  "geburt": {
+   "datum": "1912-02-05",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@mohr_karl",
+     "@emma_h"
+    ]
+   }
+  ],
+  "notizen": "Wohnt in Darmstadt"
+ },
+ {
+  "action": "add",
+  "ref": "burck_h1908",
+  "vorname": "Heinrich",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 135",
+  "nachname": "Burck",
+  "geburt": {
+   "datum": "1908-10-17",
+   "ort": "Darmstadt"
+  },
+  "heirat": [
+   {
+    "partner_id": "@else_m",
+    "datum": "1936-08",
+    "ort": "Wiebelskirchen",
+    "notizen": "Tag im Typoskript nicht angegeben"
+   }
+  ],
+  "notizen": "Verwandt mit dem gleichnamigen Ehemann von Anna Hoffmann"
+ },
+ {
+  "action": "add",
+  "ref": "renate_b",
+  "vorname": "Renate",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 135",
+  "nachname": "Burck",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@burck_h1908",
+     "@else_m"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "ursula_b",
+  "vorname": "Ursula",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 135",
+  "nachname": "Burck",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@burck_h1908",
+     "@else_m"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "anna_h",
+  "vorname": "Anna",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 135/136/137",
+  "nachname": "Burck",
+  "geburtsname": "Hoffmann",
+  "geburt": {
+   "datum": "1890-09-24",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     16,
+     17
+    ]
+   }
+  ],
+  "notizen": "Tag '24' im Typoskript überschrieben (evtl. 14). Begraben 02.09.1969 in Darmstadt."
+ },
+ {
+  "action": "add",
+  "ref": "burck_h",
+  "vorname": "Heinrich",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 135/137",
+  "nachname": "Burck",
+  "heirat": [
+   {
+    "partner_id": "@anna_h"
+   }
+  ],
+  "notizen": "Kaufmann, später städtischer Angestellter (Darmstadt); verstorben"
+ },
+ {
+  "action": "add",
+  "ref": "hans_h1908",
+  "vorname": "Hans",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 135/015/138",
+  "nachname": "Hoffmann",
+  "geburt": {
+   "datum": "1908-10-03",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@anna_h"
+    ]
+   }
+  ],
+  "notizen": "Voreheliches Kind von Anna Hoffmann"
+ },
+ {
+  "action": "add",
+  "ref": "guenther_b",
+  "vorname": "Günther",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 135",
+  "nachname": "Burck",
+  "tod": {
+   "datum": "1977-12-20",
+   "ort": "Darmstadt"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@burck_h",
+     "@anna_h"
+    ]
+   }
+  ],
+  "notizen": "Lange in Amerika; Herzinfarkt. Ein Sohn diente in der US-Armee (Vietnam), querschnittgelähmt, beerdigt in Darmstadt."
+ },
+ {
+  "action": "add",
+  "ref": "werner_b",
+  "vorname": "Werner",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 135",
+  "nachname": "Burck",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@burck_h",
+     "@anna_h"
+    ]
+   }
+  ],
+  "notizen": "Mit seiner Frau nach Amerika ausgewandert; 5 Kinder"
+ },
+ {
+  "action": "add",
+  "ref": "robert_h",
+  "vorname": "Robert",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 135/139/140",
+  "nachname": "Hoffmann",
+  "geburt": {
+   "datum": "1892-03-07",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1971-07-08",
+   "ort": "Schöningen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     16,
+     17
+    ]
+   }
+  ],
+  "notizen": "Hüttenarbeiter; 1. Vorsitzender der Kriegsbeschädigten, Gründer der Arbeiterwohlfahrt in Wiebelskirchen (lt. Zeitung 1926) und nach 1945 in Schöningen; SPD; 1935 entlassen, 1937/38 nach Schöningen verzogen"
+ },
+ {
+  "action": "add",
+  "ref": "rahm",
+  "vorname": "Minna",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 139/141",
+  "nachname": "Hoffmann",
+  "geburtsname": "Rahm",
+  "geburt": {
+   "datum": "1893-12-27",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1980-02-24",
+   "ort": "Schöningen"
+  },
+  "heirat": [
+   {
+    "partner_id": "@robert_h"
+   }
+  ],
+  "notizen": "Schreibweise im Typoskript uneinheitlich: Rahm (Bild 139) / Ramm (Bild 141)"
+ },
+ {
+  "action": "add",
+  "ref": "heinz_h",
+  "vorname": "Heinz",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 141",
+  "nachname": "Hoffmann",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@robert_h",
+     "@rahm"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "zoerner",
+  "vorname": "Anneliese",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 141",
+  "nachname": "Hoffmann",
+  "geburtsname": "Zörner",
+  "heirat": [
+   {
+    "partner_id": "@heinz_h"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "bernd_h",
+  "vorname": "Bernd",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 141/139",
+  "nachname": "Hoffmann",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@heinz_h",
+     "@zoerner"
+    ]
+   }
+  ],
+  "notizen": "Braut: Hedwig Schlüter. Evtl. identisch mit 'Der Vetter Bernd Hoffmann' (Bild 041)"
+ },
+ {
+  "action": "add",
+  "ref": "wolfgang_h",
+  "vorname": "Wolfgang",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 141",
+  "nachname": "Hoffmann",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@heinz_h",
+     "@zoerner"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "hottenrott",
+  "vorname": "Dagmar",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 141",
+  "nachname": "Hoffmann",
+  "geburtsname": "Hottenrott",
+  "heirat": [
+   {
+    "partner_id": "@wolfgang_h"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "thomas_h",
+  "vorname": "Thomas",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 141",
+  "nachname": "Hoffmann",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@wolfgang_h",
+     "@hottenrott"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "robert_h2",
+  "vorname": "Robert",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 139/141",
+  "nachname": "Hoffmann",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@robert_h",
+     "@rahm"
+    ]
+   }
+  ],
+  "notizen": "Bereits verstorben (wann, wo, wie unbekannt)"
+ },
+ {
+  "action": "add",
+  "ref": "otto_h",
+  "vorname": "Otto",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 139/142",
+  "nachname": "Hoffmann",
+  "geburt": {
+   "datum": "1894-10-07",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1948-11-10",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     16,
+     17
+    ]
+   }
+  ],
+  "notizen": "Kaufmann, zuletzt Buchhalter; im Krieg Erfrierungen in Russland (Zehen amputiert)"
+ },
+ {
+  "action": "add",
+  "ref": "kreyscher",
+  "vorname": "Ella",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 139/143",
+  "nachname": "Hoffmann",
+  "geburtsname": "Kreyscher",
+  "geburt": {
+   "datum": "1898-02-20",
+   "ort": "Herrensulzbach"
+  },
+  "heirat": [
+   {
+    "partner_id": "@otto_h",
+    "datum": "1919-05-23"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "inge_h",
+  "vorname": "Inge",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 139/144",
+  "nachname": "Lang",
+  "geburtsname": "Hoffmann",
+  "geburt": {
+   "datum": "1922-12-01",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@otto_h",
+     "@kreyscher"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "lang",
+  "vorname": "Hellmuth",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 139/145",
+  "nachname": "Lang",
+  "geburt": {
+   "datum": "1919-07-09",
+   "ort": "Breitenbach"
+  },
+  "heirat": [
+   {
+    "partner_id": "@inge_h"
+   }
+  ],
+  "notizen": "Bundesbahnobersekretär; kriegsbeschädigt (Beinamputation)"
+ },
+ {
+  "action": "add",
+  "ref": "brigitte_l",
+  "vorname": "Brigitte",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 139/146",
+  "nachname": "Braun",
+  "geburtsname": "Lang",
+  "geburt": {
+   "datum": "1946-04-08",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@lang",
+     "@inge_h"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "braun_d",
+  "vorname": "Dieter",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 139/147",
+  "nachname": "Braun",
+  "heirat": [
+   {
+    "partner_id": "@brigitte_l"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "tanja_b",
+  "vorname": "Tanja",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 146",
+  "nachname": "Braun",
+  "geburt": {
+   "datum": "1979-05-19",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@braun_d",
+     "@brigitte_l"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "ida_h",
+  "vorname": "Ida",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 139/149",
+  "nachname": "Morbach",
+  "geburtsname": "Hoffmann",
+  "geburt": {
+   "datum": "1896-04-29",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1962-02-10",
+   "ort": "Neunkirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     16,
+     17
+    ]
+   }
+  ],
+  "notizen": "Schreibweise des Ehenamens: Morbach (Bild 149) / Mohrbacher (Bild 139)"
+ },
+ {
+  "action": "add",
+  "ref": "morbach",
+  "vorname": "Jakob",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 149",
+  "nachname": "Morbach",
+  "geburt": {
+   "datum": "1894-02-08",
+   "ort": "Neunkirchen"
+  },
+  "tod": {
+   "datum": "1944-05-22",
+   "ort": "Neunkirchen"
+  },
+  "heirat": [
+   {
+    "partner_id": "@ida_h",
+    "datum": "1921-02-19",
+    "ort": "Neunkirchen"
+   }
+  ],
+  "notizen": "Bergmann (Bild 139: Hüttenarbeiter)"
+ },
+ {
+  "action": "add",
+  "ref": "liesel_m",
+  "vorname": "Lieselotte",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 148/149/150",
+  "nachname": "Ulrich",
+  "geburtsname": "Morbach",
+  "geburt": {
+   "datum": "1924-04-02",
+   "ort": "Neunkirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@morbach",
+     "@ida_h"
+    ]
+   }
+  ],
+  "notizen": "Genannt Liesel; wohnte später in Rohrbach bei St. Ingbert"
+ },
+ {
+  "action": "add",
+  "ref": "leibrock",
+  "vorname": "Hans",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 149/150",
+  "nachname": "Leibrock",
+  "geburt": {
+   "datum": "1921-11-15",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1959-05-11",
+   "ort": "Neunkirchen"
+  },
+  "heirat": [
+   {
+    "partner_id": "@liesel_m",
+    "datum": "1952-08-16",
+    "ort": "Neunkirchen"
+   }
+  ],
+  "notizen": "Lohnbuchhalter Neunkircher Eisenwerk"
+ },
+ {
+  "action": "add",
+  "ref": "ulrich_edwin",
+  "vorname": "Edwin",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 149",
+  "nachname": "Ulrich",
+  "geburt": {
+   "datum": "1911-07-23",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1972-02-29",
+   "ort": "Wiebelskirchen"
+  },
+  "heirat": [
+   {
+    "partner_id": "@liesel_m",
+    "datum": "1966-04-02",
+    "ort": "Wiebelskirchen"
+   }
+  ],
+  "notizen": "Eisenbahn-Obersekretär"
+ },
+ {
+  "action": "add",
+  "ref": "gerhard_l",
+  "vorname": "Gerhard",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 148/150",
+  "geburt": {
+   "datum": "1945-11-12",
+   "ort": "Neunkirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@liesel_m"
+    ]
+   }
+  ],
+  "notizen": "Unehelicher Sohn von Liesel Morbach (Bild 148); Systemanalytiker. Nachname nicht angegeben."
+ },
+ {
+  "action": "add",
+  "ref": "seebach",
+  "vorname": "Marion",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 150",
+  "geburtsname": "Seebach",
+  "heirat": [
+   {
+    "partner_id": "@gerhard_l"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "volker_l",
+  "vorname": "Volker",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 148/150",
+  "geburt": {
+   "datum": "1955-02-13",
+   "ort": "Neunkirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@leibrock",
+     "@liesel_m"
+    ]
+   }
+  ],
+  "notizen": "Elektriker; Sohn aus der Ehe mit Hans Leibrock (Bild 148). Nachname nicht angegeben (vermutl. Leibrock)."
+ },
+ {
+  "action": "add",
+  "ref": "schneider_gab",
+  "vorname": "Gabriele",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 150",
+  "geburtsname": "Schneider",
+  "heirat": [
+   {
+    "partner_id": "@volker_l"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "max_h",
+  "vorname": "Max",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 148/151-153",
+  "nachname": "Hoffmann",
+  "geburt": {
+   "datum": "1900-03-13",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1933-05-04",
+   "ort": "Frankfurt am Main"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     16,
+     17
+    ]
+   }
+  ],
+  "notizen": "Kaufmann (Textilbranche) in Frankfurt; Sterbeort aus dem Kontext (arbeitete und wohnte in Frankfurt)"
+ },
+ {
+  "action": "add",
+  "ref": "hochhaus",
+  "vorname": "Anna Christine Elisabeth",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 153",
+  "nachname": "Hoffmann",
+  "geburtsname": "Hochhaus",
+  "geburt": {
+   "datum": "1904-06-09",
+   "ort": "Frankfurt am Main"
+  },
+  "heirat": [
+   {
+    "partner_id": "@max_h",
+    "datum": "1926-10-22",
+    "ort": "Frankfurt am Main"
+   }
+  ],
+  "notizen": "Genannt Else (Bild 148: Elise); wohnte in Frankfurt/Main 60, Retelerstr. 23"
+ },
+ {
+  "action": "add",
+  "ref": "lilo_h",
+  "vorname": "Lieselotte",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 148/154",
+  "nachname": "Hoffmann",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@max_h",
+     "@hochhaus"
+    ]
+   }
+  ],
+  "notizen": "Genannt Lilo"
+ },
+ {
+  "action": "add",
+  "ref": "kath_s",
+  "vorname": "Katharina",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 155/165/171",
+  "nachname": "Zeiger",
+  "geburtsname": "Schild",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     18,
+     19
+    ]
+   }
+  ],
+  "notizen": "Ältestes Kind; Blatt mit Geburtsdaten fehlt in der Fotoserie (zwischen Bild 170 und 171)"
+ },
+ {
+  "action": "add",
+  "ref": "zeiger",
+  "vorname": "Karl",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 165/166/171",
+  "nachname": "Zeiger",
+  "heirat": [
+   {
+    "partner_id": "@kath_s"
+   }
+  ],
+  "notizen": "Im 1. Weltkrieg Unteroffizier, Bahnhofswache Neunkirchen; Empfänger des Weihnachtsbriefs von Erwin Hoffmann vom 3.12.1915 (Bilder 167-170)"
+ },
+ {
+  "action": "add",
+  "ref": "oskar_z",
+  "vorname": "Oskar",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 171/173",
+  "nachname": "Zeiger",
+  "geburt": {
+   "datum": "1896-04-02",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1937-12-29",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@zeiger",
+     "@kath_s"
+    ]
+   }
+  ],
+  "notizen": "Buchdrucker; 2 Kinder"
+ },
+ {
+  "action": "add",
+  "ref": "gerber",
+  "vorname": "Elise",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 173/194",
+  "nachname": "Zeiger",
+  "geburtsname": "Gerber",
+  "heirat": [
+   {
+    "partner_id": "@oskar_z",
+    "datum": "1927-12-24"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "karl_z",
+  "vorname": "Karl",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 173",
+  "nachname": "Zeiger",
+  "geburt": {
+   "datum": "1898-10-10",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1973-10-26",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@zeiger",
+     "@kath_s"
+    ]
+   }
+  ],
+  "notizen": "Fördermaschinist Grube Heinitz"
+ },
+ {
+  "action": "add",
+  "ref": "harig",
+  "vorname": "Erna",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 173",
+  "nachname": "Zeiger",
+  "geburtsname": "Harig",
+  "geburt": {
+   "datum": "1904-12-23",
+   "ort": "Wiebelskirchen"
+  },
+  "heirat": [
+   {
+    "partner_id": "@karl_z",
+    "datum": "1926-03-13",
+    "ort": "Wiebelskirchen"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "helmut_z",
+  "vorname": "Helmut",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 173",
+  "nachname": "Zeiger",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@karl_z",
+     "@harig"
+    ]
+   }
+  ],
+  "notizen": "Werkmeister bei Eberspächer"
+ },
+ {
+  "action": "add",
+  "ref": "groeninger",
+  "vorname": "Gertrud",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 173",
+  "nachname": "Zeiger",
+  "geburtsname": "Gröninger",
+  "heirat": [
+   {
+    "partner_id": "@helmut_z"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "friedrich_z",
+  "vorname": "Friedrich",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 173",
+  "nachname": "Zeiger",
+  "geburt": {
+   "datum": "1900-01-23",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1904-06-02",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@zeiger",
+     "@kath_s"
+    ]
+   }
+  ],
+  "notizen": "Gestorben an Hirnhautentzündung"
+ },
+ {
+  "action": "add",
+  "ref": "mina_z",
+  "vorname": "Mina",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 173",
+  "nachname": "Stoll",
+  "geburtsname": "Zeiger",
+  "geburt": {
+   "datum": "1901-06-03",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@zeiger",
+     "@kath_s"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "stoll_w",
+  "vorname": "Wilhelm",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 173",
+  "nachname": "Stoll",
+  "geburt": {
+   "datum": "1899-06-25",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": null,
+   "ort": "Wiebelskirchen"
+  },
+  "heirat": [
+   {
+    "partner_id": "@mina_z",
+    "datum": "1922-09-01"
+   }
+  ],
+  "notizen": "Bergmann"
+ },
+ {
+  "action": "add",
+  "ref": "heinz_s",
+  "vorname": "Heinz",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 173/194",
+  "nachname": "Stoll",
+  "geburt": {
+   "datum": "1927-07-05",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@stoll_w",
+     "@mina_z"
+    ]
+   }
+  ],
+  "notizen": "Monteur"
+ },
+ {
+  "action": "add",
+  "ref": "richard_z",
+  "vorname": "Richard",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 174",
+  "nachname": "Zeiger",
+  "geburt": {
+   "datum": "1903-04-25",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1937-10-27",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@zeiger",
+     "@kath_s"
+    ]
+   }
+  ],
+  "notizen": "Kraftwagenfahrer beim Heinitzer Konsumverein; tödlich verunglückt (platzender Reifen)"
+ },
+ {
+  "action": "add",
+  "ref": "naumann",
+  "vorname": "Alma",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 174",
+  "nachname": "Zeiger",
+  "geburtsname": "Naumann",
+  "geburt": {
+   "datum": "1905-04-21",
+   "ort": "Wiebelskirchen"
+  },
+  "heirat": [
+   {
+    "partner_id": "@richard_z",
+    "datum": "1927-04-23"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "ruth_z",
+  "vorname": "Ruth",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 174",
+  "nachname": "Sick",
+  "geburtsname": "Zeiger",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@richard_z",
+     "@naumann"
+    ]
+   }
+  ],
+  "notizen": "Verheiratet mit N. Sick, 3 Söhne"
+ },
+ {
+  "action": "add",
+  "ref": "luise_s",
+  "vorname": "Luise",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 174",
+  "nachname": "Müller",
+  "geburtsname": "Schild",
+  "geburt": {
+   "datum": "1880-11-10",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1932-01-20",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     18,
+     19
+    ]
+   }
+  ],
+  "notizen": "Wuchs bei der Schwester ihrer Mutter (verh. mit Ludwig Kohler) auf und erbte deren Haus"
+ },
+ {
+  "action": "add",
+  "ref": "mueller_k",
+  "vorname": "Karl",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 174/175/195",
+  "nachname": "Müller",
+  "geburt": {
+   "datum": "1881-01-07",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1946-05-06",
+   "ort": "Bubach"
+  },
+  "heirat": [
+   {
+    "partner_id": "@luise_s",
+    "datum": "1904-05-06",
+    "ort": "Wiebelskirchen"
+   }
+  ],
+  "notizen": "Bergmann; genannt 'Haija'/'Heiah'"
+ },
+ {
+  "action": "add",
+  "ref": "irmgard_m",
+  "vorname": "Irmgard",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 174/176",
+  "nachname": "Schneider",
+  "geburtsname": "Müller",
+  "geburt": {
+   "datum": "1906-02-21",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@mueller_k",
+     "@luise_s"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "schneider_f",
+  "vorname": "Fritz",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 174/176",
+  "nachname": "Schneider",
+  "geburt": {
+   "datum": "1901-12-03",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1946-04-11",
+   "ort": null
+  },
+  "heirat": [
+   {
+    "partner_id": "@irmgard_m",
+    "datum": "1925-11-07",
+    "ort": "Wiebelskirchen"
+   }
+  ],
+  "notizen": "Gruben-Lohnbuchhalter; im März 1945 eingezogen, gestorben in russischer Gefangenschaft"
+ },
+ {
+  "action": "add",
+  "ref": "kurt_s",
+  "vorname": "Kurt",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 176/177",
+  "nachname": "Schneider",
+  "geburt": {
+   "datum": "1928-06-29",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1963-05-28",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@schneider_f",
+     "@irmgard_m"
+    ]
+   }
+  ],
+  "notizen": "Versicherungsvertreter; geschieden, 1 Sohn"
+ },
+ {
+  "action": "add",
+  "ref": "alfred_m",
+  "vorname": "Alfred",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 177",
+  "nachname": "Müller",
+  "geburt": {
+   "datum": "1909-04-17",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1974-07-21",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@mueller_k",
+     "@luise_s"
+    ]
+   }
+  ],
+  "notizen": "Kraftfahrer, später Versicherungsvertreter"
+ },
+ {
+  "action": "add",
+  "ref": "weyrich",
+  "vorname": "Herta",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 177",
+  "nachname": "Müller",
+  "geburtsname": "Weyrich",
+  "heirat": [
+   {
+    "partner_id": "@alfred_m"
+   }
+  ],
+  "notizen": "Aus dem Ostertal"
+ },
+ {
+  "action": "add",
+  "ref": "christel_m",
+  "vorname": "Christel",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 177",
+  "nachname": "Müller",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@alfred_m",
+     "@weyrich"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "jl_schild",
+  "vorname": "Johann Ludwig",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 177-180",
+  "nachname": "Schild",
+  "geburt": {
+   "datum": "1882-03-09",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": null,
+   "ort": "Völklingen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     18,
+     19
+    ]
+   }
+  ],
+  "notizen": "Berufssoldat (Chevaulegers, Wachtmeister 7. Ulanen Saargemünd, 1906 Freiwilliger Deutsch-Südwestafrika, 1. Weltkrieg), dann Polizeibeamter in Berschweiler, Versicherungsvertreter; lebte zuletzt getrennt in Völklingen"
+ },
+ {
+  "action": "add",
+  "ref": "schmidt_m",
+  "vorname": "Maria",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 178/180",
+  "nachname": "Schild",
+  "geburtsname": "Schmidt",
+  "heirat": [
+   {
+    "partner_id": "@jl_schild",
+    "datum": "1906-11-17",
+    "ort": "Wiebelskirchen"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "johanna_s",
+  "vorname": "Johanna",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 180",
+  "nachname": "Becker",
+  "geburtsname": "Schild",
+  "geburt": {
+   "datum": "1907-07-12",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@jl_schild",
+     "@schmidt_m"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "becker_f",
+  "vorname": "Fritz",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 180",
+  "nachname": "Becker",
+  "geburt": {
+   "datum": "1904-01-27",
+   "ort": "Wiebelskirchen"
+  },
+  "heirat": [
+   {
+    "partner_id": "@johanna_s",
+    "datum": "1928-09",
+    "ort": "Wiebelskirchen"
+   }
+  ],
+  "notizen": "Betriebsmeister bei der Menesa"
+ },
+ {
+  "action": "add",
+  "ref": "hansotto_b",
+  "vorname": "Hans-Otto",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 180",
+  "nachname": "Becker",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@becker_f",
+     "@johanna_s"
+    ]
+   }
+  ],
+  "notizen": "Betriebsmeister bei Menesa, jetzt Eberspächer"
+ },
+ {
+  "action": "add",
+  "ref": "hans_s",
+  "vorname": "Hans",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 180/195",
+  "nachname": "Schild",
+  "geburt": {
+   "datum": "1909-05-13",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@jl_schild",
+     "@schmidt_m"
+    ]
+   }
+  ],
+  "notizen": "Bundesbahnoberverwaltungsrat; Technikum Aachen; 1. Ehe mit einer Frau aus Aachen (geschieden)"
+ },
+ {
+  "action": "add",
+  "ref": "gebhard",
+  "vorname": "Gretel",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 180",
+  "nachname": "Schild",
+  "geburtsname": "Gebhard",
+  "heirat": [
+   {
+    "partner_id": "@hans_s"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "bertamina_s",
+  "vorname": "Berta Mina",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 180",
+  "nachname": "Schild",
+  "geburt": {
+   "datum": "1884-07-10",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1887-01-06",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     18,
+     19
+    ]
+   }
+  ],
+  "notizen": "Sterbejahr im Typoskript überschrieben (1887 wahrscheinlich); Leichentext Hebräer 11,16"
+ },
+ {
+  "action": "add",
+  "ref": "ferdinand_s",
+  "vorname": "Ferdinand",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 180",
+  "nachname": "Schild",
+  "geburt": {
+   "datum": "1886-01-22",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1886-03-27",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     18,
+     19
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "friedrichkarl_s",
+  "vorname": "Friedrich Karl",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 180",
+  "nachname": "Schild",
+  "geburt": {
+   "datum": "1888-11-22",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1889-03-19",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     18,
+     19
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "emma_s",
+  "vorname": "Emma",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 180/181/184",
+  "nachname": "Willie",
+  "geburtsname": "Schild",
+  "geburt": {
+   "datum": "1890-04-04",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1956-10-13",
+   "ort": "Neunkirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     18,
+     19
+    ]
+   }
+  ],
+  "notizen": "Gestorben im Knappschaftskrankenhaus Neunkirchen"
+ },
+ {
+  "action": "add",
+  "ref": "willie_ph",
+  "vorname": "Philipp",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 183/184",
+  "nachname": "Willie",
+  "geburt": {
+   "datum": "1889-07-05",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1917-06-24",
+   "ort": null
+  },
+  "heirat": [
+   {
+    "partner_id": "@emma_s",
+    "datum": "1914-02"
+   }
+  ],
+  "notizen": "Bergmann, katholisch; im 1. Weltkrieg in Frankreich tödlich verwundet, Ehrenfriedhof Wiebelskirchen. Familie Willie lt. Hansen (Ottweiler-Chronik S. 131/133) aus dem Bistum Genf."
+ },
+ {
+  "action": "add",
+  "ref": "helene_w",
+  "vorname": "Helene",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 184/014/183",
+  "nachname": "Willie",
+  "geburt": {
+   "datum": "1914-07-23",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1919-08-09",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@willie_ph",
+     "@emma_s"
+    ]
+   }
+  ],
+  "notizen": "Katholisch getauft"
+ },
+ {
+  "action": "add",
+  "ref": "mariasophia_s",
+  "vorname": "Maria Sophia",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 184/185/187",
+  "nachname": "Ulrich",
+  "geburtsname": "Schild",
+  "geburt": {
+   "datum": "1892-05-06",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1930-10-24",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     18,
+     19
+    ]
+   }
+  ],
+  "notizen": "Genannt Mariechen; Schneiderin. Trauerhaus Nikolausstraße 9 (Todesanzeige Bild 187)"
+ },
+ {
+  "action": "add",
+  "ref": "ulrich_karl",
+  "vorname": "Karl",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 184/194",
+  "nachname": "Ulrich",
+  "geburt": {
+   "datum": "1884-08-08",
+   "ort": "Wellesweiler"
+  },
+  "tod": {
+   "datum": null,
+   "ort": "Neunkirchen"
+  },
+  "heirat": [
+   {
+    "partner_id": "@mariasophia_s",
+    "datum": "1919-11"
+   }
+  ],
+  "notizen": "Fabrikarbeiter; Kriegskamerad von Friedrich (Wilhelm) Schild; gest. in den 1960er-Jahren in Neunkirchen"
+ },
+ {
+  "action": "add",
+  "ref": "rapp",
+  "vorname": "Gustav",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 184",
+  "nachname": "Rapp",
+  "geburt": {
+   "datum": "ca. 1890",
+   "ort": "Wörth"
+  },
+  "heirat": [
+   {
+    "partner_id": "@mariasophia_s",
+    "typ": "partnership"
+   }
+  ],
+  "notizen": "Mutmaßlicher Vater von Lieselotte (eingeklebter Zettel, Bild 184)"
+ },
+ {
+  "action": "add",
+  "ref": "lotte_s",
+  "vorname": "Lieselotte",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 184/189/014",
+  "nachname": "Schön",
+  "geburtsname": "Schild",
+  "geburt": {
+   "datum": "1911-05-21",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@rapp",
+     "@mariasophia_s"
+    ]
+   }
+  ],
+  "notizen": "Später Namen Ulrich (Stiefvater Karl Ulrich); Zahnarzthelferin. Vater lt. Zettel mutmaßlich Gustav Rapp"
+ },
+ {
+  "action": "add",
+  "ref": "schoen_w",
+  "vorname": "Walter",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 184/186",
+  "nachname": "Schön",
+  "heirat": [
+   {
+    "partner_id": "@lotte_s"
+   }
+  ],
+  "notizen": "Installationsmeister aus Wiebelskirchen"
+ },
+ {
+  "action": "add",
+  "ref": "schoen_marliese",
+  "vorname": "Marliese",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 184",
+  "nachname": "Schön",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@schoen_w",
+     "@lotte_s"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "schoen_wolfgang",
+  "vorname": "Wolfgang",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 184",
+  "nachname": "Schön",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@schoen_w",
+     "@lotte_s"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "schoen_gerhard",
+  "vorname": "Gerhard",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 184",
+  "nachname": "Schön",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@schoen_w",
+     "@lotte_s"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "fw_schild",
+  "vorname": "Friedrich Wilhelm",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 188/189",
+  "nachname": "Schild",
+  "geburt": {
+   "datum": "1894-05-11",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1970",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     18,
+     19
+    ]
+   }
+  ],
+  "notizen": "Bergmann, im 1. Weltkrieg Unteroffizier; keine Kinder"
+ },
+ {
+  "action": "add",
+  "ref": "stuber",
+  "vorname": "Florine",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 188/195",
+  "nachname": "Schild",
+  "geburtsname": "Stuber",
+  "heirat": [
+   {
+    "partner_id": "@fw_schild"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "richard_s",
+  "vorname": "Richard",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 188/190-192",
+  "nachname": "Schild",
+  "geburt": {
+   "datum": "1896-09-22",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1976-03-13",
+   "ort": "Saarbrücken"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     18,
+     19
+    ]
+   }
+  ],
+  "notizen": "Oberrottenführer bei der Reichsbahn; keine Kinder; Sterbedatum handschriftlich ergänzt"
+ },
+ {
+  "action": "add",
+  "ref": "brueck",
+  "vorname": "Elise",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 188/192",
+  "nachname": "Schild",
+  "geburtsname": "Brück",
+  "heirat": [
+   {
+    "partner_id": "@richard_s",
+    "datum": "1919"
+   }
+  ],
+  "notizen": "Aus Neunkirchen; Heiratsjahr handschriftlich ergänzt"
+ },
+ {
+  "action": "add",
+  "ref": "wilhelm_s",
+  "vorname": "Wilhelm",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 188/194",
+  "nachname": "Schild",
+  "geburt": {
+   "datum": "1901-06-07",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1932-09-29",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     18,
+     19
+    ]
+   }
+  ],
+  "notizen": "Genannt Willi; Gelegenheitsarbeiter; keine Kinder"
+ },
+ {
+  "action": "add",
+  "ref": "roeder",
+  "vorname": "Emma",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 188",
+  "nachname": "Schild",
+  "geburtsname": "Röder",
+  "heirat": [
+   {
+    "partner_id": "@wilhelm_s",
+    "datum": "1930-09-20"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "jakob_s",
+  "vorname": "Jakob",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 194",
+  "nachname": "Schild",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     36,
+     37
+    ]
+   }
+  ],
+  "notizen": "Älterer Bruder von Johann Schild (18), genannt 'Ecker-Onkel'"
+ },
+ {
+  "action": "add",
+  "ref": "elise_s",
+  "vorname": "Elise",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 194",
+  "nachname": "Frank",
+  "geburtsname": "Schild",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     36,
+     37
+    ]
+   }
+  ],
+  "notizen": "Jüngste Schwester von Johann Schild (18)"
+ },
+ {
+  "action": "add",
+  "ref": "elfriede_f",
+  "vorname": "Elfriede",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 194",
+  "nachname": "Frank",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@elise_s"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "jakob_f",
+  "vorname": "Jakob",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 194",
+  "nachname": "Frank",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@elise_s"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "alfred_n",
+  "vorname": "Alfred",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 078-080/086",
+  "nachname": "Neufang",
+  "geburt": {
+   "datum": "1909-10-16",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1977-03-13",
+   "ort": "Neunkirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     10,
+     11
+    ]
+   }
+  ],
+  "notizen": "Hüttenarbeiter, Schweißer, Fußball-Schiedsrichter (Ehrennadel in Gold 1.7.1968); bewohnte das Elternhaus Bergstr. 4. Geburtsdatum 4 Tage nach der Heirat der Eltern – so im Typoskript"
+ },
+ {
+  "action": "add",
+  "ref": "kohlbacher",
+  "vorname": "Emmi",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 078/081/086",
+  "nachname": "Neufang",
+  "geburtsname": "Kohlbacher",
+  "geburt": {
+   "datum": "1912-12-27",
+   "ort": "Baltersbacherhof"
+  },
+  "heirat": [
+   {
+    "partner_id": "@alfred_n"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "hermann_n1934",
+  "vorname": "Hermann",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 081",
+  "nachname": "Neufang",
+  "geburt": {
+   "datum": "1934-08-24",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1979-07-17",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@alfred_n",
+     "@kohlbacher"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "biel",
+  "vorname": "Edith",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 081",
+  "nachname": "Neufang",
+  "geburtsname": "Biel",
+  "heirat": [
+   {
+    "partner_id": "@hermann_n1934"
+   }
+  ],
+  "notizen": "Aus Neunkirchen"
+ },
+ {
+  "action": "add",
+  "ref": "wolfgang_n",
+  "vorname": "Wolfgang",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 081",
+  "nachname": "Neufang",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@hermann_n1934",
+     "@biel"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "uwe_n",
+  "vorname": "Uwe",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 081",
+  "nachname": "Neufang",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@hermann_n1934",
+     "@biel"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "andrea_n",
+  "vorname": "Andrea",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 081",
+  "nachname": "Neufang",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@hermann_n1934",
+     "@biel"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "christel_n",
+  "vorname": "Christel",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 081",
+  "nachname": "Neufang",
+  "geburt": {
+   "datum": "1937-01-26",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@alfred_n",
+     "@kohlbacher"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "heidemarie_n",
+  "vorname": "Heidemarie",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 081",
+  "nachname": "Müller",
+  "geburtsname": "Neufang",
+  "geburt": {
+   "datum": "1942-03-16",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@alfred_n",
+     "@kohlbacher"
+    ]
+   }
+  ],
+  "notizen": "Genannt Heidi; Krankenschwester; Ehe mit N. Müller 1977 geschieden"
+ },
+ {
+  "action": "add",
+  "ref": "holger_m",
+  "vorname": "Holger",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 081",
+  "nachname": "Müller",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@heidemarie_n"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "frieda_n",
+  "vorname": "Frieda",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 082/085/086",
+  "nachname": "Engels",
+  "geburtsname": "Neufang",
+  "geburt": {
+   "datum": "1913-08-22",
+   "ort": "Wiebelskirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     10,
+     11
+    ]
+   }
+  ],
+  "notizen": "Genannt Friedchen; Verkäuferin"
+ },
+ {
+  "action": "add",
+  "ref": "michel_w",
+  "vorname": "Walter",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 082/083/086",
+  "nachname": "Michel",
+  "geburt": {
+   "datum": "1911-02-25",
+   "ort": "Neunkirchen"
+  },
+  "tod": {
+   "datum": "1944-09-08",
+   "ort": "Thielt"
+  },
+  "heirat": [
+   {
+    "partner_id": "@frieda_n",
+    "datum": "1937-04-30",
+    "ort": "Neunkirchen"
+   }
+  ],
+  "notizen": "Kraftfahrer; Sohn von Oberpostschaffner Otto Michel und Katharina Weber (Neunkirchen); gefallen bei Thielt (Flandern), Soldatenfriedhof Lommel, Block 39, Grab 359"
+ },
+ {
+  "action": "add",
+  "ref": "ute_m",
+  "vorname": "Ute",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 084/086",
+  "nachname": "Stoll",
+  "geburtsname": "Michel",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@michel_w",
+     "@frieda_n"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "stoll_max",
+  "vorname": "Max",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 086",
+  "nachname": "Stoll",
+  "heirat": [
+   {
+    "partner_id": "@ute_m"
+   }
+  ],
+  "notizen": "Kraftfahrzeughandwerker in Neunkirchen"
+ },
+ {
+  "action": "add",
+  "ref": "michael_st",
+  "vorname": "Michael",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 086",
+  "nachname": "Stoll",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@stoll_max",
+     "@ute_m"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "uwe_st",
+  "vorname": "Uwe",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 086",
+  "nachname": "Stoll",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@stoll_max",
+     "@ute_m"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "engels",
+  "vorname": "Hans",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 085/086",
+  "nachname": "Engels",
+  "heirat": [
+   {
+    "partner_id": "@frieda_n"
+   }
+  ],
+  "notizen": "Verwaltungsamtmann; Sohn von Metzgermeister Matz Engels (Neunkirchen); Witwer mit 2 Söhnen (Hans, Heinz)"
+ },
+ {
+  "action": "add",
+  "ref": "hermann_n1915",
+  "vorname": "Hermann",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 086-093",
+  "nachname": "Neufang",
+  "geburt": {
+   "datum": "1915-04-15",
+   "ort": "Wiebelskirchen"
+  },
+  "tod": {
+   "datum": "1941",
+   "ort": "Kasepää (Peipussee)"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     10,
+     11
+    ]
+   }
+  ],
+  "notizen": "Malerhandwerk; Pfadfinder; RAD 3/277; SA-Wachstandarte 'Feldherrnhalle'; Unteroffizier 9./IR 272, EK II (Maginotlinie 1940); gefallen 1941 bei Kasepää am Peipussee (Kopfschuss, genaues Datum nicht angegeben, nach dem 26.7.1941). Taufpate von Gerd Hoffmann (12.12.1935)."
+ },
+ {
+  "action": "add",
+  "ref": "friedrich_n",
+  "vorname": "Friedrich",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 196",
+  "nachname": "Neufang",
+  "geburt": {
+   "datum": "1874-01-15",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     20,
+     21
+    ]
+   }
+  ],
+  "notizen": "Geboren vor der Heirat der Eltern (21.2.1877) – so im Typoskript"
+ },
+ {
+  "action": "add",
+  "ref": "karl_n",
+  "vorname": "Karl",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 196",
+  "nachname": "Neufang",
+  "geburt": {
+   "datum": "1877-09-07",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1912-05-14",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     20,
+     21
+    ]
+   }
+  ],
+  "notizen": "Invalide, ledig"
+ },
+ {
+  "action": "add",
+  "ref": "hermann_n1878",
+  "vorname": "Hermann",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 196",
+  "nachname": "Neufang",
+  "geburt": {
+   "datum": "1878-10-30",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1881-01-04",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     20,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "jakob_n",
+  "vorname": "Jakob",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 196",
+  "nachname": "Neufang",
+  "geburt": {
+   "datum": "1880-01-30",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     20,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "wilhelmine_n",
+  "vorname": "Wilhelmine",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 196/200",
+  "nachname": "Müller",
+  "geburtsname": "Neufang",
+  "geburt": {
+   "datum": "1882-01-22",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     20,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "mueller_w",
+  "vorname": "Wilhelm",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 196/200",
+  "nachname": "Müller",
+  "heirat": [
+   {
+    "partner_id": "@wilhelmine_n"
+   }
+  ],
+  "notizen": "Im 1. Weltkrieg Soldat, Schützenschnur (Bild 200)"
+ },
+ {
+  "action": "add",
+  "ref": "sophie_m",
+  "vorname": "Sophie",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 196",
+  "nachname": "Bier",
+  "geburtsname": "Müller",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@mueller_w",
+     "@wilhelmine_n"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "bier",
+  "vorname": "Adam",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 196",
+  "nachname": "Bier",
+  "heirat": [
+   {
+    "partner_id": "@sophie_m"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "willi_m",
+  "vorname": "Willi",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 196",
+  "nachname": "Müller",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@mueller_w",
+     "@wilhelmine_n"
+    ]
+   }
+  ],
+  "notizen": "1973 Witwer geworden"
+ },
+ {
+  "action": "add",
+  "ref": "walter_m",
+  "vorname": "Walter",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 196",
+  "nachname": "Müller",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@mueller_w",
+     "@wilhelmine_n"
+    ]
+   }
+  ],
+  "notizen": "Schreiner, Berufssoldat (Reichswehr); kaufte in den 1960er-Jahren ein Haus in Südspanien, dort gestorben und begraben"
+ },
+ {
+  "action": "add",
+  "ref": "herta_m",
+  "vorname": "Herta",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 196",
+  "nachname": "Schonard",
+  "geburtsname": "Müller",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@mueller_w",
+     "@wilhelmine_n"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "wilhelm_n",
+  "vorname": "Wilhelm",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 196/198/199",
+  "nachname": "Neufang",
+  "geburt": {
+   "datum": "1883-09-13",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1948-08-15",
+   "ort": "Merchweiler"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     20,
+     21
+    ]
+   }
+  ],
+  "notizen": "Bergmann, dann Gastwirt in Merchweiler; lebte in Wiebelskirchen, Lothringen, Höchen, Heiligenwald, Merchweiler"
+ },
+ {
+  "action": "add",
+  "ref": "schaefer_m",
+  "vorname": "Maria",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 198",
+  "nachname": "Neufang",
+  "geburtsname": "Schäfer",
+  "geburt": {
+   "datum": "1886-01-25",
+   "ort": "Lautenbach"
+  },
+  "tod": {
+   "datum": "1934-02-15",
+   "ort": "Merchweiler"
+  },
+  "heirat": [
+   {
+    "partner_id": "@wilhelm_n"
+   }
+  ],
+  "notizen": "Tochter von Ludwig Schäfer und Katharina Weber"
+ },
+ {
+  "action": "add",
+  "ref": "herta_n",
+  "vorname": "Herta",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 198",
+  "nachname": "Kinzer",
+  "geburtsname": "Neufang",
+  "geburt": {
+   "datum": "1906-05-13",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1935-06-01",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@wilhelm_n",
+     "@schaefer_m"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "kinzer",
+  "vorname": "Karl August",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 198",
+  "nachname": "Kinzer",
+  "geburt": {
+   "datum": "1899-01-25",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1967-05-22",
+   "ort": "Merchweiler"
+  },
+  "heirat": [
+   {
+    "partner_id": "@herta_n"
+   }
+  ],
+  "notizen": "Hauptwerkmeister der Deutschen Bundesbahn"
+ },
+ {
+  "action": "add",
+  "ref": "karlheinz_k",
+  "vorname": "Karl Heinz",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 199",
+  "nachname": "Kinzer",
+  "geburt": {
+   "datum": "ca. 1935",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1980-10-14",
+   "ort": "Merchweiler"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@kinzer",
+     "@herta_n"
+    ]
+   }
+  ],
+  "notizen": "Starb im Alter von 45 Jahren"
+ },
+ {
+  "action": "add",
+  "ref": "erna_n",
+  "vorname": "Erna",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 198",
+  "nachname": "Busse",
+  "geburtsname": "Neufang",
+  "geburt": {
+   "datum": "1907-08-13",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1977-10-25",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@wilhelm_n",
+     "@schaefer_m"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "busse",
+  "vorname": "Alois",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 198",
+  "nachname": "Busse",
+  "geburt": {
+   "datum": null,
+   "ort": "Merchweiler"
+  },
+  "tod": {
+   "datum": null,
+   "ort": "Merchweiler"
+  },
+  "heirat": [
+   {
+    "partner_id": "@erna_n"
+   }
+  ],
+  "notizen": "Fuhrunternehmer"
+ },
+ {
+  "action": "add",
+  "ref": "otti_n",
+  "vorname": "Ottilie",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197/198",
+  "nachname": "Prowald",
+  "geburtsname": "Neufang",
+  "geburt": {
+   "datum": "1908-11-10",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@wilhelm_n",
+     "@schaefer_m"
+    ]
+   }
+  ],
+  "notizen": "Genannt Otti"
+ },
+ {
+  "action": "add",
+  "ref": "prowald",
+  "vorname": "Willi",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 198",
+  "nachname": "Prowald",
+  "geburt": {
+   "datum": null,
+   "ort": "Höchen"
+  },
+  "tod": {
+   "datum": null,
+   "ort": "Merchweiler"
+  },
+  "heirat": [
+   {
+    "partner_id": "@otti_n"
+   }
+  ],
+  "notizen": "Grubenschlosser"
+ },
+ {
+  "action": "add",
+  "ref": "lydie_n",
+  "vorname": "Lydia",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197/198",
+  "nachname": "Kinzer",
+  "geburtsname": "Neufang",
+  "geburt": {
+   "datum": "1913-08-22",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@wilhelm_n",
+     "@schaefer_m"
+    ]
+   }
+  ],
+  "heirat": [
+   {
+    "partner_id": "@kinzer"
+   }
+  ],
+  "notizen": "Genannt Lydie; heiratete den Witwer ihrer ältesten Schwester Herta"
+ },
+ {
+  "action": "add",
+  "ref": "anna_n",
+  "vorname": "Anna",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Neufang",
+  "geburt": {
+   "datum": "1886-05-18",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1887-03-03",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     20,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "august_n",
+  "vorname": "August",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Neufang",
+  "geburt": {
+   "datum": "1889-05-01",
+   "ort": null
+  },
+  "tod": {
+   "datum": null,
+   "ort": "Neunkirchen"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     20,
+     21
+    ]
+   }
+  ],
+  "notizen": "Hüttenarbeiter; 1 Sohn"
+ },
+ {
+  "action": "add",
+  "ref": "gross_l",
+  "vorname": "Lina",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Neufang",
+  "geburtsname": "Groß",
+  "heirat": [
+   {
+    "partner_id": "@august_n"
+   }
+  ],
+  "notizen": "Aus Neunkirchen"
+ },
+ {
+  "action": "add",
+  "ref": "luise_n",
+  "vorname": "Luise",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Hirlemann",
+  "geburtsname": "Neufang",
+  "geburt": {
+   "datum": "1891-01-08",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1970-09-12",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     20,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "hirlemann",
+  "vorname": "Adolf",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Hirlemann",
+  "heirat": [
+   {
+    "partner_id": "@luise_n",
+    "datum": "1910"
+   }
+  ],
+  "notizen": "Aus Neunkirchen"
+ },
+ {
+  "action": "add",
+  "ref": "martha_h",
+  "vorname": "Martha",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Gräßer",
+  "geburtsname": "Hirlemann",
+  "geburt": {
+   "datum": "1911-09-13",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@hirlemann",
+     "@luise_n"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "graesser",
+  "vorname": "Otto",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Gräßer",
+  "geburt": {
+   "datum": "1907-12-06",
+   "ort": "Wiebelskirchen"
+  },
+  "heirat": [
+   {
+    "partner_id": "@martha_h"
+   }
+  ],
+  "notizen": "Hüttenarbeiter"
+ },
+ {
+  "action": "add",
+  "ref": "werner_g",
+  "vorname": "Werner",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Gräßer",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@graesser",
+     "@martha_h"
+    ]
+   }
+  ],
+  "notizen": "Maschinenbau-Ingenieur (grad.)"
+ },
+ {
+  "action": "add",
+  "ref": "rosenkranz",
+  "vorname": "Karin",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Gräßer",
+  "geburtsname": "Rosenkranz",
+  "heirat": [
+   {
+    "partner_id": "@werner_g"
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "dag_g",
+  "vorname": "Dag",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Gräßer",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@werner_g",
+     "@rosenkranz"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "kurt_g",
+  "vorname": "Kurt",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Gräßer",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@graesser",
+     "@martha_h"
+    ]
+   }
+  ],
+  "notizen": "Oberlehrer am Gymnasium Neunkirchen"
+ },
+ {
+  "action": "add",
+  "ref": "waldraut_s",
+  "vorname": "Waldraut",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Gräßer",
+  "geburtsname": "Schild",
+  "heirat": [
+   {
+    "partner_id": "@kurt_g"
+   }
+  ],
+  "notizen": "Aus der Sippe Schild (Kekulé 36)"
+ },
+ {
+  "action": "add",
+  "ref": "jens_g",
+  "vorname": "Jens Christian",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Gräßer",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@kurt_g",
+     "@waldraut_s"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "adolf_h",
+  "vorname": "Adolf",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 198",
+  "nachname": "Hirlemann",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@hirlemann",
+     "@luise_n"
+    ]
+   }
+  ],
+  "notizen": "Früh verstorben"
+ },
+ {
+  "action": "add",
+  "ref": "hedi_h",
+  "vorname": "Hedi",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 198",
+  "nachname": "Purper",
+  "geburtsname": "Hirlemann",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@hirlemann",
+     "@luise_n"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "purper",
+  "vorname": "Walter",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 198",
+  "nachname": "Purper",
+  "heirat": [
+   {
+    "partner_id": "@hedi_h"
+   }
+  ],
+  "notizen": "Achatbohrer oder Achatschleifer aus Nohen bei Oberstein an der Nahe"
+ },
+ {
+  "action": "add",
+  "ref": "gustav_n",
+  "vorname": "Gustav",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Neufang",
+  "geburt": {
+   "datum": "1892-08-08",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1979-03-11",
+   "ort": "St. Avold"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     20,
+     21
+    ]
+   }
+  ],
+  "notizen": "Unteroffizier in St. Avold, blieb nach 1918 dort"
+ },
+ {
+  "action": "add",
+  "ref": "magdalaine",
+  "vorname": "Magdalaine",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Neufang",
+  "heirat": [
+   {
+    "partner_id": "@gustav_n"
+   }
+  ],
+  "notizen": "Aus St. Avold ('Tante Magdalaine')"
+ },
+ {
+  "action": "add",
+  "ref": "gustav_n2",
+  "vorname": "Gustav",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Neufang",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@gustav_n",
+     "@magdalaine"
+    ]
+   }
+  ],
+  "notizen": "Im 2. Weltkrieg französischer Soldat"
+ },
+ {
+  "action": "add",
+  "ref": "ewald_n",
+  "vorname": "Ewald",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Neufang",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@gustav_n",
+     "@magdalaine"
+    ]
+   }
+  ],
+  "notizen": "Im 2. Weltkrieg deutscher Soldat"
+ },
+ {
+  "action": "add",
+  "ref": "hermann_n_sa",
+  "vorname": "Hermann",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Neufang",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@gustav_n",
+     "@magdalaine"
+    ]
+   }
+  ],
+  "notizen": "Volkssturm"
+ },
+ {
+  "action": "add",
+  "ref": "franz_n",
+  "vorname": "Franz",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Neufang",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@gustav_n",
+     "@magdalaine"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "eduard_n",
+  "vorname": "Eduard",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Neufang",
+  "geburt": {
+   "datum": "1894-07-02",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1895-03-14",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     20,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "charlotte_n",
+  "vorname": "Charlotte",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Schäffner",
+  "geburtsname": "Neufang",
+  "geburt": {
+   "datum": "1896-03-30",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1968-08-04",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     20,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "schaeffner",
+  "vorname": "Karl",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Schäffner",
+  "geburt": {
+   "datum": "1891-12-16",
+   "ort": null
+  },
+  "tod": {
+   "datum": "1941-07",
+   "ort": "Wellesweiler"
+  },
+  "heirat": [
+   {
+    "partner_id": "@charlotte_n"
+   }
+  ],
+  "notizen": "Bergmann aus Wellesweiler"
+ },
+ {
+  "action": "add",
+  "ref": "otto_s",
+  "vorname": "Otto",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Schäffner",
+  "geburt": {
+   "datum": "1916-10-15",
+   "ort": "Wellesweiler"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@schaeffner",
+     "@charlotte_n"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "niehusen",
+  "vorname": "Ellen",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 197",
+  "nachname": "Schäffner",
+  "geburtsname": "Niehusen",
+  "geburt": {
+   "datum": "1924-11-01",
+   "ort": "Mühl Rosin"
+  },
+  "heirat": [
+   {
+    "partner_id": "@otto_s"
+   }
+  ],
+  "notizen": "Geburtsort 'Mühlrosin bei Güstrow, Mecklenburg'"
+ },
+ {
+  "action": "add",
+  "ref": "gudrun_s",
+  "vorname": "Gudrun",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 198",
+  "nachname": "Braun",
+  "geburtsname": "Schäffner",
+  "geburt": {
+   "datum": "1949-08-27",
+   "ort": null
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@otto_s",
+     "@niehusen"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "braun_t",
+  "vorname": "Thomas",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 198",
+  "nachname": "Braun",
+  "heirat": [
+   {
+    "partner_id": "@gudrun_s"
+   }
+  ],
+  "notizen": "Elektriker aus 'Markrenstett' (evtl. Markranstädt)"
+ },
+ {
+  "action": "add",
+  "ref": "holger_b",
+  "vorname": "Holger",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 198",
+  "nachname": "Braun",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@braun_t",
+     "@gudrun_s"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "erich_s",
+  "vorname": "Erich",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 198",
+  "nachname": "Schäffner",
+  "geburt": {
+   "datum": "1919-10-03",
+   "ort": "Wellesweiler"
+  },
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@schaeffner",
+     "@charlotte_n"
+    ]
+   }
+  ],
+  "notizen": "Seit 1944 bei Thorn vermisst"
+ },
+ {
+  "action": "add",
+  "ref": "mueller_ruth",
+  "vorname": "Ruth",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 198",
+  "nachname": "Schäffner",
+  "geburtsname": "Müller",
+  "heirat": [
+   {
+    "partner_id": "@erich_s"
+   }
+  ],
+  "notizen": "Aus Wiebelskirchen"
+ },
+ {
+  "action": "add",
+  "ref": "ingeborg_s",
+  "vorname": "Ingeborg",
+  "sex": "F",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 198",
+  "nachname": "Fritz",
+  "geburtsname": "Schäffner",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@erich_s",
+     "@mueller_ruth"
+    ]
+   }
+  ]
+ },
+ {
+  "action": "add",
+  "ref": "fritz_h",
+  "vorname": "Herbert",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 198",
+  "nachname": "Fritz",
+  "heirat": [
+   {
+    "partner_id": "@ingeborg_s"
+   }
+  ],
+  "notizen": "Aus Wiebelskirchen"
+ },
+ {
+  "action": "add",
+  "ref": "ronald_f",
+  "vorname": "Ronald",
+  "sex": "M",
+  "quelle": "Chronik Erwin Hoffmann (Typoskript), Bild 198",
+  "nachname": "Fritz",
+  "beziehungen": [
+   {
+    "typ": "kind_von",
+    "eltern": [
+     "@fritz_h",
+     "@ingeborg_s"
+    ]
+   }
+  ]
+ }
+]

@@ -90,6 +90,21 @@ Personen werden über deklarative JSON-Dateien angelegt oder aktualisiert (Namen
 Beziehungen: kind_von_family, elternteil_von, event_teilnehmer). Zwei-Phasen-Verarbeitung:
 erst alle Einträge gegen die Live-DB validieren, dann alles-oder-nichts importieren.
 
+**Erweiterung v3 (26.09.2026)**, abwärtskompatibel, nötig für den Import der Chronik Erwin Hoffmann
+(217 untereinander verknüpfte neue Personen in einer Datei):
+- `"ref": "kurzname"` + `"@kurzname"` als Verweis auf in derselben Datei neu angelegte Personen
+  (person_id, heirat.partner_id, child_id, eltern).
+- Beziehung `{"typ": "kind_von", "eltern": [...]}` – Familie wird gesucht oder angelegt.
+- `heirat` als Liste (mehrere Ehen), auch ohne Datum; `typ` married/partnership/unknown
+  (nur married erzeugt ein marriage-Event).
+- `update` verarbeitet jetzt auch `tod` (nur falls noch kein Todesereignis) und `heirat`.
+- `notizen_anhaengen` (anhängen statt ersetzen), `quelle` (→ `event.source`).
+- Dubletten-Warnung in Phase 1 (gleicher Vor-/Nachname, Geburtsjahr ±2).
+- Phase 2 jetzt tatsächlich alles-oder-nichts: ein Fehler bricht den ganzen Lauf ab
+  (vorher: Rollback, aber Folgeeinträge liefen weiter).
+- Getestet: Unit-Testfälle gegen Test-DB-Kopie; Voll-Import gegen Kopie (integrity/FK ok,
+  keine doppelten Elternpaare, `rebuild_kekule --dry-run` ohne Änderungen).
+
 #### B-002: Bulk-Ahnenimport (`import_ahnen.py`)
 Initialbefüllung aus einer flachen, nach Kekule-Nummern indizierten JSON-Datei in fünf einzeln
 wiederholbaren Schritten (places → persons → events → families → ahnentafel).
@@ -446,6 +461,9 @@ diesem Fix (betroffene Person hatte schon vorher ein Geburtsjahr < Cutoff und wa
 |----|-------|--------|-----------|
 | B-007 | Safari-Performance beim Ahnenfächer bei hoher Generationstiefe | Geplant | niedrig |
 | B-008 | Mögliche Ortsdoublette Blumental/Blumenthal klären | Erledigt (01.08.2026) | niedrig |
+| B-009 | Seiten der Chronik Erwin Hoffmann als Dokumente importieren | Idee | mittel |
+| B-010 | Sammel-Ereignisse (z. B. Goldene Hochzeit 26.01.1928) mit Teilnehmern | Idee | niedrig |
+| B-011 | Offene Diskrepanzen aus der Chronik klären (Kekulé 13, 21) | Idee | niedrig |
 
 ### B-007: Safari-Performance beim Ahnenfächer bei hoher Generationstiefe
 Beobachtet 01.08.2026: Bei Generationstiefe 12 (bis zu 4096 Canvas-Pfade pro Redraw in
@@ -480,3 +498,28 @@ für Hellenthal ersetzt. Ortsteil-genaue Koordinaten noch offen, aber nicht mehr
 ---
 
 *Letzte Aktualisierung: 01.08.2026*
+
+### B-009: Seiten der Chronik Erwin Hoffmann als Dokumente importieren
+Stand 26.09.2026: 200 Fotos der Schreibmaschinen-Chronik von Erwin Hoffmann (4) liegen
+aufbereitet in `toImport/bearbeitet/Seite_NNN.jpg` (Aufbereitung: `python/pagefix.py`),
+Transkript in `toImport/bearbeitet/transkript.md`. Die daraus importierten Personen/Ereignisse
+(JSON `JSON/2026-09-26_chronik_erwin_hoffmann.json`) verweisen per `event.source` auf die
+Bildnummer. Idee: Seiten per `doc_import.py` als `scan` nach
+`Documents/scans/chronik_erwin_hoffmann/` übernehmen und mit den genannten Personen verknüpfen.
+Offen: Ein Blatt fehlt in der Fotoserie (zwischen Bild 170 und 171, Anfang Katharina Schild
+verh. Zeiger mit ihren Lebensdaten); die Chronik geht nach Bild 200 weiter (Originalseite 21 ff.,
+Peter Reuter (22) u. a.).
+
+### B-010: Sammel-Ereignisse mit Teilnehmern
+Die Chronik enthält eine vollständige Teilnehmerliste der Goldenen Hochzeit Johann Schild (18) ×
+Katharina Keßler (19) am 26.01.1928 (Bilder 193–195, 39 benannte Personen). Abbildbar als
+`event_type='other'` mit Rolle `participant`; `person_add.py` kann solche Ereignisse noch nicht
+anlegen.
+
+### B-011: Offene Diskrepanzen aus der Chronik klären
+Beim Abgleich am 26.09.2026 entschieden: Keßler (19) Geburtsjahr 1864→1856 korrigiert, Sterbeort
+Mina Schild (9) → Neunkirchen korrigiert (`SQLite/korrektur_chronik_2026-09-26.sql`). Bewusst
+**nicht** geändert, nur in `person.notes` vermerkt: Kekulé 21 Vorname Katharina (DB) vs.
+Margaretha (Chronik); Kekulé 13 Geburt 14.12.1889 Krenzlin (DB) vs. 21.12.1889 Grenzlin-Hütte
+(Chronik); außerdem Luise Reuter (11) Todesjahr 1970/1971 und Heirat 12×13 15.08. vs. 15.10.1914.
+Klärung nur über Primärquellen (Kirchenbuch/Standesamt).
