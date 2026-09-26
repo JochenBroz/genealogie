@@ -461,7 +461,7 @@ diesem Fix (betroffene Person hatte schon vorher ein Geburtsjahr < Cutoff und wa
 |----|-------|--------|-----------|
 | B-007 | Safari-Performance beim Ahnenfächer bei hoher Generationstiefe | Geplant | niedrig |
 | B-008 | Mögliche Ortsdoublette Blumental/Blumenthal klären | Erledigt (01.08.2026) | niedrig |
-| B-009 | Seiten der Chronik Erwin Hoffmann als Dokumente importieren | Idee | mittel |
+| B-009 | Seiten der Chronik Erwin Hoffmann als Dokumente importieren | Implementiert (26.09.2026) | mittel |
 | B-010 | Sammel-Ereignisse (z. B. Goldene Hochzeit 26.01.1928) mit Teilnehmern | Idee | niedrig |
 | B-011 | Offene Diskrepanzen aus der Chronik klären (Kekulé 13, 21) | Idee | niedrig |
 
@@ -506,6 +506,14 @@ Transkript in `toImport/bearbeitet/transkript.md`. Die daraus importierten Perso
 (JSON `JSON/2026-09-26_chronik_erwin_hoffmann.json`) verweisen per `event.source` auf die
 Bildnummer. Idee: Seiten per `doc_import.py` als `scan` nach
 `Documents/scans/chronik_erwin_hoffmann/` übernehmen und mit den genannten Personen verknüpfen.
+**Umgesetzt 26.09.2026:** 200 Seiten als Dokumente id 91–290 unter
+`Documents/scans/chronik_erwin_hoffmann/Chronik_EH_Bild_NNN.jpg` (doc_type scan, Kurrentbrief
+167–170 als letter, Zeitungsseiten als newspaper), Beschreibung = Transkript der Seite;
+858 Personen-Verknüpfungen (subject = abgebildet/behandelt, mentioned = Quelle eines importierten
+Datums, author = Erwin Hoffmann auf jeder Seite); Transkript selbst als Dokument id 291.
+Zuordnungsplan `JSON/2026-09-26_chronik_dokumente_plan.json`, Skripte und Abgleich-Bericht in
+`JSON/chronik_erwin_hoffmann_2026-09-26/`. `doc_import.py verify`: alle neuen Dateien OK.
+Die Kamera-Originale (toImport, 3,5 GB) wurden danach auf Wunsch gelöscht.
 Offen: Ein Blatt fehlt in der Fotoserie (zwischen Bild 170 und 171, Anfang Katharina Schild
 verh. Zeiger mit ihren Lebensdaten); die Chronik geht nach Bild 200 weiter (Originalseite 21 ff.,
 Peter Reuter (22) u. a.).
