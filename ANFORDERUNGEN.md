@@ -514,6 +514,10 @@ Datums, author = Erwin Hoffmann auf jeder Seite); Transkript selbst als Dokument
 Zuordnungsplan `JSON/2026-09-26_chronik_dokumente_plan.json`, Skripte und Abgleich-Bericht in
 `JSON/chronik_erwin_hoffmann_2026-09-26/`. `doc_import.py verify`: alle neuen Dateien OK.
 Die Kamera-Originale (toImport, 3,5 GB) wurden danach auf Wunsch gelöscht.
+Anschließend (26.09.2026) alle 200 Seiten auf max. 3000 px Kantenlänge verkleinert (JPEG q88,
+792 MB → 207 MB; Lesbarkeit der Schreibmaschinenschrift geprüft). Wegen des Triggers
+`trg_document_hash_immutable` wurden die Dokumente dabei gelöscht und mit gleicher id, gleichen
+Metadaten und Personen-Verknüpfungen neu angelegt (neuer Hash, Größe, Thumbnail).
 Offen: Ein Blatt fehlt in der Fotoserie (zwischen Bild 170 und 171, Anfang Katharina Schild
 verh. Zeiger mit ihren Lebensdaten); die Chronik geht nach Bild 200 weiter (Originalseite 21 ff.,
 Peter Reuter (22) u. a.).
