@@ -145,6 +145,14 @@ Kandidaten-Orte ohne Familienbezug). Nachträglich einzeln korrigiert: Steinbach
 (Ottweiler) statt eines ca. 20 km entfernten falschen Treffers (01.08.2026, betrifft die
 Familien Neufang/Bleymehl).
 
+**Stand 27.09.2026** (nach Import der Chronik Erwin Hoffmann, +22 Orte): `geocode_places.py` setzte
+7 Orte im Umkreis automatisch; 21 außerhalb des Umkreises (u. a. Darmstadt, Frankfurt, Schöningen,
+Hamburg, St. Avold, Tielt, Zabrze, Kasepää/Estland) manuell per
+`SQLite/geocode_manuell_2026-09-26.sql` (6 davon nur ca., in `place.notes` vermerkt).
+143 von 150 Orten haben Koordinaten; 852 von 860 Ereignissen mit Ort sind kartierbar.
+Offen: Rosentalerhof, Weitsberg, Schlossberg (b. Kusel), „auf der Lanck", Granzin,
+Warthegau (Region), Baltersbacherhof.
+
 ### C. Web-App (`app.py` v3)
 
 #### C-001: Dreiteilige Web-Oberfläche
