@@ -218,6 +218,35 @@ def build_stammdaten(pid):
         WHERE dp.person_id=? ORDER BY d.date_year
     """, (pid,)).fetchall()
 
+    # C-012 (05.11.2026): weitere mit dem Dokument verknuepfte Personen –
+    # ohne die Person selbst und ohne Rolle 'author'. Hat jemand mehrere Rollen
+    # am selben Dokument, zaehlt die staerkste (subject vor mentioned).
+    ROLE_RANK = {'subject': 0, 'mentioned': 1}
+    others_by_doc = {}
+    doc_ids = sorted({r['id'] for r in docs})
+    if doc_ids:
+        ph = ','.join('?' * len(doc_ids))
+        orows = conn.execute(f"""
+            SELECT dp.document_id AS doc_id, dp.person_role AS role,
+                   p.id, p.birth_year, {NAME_SQL},
+                   (SELECT e.year FROM event_participant ep JOIN event e ON e.id=ep.event_id
+                    WHERE ep.person_id=p.id AND e.event_type='death' AND ep.role='deceased'
+                    LIMIT 1) AS death_year
+            FROM document_person dp JOIN person p ON p.id=dp.person_id
+            WHERE dp.document_id IN ({ph}) AND dp.person_id<>? AND dp.person_role<>'author'
+        """, (*doc_ids, pid)).fetchall()
+        for r in orows:
+            per_doc = others_by_doc.setdefault(r['doc_id'], {})
+            cur = per_doc.get(r['id'])
+            if cur is None or ROLE_RANK.get(r['role'], 9) < ROLE_RANK.get(cur['role'], 9):
+                per_doc[r['id']] = {'id': r['id'], 'vn': r['vorname'] or '', 'nn': r['nachname'] or '',
+                                    'by': r['birth_year'], 'dy': r['death_year'], 'role': r['role']}
+    def _others(doc_id):
+        lst = list(others_by_doc.get(doc_id, {}).values())
+        lst.sort(key=lambda o: (ROLE_RANK.get(o['role'], 9),
+                                o['by'] if o['by'] is not None else 9999, o['nn'], o['vn']))
+        return lst
+
     conn.close()
     return {
         'id': pid, 'sex': p['sex'],
@@ -230,7 +259,7 @@ def build_stammdaten(pid):
         'name_changes': name_changes,
         'kekule_nr': kekule['kekule_nr'] if kekule else None,
         'parents': parents, 'siblings': siblings, 'families': families,
-        'documents': [dict(d) for d in docs],
+        'documents': [{**dict(d), 'others': _others(d['id'])} for d in docs],
     }
 
 def search_persons(q):
@@ -476,6 +505,34 @@ def api_karte(pid):
             WHERE p.id IN ({placeholders})
         """, ids).fetchall()
         geo = {r['id']: dict(r) for r in rows}
+    # Stufe 1b (05.11.2026): alle Nicht-Ahnen mit Geburts- oder Sterbeort-Koordinaten,
+    # damit der Client sie beim Highlighting als "Geisterpunkte" zeigen kann.
+    anc_ids = set(ids)
+    orows = conn.execute(f"""
+        SELECT p.id, p.birth_year, {NAME_SQL},
+               p.birth_place_id AS b_pid, bpl.lat AS b_lat, bpl.lng AS b_lng,
+               COALESCE(bpl.modern_name, bpl.historical_name) AS b_name,
+               ds.place_id AS d_pid, dpl.lat AS d_lat, dpl.lng AS d_lng,
+               COALESCE(dpl.modern_name, dpl.historical_name) AS d_name
+        FROM person p
+        LEFT JOIN place bpl ON bpl.id = p.birth_place_id
+        LEFT JOIN (
+            SELECT ep.person_id, e.place_id FROM event_participant ep
+            JOIN event e ON e.id = ep.event_id
+            WHERE e.event_type='death' AND ep.role='deceased'
+        ) ds ON ds.person_id = p.id
+        LEFT JOIN place dpl ON dpl.id = ds.place_id
+        WHERE bpl.lat IS NOT NULL OR dpl.lat IS NOT NULL
+    """).fetchall()
+    others = {}
+    for r in orows:
+        if r['id'] in anc_ids or r['id'] in others:
+            continue
+        others[r['id']] = {
+            'id': r['id'], 'vn': r['vorname'] or '', 'nn': r['nachname'] or '', 'by': r['birth_year'],
+            'b_pid': r['b_pid'], 'b_lat': r['b_lat'], 'b_lng': r['b_lng'], 'b_name': r['b_name'],
+            'd_pid': r['d_pid'], 'd_lat': r['d_lat'], 'd_lng': r['d_lng'], 'd_name': r['d_name'],
+        }
     conn.close()
     data = []
     for k, v in anc.items():
@@ -491,7 +548,7 @@ def api_karte(pid):
     # max_gen spiegelt die tatsaechlich tiefste vorkommende Generation als
     # Skalen-Anker fuer die Farbdarstellung (genColor auf dem Client).
     max_gen = max((d['gen'] for d in data), default=0)
-    return jsonify({'data': data, 'max_gen': max(max_gen, 1)})
+    return jsonify({'data': data, 'max_gen': max(max_gen, 1), 'others': list(others.values())})
 
 # ── Autocomplete-Endpunkte für das Formular ────────────────────────────────
 
@@ -735,6 +792,24 @@ canvas{display:block;width:100%;height:100%;cursor:default}
 /* Einheitliches Hinweis-Highlighting (Fächer, Karte, Ahnenkreis) – synchron halten mit HL_FILL/HL_STROKE im JS */
 :root{--hl-fill:#FFB800;--hl-stroke:#FF8800}
 .ahnenkreis-icon path.highlighted{fill:var(--hl-fill);stroke:var(--hl-stroke);stroke-width:2px}
+/* C-012: weitere Personen eines Dokuments */
+.doc-actions{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.doc-ppl-btn{font:inherit;font-size:11px;color:var(--ts);background:none;border:.5px solid var(--bd);border-radius:10px;padding:1px 7px;cursor:pointer;white-space:nowrap}
+.doc-ppl-btn:hover{color:var(--tx);border-color:var(--hl-stroke)}
+.doc-card.open .doc-ppl-btn{color:var(--tx);border-color:var(--hl-stroke)}
+.doc-ppl{margin-top:6px;border-top:.5px solid var(--bd);padding-top:5px}
+.doc-ppl-head{font-size:10.5px;color:var(--ts);margin-bottom:3px}
+.doc-ppl-row{display:flex;align-items:baseline;gap:6px;font-size:12px;color:var(--tx);padding:2px 4px;border-radius:4px;cursor:pointer}
+.doc-ppl-row:hover,.doc-ppl-row.highlighted{background:rgba(255,184,0,.18)}
+.doc-ppl-row.mentioned .doc-ppl-name{opacity:.75}
+.doc-ppl-mark{width:12px;text-align:center;flex-shrink:0}
+.doc-ppl-mark.vis{color:var(--hl-stroke)}
+.doc-ppl-mark.ghost{color:var(--hl-stroke);opacity:.75}
+.doc-ppl-mark.none{color:var(--ts)}
+.doc-ppl-yrs{color:var(--ts);font-size:11px}
+.doc-ppl-role{margin-left:auto;color:var(--ts);font-size:10.5px}
+.doc-card.doc-flash{animation:docFlash 1.6s ease-out}
+@keyframes docFlash{0%{box-shadow:0 0 0 3px var(--hl-fill)}100%{box-shadow:0 0 0 0 transparent}}
 .active-person-icon{cursor:pointer}
 .active-person-pulse{transform-origin:50% 50%;animation:activePersonPulse 1.8s ease-out infinite}
 @keyframes activePersonPulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.7);opacity:0}}
@@ -1391,6 +1466,11 @@ function pullProband() {
 
 async function loadPerson(pid) {
   activePid = pid;
+  // C-012: offene Dokument-Personenliste samt Mengen-Highlighting zuruecksetzen;
+  // auch einen "haengenden" Hover (Element verschwindet beim Neu-Rendern) loesen.
+  openDocIdx = null;
+  highlightPid = null;
+  setHighlightSet([]);
   document.getElementById('proband-pull').disabled = false;
   document.querySelectorAll('.result-item').forEach(el =>
     el.classList.toggle('active', parseInt(el.dataset.id) === pid));
@@ -1572,8 +1652,8 @@ function renderStamm(d) {
   // ── Quellen & Dokumente ──
   if (d.documents && d.documents.length) {
     html += `<div class="stamp-section"><div class="sec-label">Quellen &amp; Dokumente (${d.documents.length})</div>`;
-    d.documents.forEach(doc => {
-      html += `<div class="doc-card">
+    d.documents.forEach((doc, i) => {
+      html += `<div class="doc-card" data-doc-idx="${i}">
         <div style="display:flex;align-items:flex-start;gap:8px">
           <div style="flex:1">
             <div style="display:flex;align-items:flex-start;gap:6px">
@@ -1583,10 +1663,14 @@ function renderStamm(d) {
             <div class="doc-meta">${typeLabel[doc.doc_type]||doc.doc_type}${doc.date_year?' · '+doc.date_year:''}${doc.source?' · <em>'+doc.source+'</em>':''}</div>
             ${doc.notes?`<div class="doc-meta" style="font-style:italic;margin-top:2px">${doc.notes}</div>`:''}
           </div>
+          <div class="doc-actions">
           ${doc.file_path?`<a class="doc-link" href="/docs/${doc.file_path}" target="_blank" title="Dokument öffnen">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             öffnen</a>`:''}
+          ${docPplButton(doc, i)}
+          </div>
         </div>
+        <div class="doc-ppl" id="doc-ppl-${i}" hidden></div>
       </div>`;
     });
     html += `</div>`;
@@ -1595,6 +1679,122 @@ function renderStamm(d) {
   return html;
 }
 function tr(l,v) { return `<tr><td>${l}</td><td>${v}</td></tr>`; }
+
+// ── C-012: weitere Personen eines Dokuments (05.11.2026) ─────────────────
+// 👥-Zaehler an der Dokumentkarte klappt die Liste auf; dabei werden alle
+// darstellbaren Personen im offenen Bild (Faecher bzw. Karte) per
+// setHighlightSet() orange hervorgehoben. Immer nur ein Dokument offen.
+let openDocIdx = null;
+const DOC_ROLE_LABEL = { subject: 'betroffen', mentioned: 'erwähnt' };
+const VIS_MARK = { vis: '◉', ghost: '◌', none: '○' };
+
+function docPplButton(doc, i) {
+  const n = (doc.others || []).length;
+  if (!n) return '';
+  return `<button class="doc-ppl-btn" onclick="toggleDocPersons(${i})" title="Weitere mit diesem Dokument verknüpfte Personen">👥 ${n} <span class="doc-ppl-chev">▸</span></button>`;
+}
+
+// 'vis' = im Bild hervorgehoben (Ahne), 'ghost' = Karte: Geisterpunkt (kein Ahne),
+// 'none' = im aktuellen Bild nicht darstellbar
+function personVisibility(pid) {
+  if (viewMode === 'karte') {
+    if (!karteData) return 'none';
+    const pfx = mapBasis === 'birth' ? 'b' : 'd';
+    if (karteData.data.some(p => p.id === pid && p[pfx + '_lat'] != null)) return 'vis';
+    if ((karteData.others || []).some(p => p.id === pid && p[pfx + '_lat'] != null)) return 'ghost';
+    return 'none';
+  }
+  return faecherData.some(p => p.id === pid) ? 'vis' : 'none';
+}
+
+function visTitle(v) {
+  const ort = mapBasis === 'birth' ? 'Geburtsort' : 'Sterbeort';
+  if (viewMode === 'karte') return {
+    vis: 'Auf der Karte (Ahne)',
+    ghost: 'Auf der Karte als Geisterpunkt (kein Ahne des Probanden)',
+    none: `Nicht auf der Karte (kein ${ort} mit Koordinaten)`
+  }[v];
+  return {
+    vis: 'Im Ahnenfächer',
+    none: 'Nicht im Ahnenfächer (kein Ahne des Probanden oder außerhalb der Generationstiefe)'
+  }[v];
+}
+
+function renderDocPersons(i) {
+  const box = document.getElementById('doc-ppl-' + i);
+  const doc = lastPersonData && lastPersonData.documents[i];
+  if (!box || !doc) return;
+  const others = doc.others || [];
+  const vis = others.map(o => personVisibility(o.id));
+  const nVis = vis.filter(v => v === 'vis').length;
+  const nGhost = vis.filter(v => v === 'ghost').length;
+  const head = viewMode === 'karte'
+    ? `Auf der Karte: ${nVis} Ahnen${nGhost ? ' + ' + nGhost + ' weitere' : ''} von ${others.length}`
+    : `Im Fächer: ${nVis} von ${others.length}`;
+  let rows = '';
+  others.forEach((o, j) => {
+    const yrs = (o.by || o.dy) ? `${o.by || '?'}–${o.dy || '?'}` : '';
+    rows += `<div class="doc-ppl-row${o.role === 'mentioned' ? ' mentioned' : ''}" data-id="${o.id}"
+        onmouseenter="setHighlight(${o.id})" onmouseleave="setHighlight(null)"
+        onclick="jumpFromDoc(${o.id}, ${doc.id})" title="Zu dieser Person springen">
+      <span class="doc-ppl-mark ${vis[j]}" title="${visTitle(vis[j])}">${VIS_MARK[vis[j]]}</span>
+      <span class="doc-ppl-name">${escHtml((o.nn || '?') + ', ' + (o.vn || '?'))}</span>
+      <span class="doc-ppl-yrs">${yrs}</span>
+      <span class="doc-ppl-role">${DOC_ROLE_LABEL[o.role] || escHtml(o.role || '')}</span>
+    </div>`;
+  });
+  box.innerHTML = `<div class="doc-ppl-head">${head}</div>` + rows;
+}
+
+function closeDocPersons() {
+  if (openDocIdx == null) return;
+  const card = document.querySelector(`.doc-card[data-doc-idx="${openDocIdx}"]`);
+  if (card) {
+    card.classList.remove('open');
+    const chev = card.querySelector('.doc-ppl-chev');
+    if (chev) chev.textContent = '▸';
+  }
+  const box = document.getElementById('doc-ppl-' + openDocIdx);
+  if (box) { box.hidden = true; box.innerHTML = ''; }
+  openDocIdx = null;
+}
+
+function toggleDocPersons(i) {
+  const wasOpen = openDocIdx === i;
+  closeDocPersons();
+  if (wasOpen) { setHighlightSet([]); return; }
+  const doc = lastPersonData && lastPersonData.documents[i];
+  const card = document.querySelector(`.doc-card[data-doc-idx="${i}"]`);
+  const box = document.getElementById('doc-ppl-' + i);
+  if (!doc || !card || !box) return;
+  openDocIdx = i;
+  card.classList.add('open');
+  const chev = card.querySelector('.doc-ppl-chev');
+  if (chev) chev.textContent = '▾';
+  box.hidden = false;
+  renderDocPersons(i);
+  setHighlightSet((doc.others || []).map(o => o.id));
+}
+
+// ◉/◌/○ nach Wechsel von Ansicht, Proband, Generationstiefe oder Kartenbasis aktualisieren
+function refreshDocPersons() {
+  if (openDocIdx != null) renderDocPersons(openDocIdx);
+}
+
+// Absprung aus der Liste: Person laden, dasselbe Dokument dort ansteuern,
+// kurz aufblinken lassen und dessen Personenliste gleich wieder oeffnen.
+async function jumpFromDoc(pid, docId) {
+  await loadPerson(pid);
+  if (!lastPersonData || lastPersonData.id !== pid) return;
+  const i = lastPersonData.documents.findIndex(dd => dd.id === docId);
+  if (i < 0) return;
+  const card = document.querySelector(`.doc-card[data-doc-idx="${i}"]`);
+  if (!card) return;
+  card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  card.classList.add('doc-flash');
+  setTimeout(() => card.classList.remove('doc-flash'), 1700);
+  if ((lastPersonData.documents[i].others || []).length) toggleDocPersons(i);
+}
 
 // ── Fächerdiagramm ────────────────────────────────────────────────────────
 const GEN_COLS = {
@@ -1614,6 +1814,7 @@ async function loadFaecher() {
   const d = await res.json();
   faecherData = d.data;
   drawFaecher();
+  refreshDocPersons();
 }
 
 function onGenChange() {
@@ -1635,6 +1836,7 @@ let karteData = null;              // letzte /api/karte-Antwort (roh)
 let karteMap = null;               // Leaflet-Map-Instanz
 let karteRenderer = null;          // eigener SVG-Renderer (fuer Gradient-Defs)
 let karteLayer = null;             // LayerGroup mit den Orts-Punkten
+let karteGhostLayer = null;        // Stufe 1b: temporaere Geisterpunkte (Nicht-Ahnen)
 let karteMarkersByPlace = {};      // place_id -> Leaflet-Marker
 let karteMarkerColors = {};        // place_id -> urspruengliche Randfarbe (fuer Hover-Reset)
 let karteGroups = {};              // letzte in renderKarte() berechneten Orts-Gruppen
@@ -1660,6 +1862,7 @@ function switchView(mode) {
     loadKarte(true);
     setTimeout(() => karteMap && karteMap.invalidateSize(), 60);
   }
+  refreshDocPersons();
 }
 
 function onBasisChange() {
@@ -1667,6 +1870,7 @@ function onBasisChange() {
   closeAhnenkreis();
   renderKarte();
   updateActiveMarker();
+  refreshDocPersons();
 }
 
 function initKarte() {
@@ -1676,6 +1880,7 @@ function initKarte() {
   }).addTo(karteMap);
   karteRenderer = L.svg({ padding: 0.5 }).addTo(karteMap);
   karteLayer = L.layerGroup().addTo(karteMap);
+  karteGhostLayer = L.layerGroup().addTo(karteMap);
   karteMap.on('click', () => closeAhnenkreis());
 }
 
@@ -1723,6 +1928,7 @@ async function loadKarte(fit) {
   closeAhnenkreis();
   renderKarte(fit);
   updateActiveMarker();
+  refreshDocPersons();
 }
 
 function karteGroupByPlace() {
@@ -1801,18 +2007,33 @@ function renderKarte(fit) {
 // nach vorn geholt. Nur bei einer Personenmenge treten die uebrigen Orte zurueck
 // (beim Hover einer Einzelperson nicht, sonst flackert die Karte). Bei offenem
 // Ahnenkreis bleibt dessen Abblendung bestehen; der Kreis-Ort selbst ist unsichtbar.
-// Personen ohne Koordinaten bzw. ausserhalb der Ahnen des Probanden erscheinen nicht.
+//
+// Stufe 1b – Geisterpunkte: hervorgehobene Personen, die keine Ahnen des
+// Probanden sind (karteData.others), erscheinen nur waehrend des Highlightings
+// als orange gestrichelte Kontur. Liegt ihr Ort an einem Ahnen-Punkt, bekommt
+// dieser Punkt die gestrichelte Kontur; sonst entsteht ein temporaerer Punkt.
+// Personen ohne Koordinaten erscheinen nicht.
 function updateKarteHighlight() {
   if (!karteMap || !karteData) return;
   const pfx = mapBasis === 'birth' ? 'b' : 'd';
+  const isTarget = id => highlightSet.has(id) || (highlightPid != null && id === highlightPid);
   const hl = new Set();
   let setActive = false;
   for (const p of karteData.data) {
+    if (!isTarget(p.id)) continue;
     const pl = p[pfx + '_pid'];
     if (pl == null || !karteMarkersByPlace[pl]) continue;
-    const inSet = highlightSet.has(p.id);
-    if (inSet) setActive = true;
-    if (inSet || (highlightPid != null && p.id === highlightPid)) hl.add(String(pl));
+    if (highlightSet.has(p.id)) setActive = true;
+    hl.add(String(pl));
+  }
+  const ghosts = {};   // place_id -> { lat, lng, name, persons }
+  for (const p of (karteData.others || [])) {
+    if (!isTarget(p.id)) continue;
+    const pl = p[pfx + '_pid'], lat = p[pfx + '_lat'], lng = p[pfx + '_lng'];
+    if (pl == null || lat == null || lng == null) continue;
+    if (highlightSet.has(p.id)) setActive = true;
+    const key = String(pl);
+    (ghosts[key] = ghosts[key] || { lat, lng, name: p[pfx + '_name'], persons: [] }).persons.push(p);
   }
   const kreis = ahnenkreisPlaceId != null ? String(ahnenkreisPlaceId) : null;
   const dimOthers = kreis != null || setActive;
@@ -1821,20 +2042,40 @@ function updateKarteHighlight() {
     karteMarkerOrder.forEach(pl => karteMarkersByPlace[pl] && karteMarkersByPlace[pl].bringToFront());
     karteRaised = false;
   }
+  const front = [];
   for (const [pl, m] of Object.entries(karteMarkersByPlace)) {
-    if (pl === kreis) { m.setStyle({ opacity: 0, fillOpacity: 0 }); continue; }
+    if (pl === kreis) { m.setStyle({ opacity: 0, fillOpacity: 0, dashArray: null }); continue; }
     if (hl.has(pl)) {
-      m.setStyle({ color: HL_STROKE, weight: 3, opacity: 1, fillColor: HL_FILL, fillOpacity: .95 });
+      m.setStyle({ color: HL_STROKE, weight: 3, dashArray: null, opacity: 1, fillColor: HL_FILL, fillOpacity: .95 });
+      front.push(pl);
+    } else if (ghosts[pl]) {
+      m.setStyle({ color: HL_STROKE, weight: 2.5, dashArray: '4 3', opacity: 1,
+                   fillColor: `url(#karte-grad-${pl})`, fillOpacity: dimOthers ? .3 : .8 });
+      front.push(pl);
     } else {
       m.setStyle({
-        color: karteMarkerColors[pl], weight: 1.5, fillColor: `url(#karte-grad-${pl})`,
+        color: karteMarkerColors[pl], weight: 1.5, dashArray: null, fillColor: `url(#karte-grad-${pl})`,
         opacity: dimOthers ? .15 : 1, fillOpacity: dimOthers ? .08 : .8
       });
     }
   }
-  if (hl.size) {
-    karteMarkerOrder.forEach(pl => hl.has(pl) && karteMarkersByPlace[pl].bringToFront());
+  if (front.length) {
+    const fs = new Set(front);
+    karteMarkerOrder.forEach(pl => fs.has(pl) && karteMarkersByPlace[pl].bringToFront());
     karteRaised = true;
+  }
+  if (karteGhostLayer) {
+    karteGhostLayer.clearLayers();
+    for (const [pl, g] of Object.entries(ghosts)) {
+      if (karteMarkersByPlace[pl] || pl === kreis) continue;
+      const names = g.persons.map(p => `${p.vn || '?'} ${p.nn || '?'}`).join(', ');
+      L.circleMarker([g.lat, g.lng], {
+        renderer: karteRenderer, radius: 7, color: HL_STROKE, weight: 2.5, dashArray: '4 3',
+        fillColor: HL_FILL, fillOpacity: .1
+      }).bindTooltip(`${escHtml(g.name || 'Unbekannter Ort')}: ${escHtml(names)} (nicht in der Ahnenkarte)`,
+                     { direction: 'top' })
+        .addTo(karteGhostLayer);
+    }
   }
 }
 

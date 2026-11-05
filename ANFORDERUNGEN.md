@@ -38,6 +38,7 @@ festhalten) → *Geplant* → Implementierung → *Implementiert* (mit Commit-Ve
 | C-009 | Konfigurierbarer App-Start | Implementiert | – |
 | C-010 | Fächer-Proband aus geöffneter Person übernehmen | Implementiert | mittel |
 | C-011 | Kartenansicht als Alternative zum Ahnenfächer (V1) | Implementiert | mittel |
+| C-012 | Weitere Personen eines Dokuments, einheitliches Highlighting | Implementiert | mittel |
 | D-001 | GEDCOM-Export mit Schutz lebender Personen | Implementiert | – |
 | E-001 | Datenbank-Backups | Implementiert | – |
 | E-002 | Versionsverwaltung des Codes (git + GitHub) | Implementiert | – |
@@ -186,6 +187,8 @@ ausgeführt; CLI-/SQL-Änderungen erfordern weiterhin einen manuellen Rebuild.
 
 #### C-008: Dokumente aus der Web-App öffnen
 Verknüpfte Dokumente sind im Stammdatenblatt verlinkt und werden über `/docs/<pfad>` ausgeliefert.
+Seit 05.11.2026 zeigt jede Dokumentkarte die Dokument-ID als Badge „Dok <id>“ (Präfix grenzt sie
+bewusst von Personen-IDs ab).
 
 #### C-009: Konfigurierbarer App-Start
 Start per CLI mit `--db`, `--docs`, `--port`, `--host`, `--proband`; Betrieb lokal
@@ -389,6 +392,33 @@ SVG-Malreihenfolge entspricht der Hinzufüge-Reihenfolge im gemeinsamen Renderer
 (klein/riesig/mittel in den Rohdaten) — tatsächliche Zeichenreihenfolge ist trotzdem korrekt
 absteigend nach Radius. Browser-Test für alle Änderungen dieser Runde (Kartentiefe, Fächerkreis,
 Außenkontur, Zeichenreihenfolge) steht noch aus.
+
+#### C-012: Weitere Personen eines Dokuments, einheitliches Highlighting
+Umgesetzt 05.11.2026 in drei Stufen:
+
+- **Stufe 1 – einheitliches Highlighting:** Fächer, Kartenpunkte und Ahnenkreis-Segmente nutzen
+  dasselbe Orange (`HL_FILL #FFB800` / `HL_STROKE #FF8800`, im CSS `--hl-fill`/`--hl-stroke`).
+  Hover einer Person (`highlightPid`) färbt ohne Abblenden; eine Personenmenge (`highlightSet`,
+  `setHighlightSet()`) färbt und blendet die übrigen Orte ab. Hervorgehobene Punkte werden nach
+  vorn geholt, die Zeichenreihenfolge danach wiederhergestellt. Blau bleibt für die aktive Person
+  (Puls-Marker, Kartenränder im Stammblatt).
+- **Stufe 1b – Geisterpunkte:** `/api/karte` liefert zusätzlich `others` (alle Nicht-Ahnen mit
+  Geburts- oder Sterbeort-Koordinaten). Werden solche Personen hervorgehoben, erscheinen sie
+  temporär als orange gestrichelte Kontur – an einem bestehenden Ahnen-Punkt als dessen Kontur,
+  sonst als eigener Punkt. Die Karte bleibt im Ruhezustand eine reine Ahnenkarte.
+- **Stufe 2 – Personenliste am Dokument:** `/api/person` liefert je Dokument `others`
+  (ohne die Person selbst, ohne Rolle `author`; bei Mehrfachrollen zählt subject vor mentioned;
+  sortiert nach Rolle, Geburtsjahr). Der Zähler „👥 n ▸“ klappt die Liste auf und setzt das
+  Mengen-Highlighting. Markierung je Person im aktuellen Bild: ◉ hervorgehoben (Ahne),
+  ◌ Geisterpunkt (nur Karte), ○ nicht darstellbar. Klick springt zur Person, scrollt dort zum
+  selben Dokument, lässt es kurz aufblinken und öffnet dessen Liste. Immer nur eine Liste offen;
+  Zurücksetzen beim Laden einer Person, Aktualisieren der Markierungen bei Ansichts-, Proband-,
+  Generations- und Basiswechsel.
+
+Verifiziert: `py_compile`, `node --check`, Flask-Test gegen DB-Kopie (Dok 285: 35 weitere
+Personen wie erwartet, keine Autoren, Person selbst nicht enthalten), isolierte Node-Tests der
+Karten-Highlight-Logik (Hover, Menge, Ahnenkreis, Geisterpunkte, Personen ohne Ort).
+Browser-Test durch Jochen steht aus.
 
 ### D. Export
 
