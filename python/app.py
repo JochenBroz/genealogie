@@ -772,6 +772,7 @@ canvas{display:block;width:100%;height:100%;cursor:default}
 .child-meta{font-size:10px;color:var(--ts)}
 .doc-card{background:var(--s1);border:.5px solid var(--bd);border-radius:var(--r);padding:7px 10px;margin-bottom:5px}
 .doc-title{font-size:13px;font-weight:500;color:var(--tx)}
+.doc-id{flex-shrink:0;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;line-height:1.4;color:var(--ts);border:.5px solid var(--bd);border-radius:4px;padding:0 5px;margin-top:1px;white-space:nowrap}
 .doc-meta{font-size:11px;color:var(--ts);margin-top:2px}
 .doc-link{font-size:12px;color:var(--ac);text-decoration:none;display:inline-flex;align-items:center;gap:3px;margin-top:4px}
 .doc-link:hover{text-decoration:underline}
@@ -1552,7 +1553,10 @@ function renderStamm(d) {
       html += `<div class="doc-card">
         <div style="display:flex;align-items:flex-start;gap:8px">
           <div style="flex:1">
-            <div class="doc-title">${doc.title}</div>
+            <div style="display:flex;align-items:flex-start;gap:6px">
+              <span class="doc-id" title="Dokument-ID (Tabelle document)">Dok ${doc.id}</span>
+              <div class="doc-title">${doc.title}</div>
+            </div>
             <div class="doc-meta">${typeLabel[doc.doc_type]||doc.doc_type}${doc.date_year?' · '+doc.date_year:''}${doc.source?' · <em>'+doc.source+'</em>':''}</div>
             ${doc.notes?`<div class="doc-meta" style="font-style:italic;margin-top:2px">${doc.notes}</div>`:''}
           </div>
