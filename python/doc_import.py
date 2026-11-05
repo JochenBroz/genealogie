@@ -7,6 +7,7 @@ Verwendung:
   python doc_import.py import <datei> [Optionen]
   python doc_import.py verify  <datenbank>
   python doc_import.py list    <datenbank>
+  python doc_import.py thumbs  <datenbank> [--docs-dir DIR] [--all] [--dry-run]
 
 Beispiele:
   python doc_import.py import hochzeit.jpg \\
@@ -22,6 +23,7 @@ Beispiele:
 
   python doc_import.py verify genealogie.db --docs-dir ./docs
   python doc_import.py list   genealogie.db
+  python doc_import.py thumbs genealogie.db --docs-dir ./Documents
 """
 
 import argparse
@@ -37,10 +39,21 @@ from pathlib import Path
 
 # Pillow für Thumbnail – falls nicht vorhanden, Thumbnail überspringen
 try:
-    from PIL import Image
+    from PIL import Image, ImageOps
     HAS_PIL = True
 except ImportError:
     HAS_PIL = False
+
+# PyMuPDF für PDF-Thumbnails (erste Seite) – optional, sonst PDFs überspringen
+try:
+    import pymupdf as fitz
+    HAS_FITZ = True
+except ImportError:
+    try:
+        import fitz
+        HAS_FITZ = True
+    except ImportError:
+        HAS_FITZ = False
 
 
 # ──────────────────────────────────────────────────────────────
@@ -56,18 +69,56 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def _open_for_thumbnail(path: Path):
+    """Bild öffnen; bei PDF die erste Seite über PyMuPDF rendern.
+    Gibt ein PIL-Image zurück oder None, wenn das Format nicht unterstützt ist."""
+    if path.suffix.lower() == '.pdf':
+        if not HAS_FITZ:
+            return None
+        with fitz.open(path) as pdf:
+            if pdf.page_count == 0:
+                return None
+            page = pdf[0]
+            # ca. 400 px an der längsten Kante – reicht für ein 200-px-Thumbnail
+            zoom = 400 / max(page.rect.width, page.rect.height, 1)
+            pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
+            return Image.open(io.BytesIO(pix.tobytes('png')))
+    return Image.open(path)
+
+
+def _to_rgb(img):
+    """Für JPEG speicherbar machen (05.11.2026): Transparenz (RGBA/LA/P) wird weiß
+    hinterlegt, sonstige Modi (CMYK, 16 bit …) nach RGB gewandelt. Vorher schlug
+    img.save(format='JPEG') bei RGBA-PNGs fehl und das Thumbnail fehlte stillschweigend.
+    EXIF-Orientierung wird berücksichtigt (hochkant fotografierte Bilder)."""
+    try:
+        img = ImageOps.exif_transpose(img)
+    except Exception:
+        pass
+    if img.mode in ('RGBA', 'LA') or (img.mode == 'P' and 'transparency' in img.info):
+        img = img.convert('RGBA')
+        bg = Image.new('RGB', img.size, (255, 255, 255))
+        bg.paste(img, mask=img.split()[-1])
+        return bg
+    if img.mode not in ('RGB', 'L'):
+        return img.convert('RGB')
+    return img
+
+
 def make_thumbnail(path: Path, max_px: int = 200) -> bytes | None:
     """
-    JPEG-Thumbnail ≤ 20 KB erstellen.
-    Gibt None zurück wenn Pillow fehlt oder Datei kein Bild ist.
+    JPEG-Thumbnail ≤ 20 KB erstellen (Bilder sowie – mit PyMuPDF – PDFs).
+    Gibt None zurück wenn Pillow fehlt oder das Format nicht unterstützt ist.
     """
     if not HAS_PIL:
         return None
     try:
-        with Image.open(path) as img:
+        src = _open_for_thumbnail(path)
+        if src is None:
+            return None
+        with src:
+            img = _to_rgb(src)
             img.thumbnail((max_px, max_px), Image.LANCZOS)
-            # In Graustufen für kleinere Größe bei s/w Fotos
-            buf = io.BytesIO()
             quality = 70
             while quality >= 20:
                 buf = io.BytesIO()
@@ -343,6 +394,47 @@ def cmd_list(args):
 #  CLI
 # ──────────────────────────────────────────────────────────────
 
+def cmd_thumbs(args):
+    """Fehlende Thumbnails nachträglich erzeugen (mit --all: alle neu)."""
+    if not HAS_PIL:
+        sys.exit("Fehler: Pillow fehlt – pip install pillow")
+    if not HAS_FITZ:
+        print("Hinweis: PyMuPDF fehlt – PDFs werden übersprungen (pip install pymupdf)\n")
+    docs_dir = Path(args.docs_dir)
+    conn = connect(args.db)
+    where = "" if args.all else "WHERE thumbnail IS NULL"
+    rows = conn.execute(
+        f"SELECT id, title, file_path, mime_type FROM document {where} ORDER BY id"
+    ).fetchall()
+    print(f"{len(rows)} Dokument(e) zu bearbeiten"
+          f"{' (Probelauf, keine Änderung)' if args.dry_run else ''} …\n")
+    ok = skipped = failed = 0
+    for r in rows:
+        mime = r['mime_type'] or ''
+        if not (mime.startswith('image/') or mime == 'application/pdf'):
+            print(f"  – TYP      id={r['id']} »{r['title']}« ({mime or '?'}) übersprungen")
+            skipped += 1
+            continue
+        path = docs_dir / (r['file_path'] or '')
+        if not r['file_path'] or not path.exists():
+            print(f"  ✗ FEHLT    id={r['id']} »{r['title']}«  Pfad: {path}")
+            failed += 1
+            continue
+        thumb = make_thumbnail(path)
+        if thumb is None:
+            print(f"  ✗ FEHLER   id={r['id']} »{r['title']}« – kein Thumbnail erzeugbar")
+            failed += 1
+            continue
+        if not args.dry_run:
+            conn.execute("UPDATE document SET thumbnail=? WHERE id=?", (thumb, r['id']))
+        print(f"  ✓ OK       id={r['id']} »{r['title']}« ({len(thumb)} Bytes)")
+        ok += 1
+    if not args.dry_run:
+        conn.commit()
+    conn.close()
+    print(f"\nErgebnis: {ok} erzeugt  |  {skipped} übersprungen  |  {failed} fehlgeschlagen")
+
+
 def main():
     p = argparse.ArgumentParser(
         description='Dokumente in die Genealogie-DB importieren',
@@ -397,6 +489,15 @@ def main():
     pl = sub.add_parser('list', help='Dokumente auflisten')
     pl.add_argument('db', help='SQLite-Datenbankdatei')
 
+    # ── thumbs ──
+    pt = sub.add_parser('thumbs', help='Fehlende Thumbnails nachträglich erzeugen')
+    pt.add_argument('db',         help='SQLite-Datenbankdatei')
+    pt.add_argument('--docs-dir', default='./docs')
+    pt.add_argument('--all',      action='store_true',
+                    help='Alle Thumbnails neu erzeugen, nicht nur fehlende')
+    pt.add_argument('--dry-run',  action='store_true',
+                    help='Nur anzeigen, nichts in die Datenbank schreiben')
+
     args = p.parse_args()
 
     if args.cmd == 'import':
@@ -405,6 +506,8 @@ def main():
         cmd_verify(args)
     elif args.cmd == 'list':
         cmd_list(args)
+    elif args.cmd == 'thumbs':
+        cmd_thumbs(args)
 
 
 if __name__ == '__main__':

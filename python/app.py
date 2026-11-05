@@ -213,6 +213,7 @@ def build_stammdaten(pid):
     # Dokumente
     docs = conn.execute("""
         SELECT d.id,d.title,d.doc_type,d.date_year,d.file_path,d.source,
+               d.mime_type, (d.thumbnail IS NOT NULL) AS has_thumb,
                dp.person_role,dp.notes
         FROM document_person dp JOIN document d ON d.id=dp.document_id
         WHERE dp.person_id=? ORDER BY d.date_year
@@ -712,6 +713,18 @@ def api_person_update(pid):
     conn.close()
     return jsonify({'id': pid})
 
+@app.route("/api/thumb/<int:doc_id>")
+def api_thumb(doc_id):
+    """Dokument-Thumbnail (JPEG ≤ 20 KB) direkt aus der Datenbank."""
+    conn = db()
+    r = conn.execute("SELECT thumbnail FROM document WHERE id=?", (doc_id,)).fetchone()
+    conn.close()
+    if not r or r['thumbnail'] is None:
+        abort(404)
+    resp = Response(bytes(r['thumbnail']), mimetype='image/jpeg')
+    resp.headers['Cache-Control'] = 'max-age=3600'
+    return resp
+
 @app.route("/docs/<path:filename>")
 def serve_doc(filename):
     import os
@@ -794,6 +807,9 @@ canvas{display:block;width:100%;height:100%;cursor:default}
 .ahnenkreis-icon path.highlighted{fill:var(--hl-fill);stroke:var(--hl-stroke);stroke-width:2px}
 /* C-012: weitere Personen eines Dokuments */
 .doc-actions{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.doc-thumb-link{flex-shrink:0;line-height:0;text-decoration:none}
+.doc-thumb{width:48px;height:48px;object-fit:contain;border-radius:4px;border:.5px solid var(--bd);background:var(--s2);flex-shrink:0}
+.doc-thumb-ph{display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:600;letter-spacing:.3px;color:var(--ts);line-height:1}
 .doc-ppl-btn{font:inherit;font-size:11px;color:var(--ts);background:none;border:.5px solid var(--bd);border-radius:10px;padding:1px 7px;cursor:pointer;white-space:nowrap}
 .doc-ppl-btn:hover{color:var(--tx);border-color:var(--hl-stroke)}
 .doc-card.open .doc-ppl-btn{color:var(--tx);border-color:var(--hl-stroke)}
@@ -1655,7 +1671,8 @@ function renderStamm(d) {
     d.documents.forEach((doc, i) => {
       html += `<div class="doc-card" data-doc-idx="${i}">
         <div style="display:flex;align-items:flex-start;gap:8px">
-          <div style="flex:1">
+          ${docThumb(doc)}
+          <div style="flex:1;min-width:0">
             <div style="display:flex;align-items:flex-start;gap:6px">
               <span class="doc-id" title="Dokument-ID (Tabelle document)">Dok ${doc.id}</span>
               <div class="doc-title">${doc.title}</div>
@@ -1685,6 +1702,21 @@ function tr(l,v) { return `<tr><td>${l}</td><td>${v}</td></tr>`; }
 // darstellbaren Personen im offenen Bild (Faecher bzw. Karte) per
 // setHighlightSet() orange hervorgehoben. Immer nur ein Dokument offen.
 let openDocIdx = null;
+
+// Vorschaubild links in der Dokumentkarte (05.11.2026): Thumbnail aus der DB,
+// sonst Platzhalter mit Dateityp. Klick oeffnet das Dokument wie "öffnen".
+function docThumb(doc) {
+  const mime = doc.mime_type || '';
+  const ph = mime === 'application/pdf' ? 'PDF'
+           : mime.startsWith('text/') ? 'TXT'
+           : mime.startsWith('image/') ? 'BILD' : 'DOK';
+  const inner = doc.has_thumb
+    ? `<img class="doc-thumb" src="/api/thumb/${doc.id}" loading="lazy" alt="">`
+    : `<div class="doc-thumb doc-thumb-ph">${ph}</div>`;
+  return doc.file_path
+    ? `<a class="doc-thumb-link" href="/docs/${doc.file_path}" target="_blank" title="Dokument öffnen">${inner}</a>`
+    : inner;
+}
 const DOC_ROLE_LABEL = { subject: 'betroffen', mentioned: 'erwähnt' };
 const VIS_MARK = { vis: '◉', ghost: '◌', none: '○' };
 
