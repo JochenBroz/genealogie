@@ -40,6 +40,7 @@ No dependency manifest exists; install what's needed ad hoc:
 ```bash
 pip install flask          # required by app.py / app-2.py
 pip install Pillow         # optional, for doc_import.py thumbnails (degrades gracefully if absent)
+pip install pymupdf        # optional, PDF thumbnails (first page) in doc_import.py (since 2026-11-05)
 ```
 
 **Web UI** — `app.py --db genealogie.db --docs ./Documents --port 5000` (see "Two Flask apps" below).
@@ -69,7 +70,9 @@ python3 doc_import.py import photo.jpg --db genealogie.db --docs-dir ./Documents
   --type photo --title "..." --date 1934-06-18 --person-id 4 --person-role subject
 python3 doc_import.py verify genealogie.db --docs-dir ./Documents   # checks file_hash integrity
 python3 doc_import.py list   genealogie.db
+python3 doc_import.py thumbs genealogie.db --docs-dir ./Documents   # backfill missing thumbnails (--all, --dry-run)
 ```
+`make_thumbnail()` flattens transparency onto white and applies EXIF orientation before saving JPEG (RGBA PNGs used to fail silently); PDFs are rendered via PyMuPDF. `app.py` serves thumbnails from the DB via `/api/thumb/<doc_id>`.
 Note the default `--docs-dir` in `doc_import.py` is `./docs` (lowercase), but the real folder is `Documents/` (capital, as used by `app.py`'s `DOCS` default) — always pass `--docs-dir` explicitly to avoid writing into the wrong place.
 
 **GEDCOM export** (`gedcom_export.py`) — for uploading to FamilySearch/Ancestry/Gramps. Living persons (no death event, born after `--cutoff`, default computed from current year) are anonymized by default:
@@ -88,7 +91,7 @@ python3 geocode_places.py --db genealogie.db --manual 97 49.4071 7.2107
 
 `app.py` and `app-2.py` are two *different* UIs over the same DB/API shape, and the naming is misleading:
 
-- **`app.py`** is the current one (its own docstring calls itself "v2"): a single-page, three-pane layout (search + a Fächer/Karte view-toggle on the left, Stammdatenblatt on the right), all in one file with an f-string `HTML` blob. The left pane has two interchangeable views sharing the same Proband/Generationstiefe controls: the classic Ahnenfächer (full-circle radial diagram on an inline `<canvas>`, Kekule-bit-position angles, `drawFaecher()`) and the Ahnenkarte (Leaflet/OSM map, one point per birthplace/deathplace sized by ancestor count, `renderKarte()`/`/api/karte/<pid>`) — clicking a map point expands it in-place into an "Ahnenkreis" (concentric per-generation ring SVG, `buildAhnenkreisSvg()`). This is the one to modify for UI work unless told otherwise.
+- **`app.py`** is the current one (its own docstring calls itself "v2"): a single-page, three-pane layout (search + a Fächer/Karte view-toggle on the left, Stammdatenblatt on the right), all in one file with an f-string `HTML` blob. The left pane has two interchangeable views sharing the same Proband/Generationstiefe controls: the classic Ahnenfächer (full-circle radial diagram on an inline `<canvas>`, Kekule-bit-position angles, `drawFaecher()`) and the Ahnenkarte (Leaflet/OSM map, one point per birthplace/deathplace sized by ancestor count, `renderKarte()`/`/api/karte/<pid>`) — clicking a map point expands it in-place into an "Ahnenkreis" (concentric per-generation ring SVG, `buildAhnenkreisSvg()`). This is the one to modify for UI work unless told otherwise. Highlighting (since 2026-11-05, C-012): hover uses `highlightPid`/`setHighlight()`, a person *set* uses `highlightSet`/`setHighlightSet()` (dims other map places); one orange style (`HL_FILL`/`HL_STROKE` in JS, `--hl-fill`/`--hl-stroke` in CSS) across fan, map points and Ahnenkreis segments; `updateKarteHighlight()` also draws temporary dashed "ghost" points for non-ancestors from `/api/karte`'s `others`. Document cards list co-linked persons (`others` from `/api/person`, role `author` excluded) via `toggleDocPersons()`/`jumpFromDoc()`. See `../GENEALOGIE_WEBAPP.md` for a German overview.
 - **`app-2.py`** is the older, multi-page predecessor (separate `/person/<id>` and `/faecher/<id>` routes via `render_template_string`, Jinja `{{ }}` templating for the fan chart data). Treat it as legacy/reference, not the active app.
 
 Both independently re-implement the same DB-reading helpers (`get_ancestors`, `build_stammdaten`, `search_persons`, the `NAME_SQL`/`FAECHER_QUERY` snippets, `person_name_at`/`pname`) — there is no shared module. If you fix a bug in one app's query logic, check whether the same bug exists in the other file.
