@@ -732,7 +732,9 @@ canvas{display:block;width:100%;height:100%;cursor:default}
 .leaflet-div-icon{background:transparent;border:none}
 .ahnenkreis-label{font-family:system-ui,-apple-system,sans-serif;font-weight:600;fill:#fff;text-anchor:middle;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .ahnenkreis-icon path{cursor:pointer}
-.ahnenkreis-icon path.highlighted{stroke:var(--ac);stroke-width:3px;filter:brightness(1.15)}
+/* Einheitliches Hinweis-Highlighting (Fächer, Karte, Ahnenkreis) – synchron halten mit HL_FILL/HL_STROKE im JS */
+:root{--hl-fill:#FFB800;--hl-stroke:#FF8800}
+.ahnenkreis-icon path.highlighted{fill:var(--hl-fill);stroke:var(--hl-stroke);stroke-width:2px}
 .active-person-icon{cursor:pointer}
 .active-person-pulse{transform-origin:50% 50%;animation:activePersonPulse 1.8s ease-out infinite}
 @keyframes activePersonPulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.7);opacity:0}}
@@ -892,6 +894,11 @@ canvas{display:block;width:100%;height:100%;cursor:default}
 
 <script>
 let activePid = null, highlightPid = null, lastPersonData = null;
+// Einheitliches Hinweis-Highlighting (orange) – synchron halten mit --hl-fill/--hl-stroke im CSS.
+const HL_FILL = '#FFB800', HL_STROKE = '#FF8800';
+// Menge hervorgehobener Personen (z.B. alle Personen eines Dokuments). Anders als
+// highlightPid (Hover, eine Person) blendet sie auf der Karte die übrigen Orte ab.
+let highlightSet = new Set();
 let faecherData = [], faecherHits = [], faecherProband = 1;
 let searchTimer;
 
@@ -1351,11 +1358,27 @@ function onSearch(v) {
 // ── Highlight-Koordination ─────────────────────────────────────────────────
 function setHighlight(pid) {
   highlightPid = pid;
-  document.querySelectorAll('[data-id]').forEach(el => {
-    el.classList.toggle('highlighted', parseInt(el.dataset.id) === pid);
-  });
+  applyHighlightClasses();
   drawFaecher();
-  updateKartePlaceHighlight(pid);
+  updateKarteHighlight();
+}
+
+// Setzt die Personenmenge fuer das Mengen-Highlighting (leer/null = aus).
+function setHighlightSet(ids) {
+  highlightSet = new Set(ids || []);
+  applyHighlightClasses();
+  drawFaecher();
+  updateKarteHighlight();
+}
+
+// .highlighted-Klasse: Hover-Person ueberall; Mengen-Personen nur in den
+// Ahnenkreis-Segmenten (die Stammdatenblatt-Karten bleiben beim Hover-Verhalten).
+function applyHighlightClasses() {
+  document.querySelectorAll('[data-id]').forEach(el => {
+    const id = parseInt(el.dataset.id);
+    const inSet = highlightSet.has(id) && !!el.closest('.ahnenkreis-icon');
+    el.classList.toggle('highlighted', id === highlightPid || inSet);
+  });
 }
 
 // ── Person laden ───────────────────────────────────────────────────────────
@@ -1615,7 +1638,8 @@ let karteLayer = null;             // LayerGroup mit den Orts-Punkten
 let karteMarkersByPlace = {};      // place_id -> Leaflet-Marker
 let karteMarkerColors = {};        // place_id -> urspruengliche Randfarbe (fuer Hover-Reset)
 let karteGroups = {};              // letzte in renderKarte() berechneten Orts-Gruppen
-let karteHighlightedPlace = null;  // aktuell per Hover hervorgehobener Ort
+let karteMarkerOrder = [];         // place_ids in Zeichenreihenfolge (groesste zuerst)
+let karteRaised = false;           // wurden Punkte per bringToFront() nach vorn geholt?
 let ahnenkreisMarker = null;       // aktuell offener Ahnenkreis (divIcon-Marker)
 let ahnenkreisPlaceId = null;
 let activeMarker = null;           // fester Marker fuer die Person im offenen Stammdatenblatt
@@ -1730,7 +1754,7 @@ function renderKarte(fit) {
   karteLayer.clearLayers();
   karteMarkersByPlace = {};
   karteMarkerColors = {};
-  karteHighlightedPlace = null;
+  karteRaised = false;
   const groups = karteGroupByPlace();
   karteGroups = groups;
   const bounds = [];
@@ -1743,6 +1767,7 @@ function renderKarte(fit) {
   // entspricht der Hinzufuege-Reihenfolge -- so liegen kleine Punkte oben und
   // werden nicht von grossen verdeckt.
   const placeIds = Object.keys(groups).sort((a, b) => groups[b].persons.length - groups[a].persons.length);
+  karteMarkerOrder = placeIds;
   for (const placeId of placeIds) {
     const g = groups[placeId];
     bounds.push([g.lat, g.lng]);
@@ -1768,27 +1793,49 @@ function renderKarte(fit) {
     karteMarkerColors[placeId] = col;
   }
   if (fit && bounds.length) karteMap.fitBounds(bounds, { padding: [30, 30], maxZoom: 11 });
+  updateKarteHighlight();
 }
 
-// Hebt den Orts-Punkt der Person hervor, ueber die gerade gehovert wird (bzw.
-// setzt ihn zurueck bei pid=null) – dieselbe Aufruf-Kette wie beim Fächer und
-// den Stammdatenblatt-Karten (setHighlight), nur um die Kartenansicht erweitert.
-function updateKartePlaceHighlight(pid) {
-  if (!karteMap) return;
-  if (karteHighlightedPlace != null && karteMarkersByPlace[karteHighlightedPlace]) {
-    karteMarkersByPlace[karteHighlightedPlace].setStyle({
-      weight: 1.5, color: karteMarkerColors[karteHighlightedPlace]
-    });
-  }
-  karteHighlightedPlace = null;
-  if (pid == null || !karteData) return;
+// Einheitliches Karten-Highlighting (05.11.2026): Orte der Hover-Person
+// (highlightPid) und der Personenmenge (highlightSet) werden orange gefuellt und
+// nach vorn geholt. Nur bei einer Personenmenge treten die uebrigen Orte zurueck
+// (beim Hover einer Einzelperson nicht, sonst flackert die Karte). Bei offenem
+// Ahnenkreis bleibt dessen Abblendung bestehen; der Kreis-Ort selbst ist unsichtbar.
+// Personen ohne Koordinaten bzw. ausserhalb der Ahnen des Probanden erscheinen nicht.
+function updateKarteHighlight() {
+  if (!karteMap || !karteData) return;
   const pfx = mapBasis === 'birth' ? 'b' : 'd';
-  const rec = karteData.data.find(p => p.id === pid);
-  if (!rec) return;
-  const placeId = rec[pfx + '_pid'];
-  if (placeId == null || !karteMarkersByPlace[placeId]) return;
-  karteMarkersByPlace[placeId].setStyle({ weight: 4, color: accentColor() });
-  karteHighlightedPlace = placeId;
+  const hl = new Set();
+  let setActive = false;
+  for (const p of karteData.data) {
+    const pl = p[pfx + '_pid'];
+    if (pl == null || !karteMarkersByPlace[pl]) continue;
+    const inSet = highlightSet.has(p.id);
+    if (inSet) setActive = true;
+    if (inSet || (highlightPid != null && p.id === highlightPid)) hl.add(String(pl));
+  }
+  const kreis = ahnenkreisPlaceId != null ? String(ahnenkreisPlaceId) : null;
+  const dimOthers = kreis != null || setActive;
+  // Zeichenreihenfolge wiederherstellen, falls zuvor Punkte nach vorn geholt wurden
+  if (karteRaised) {
+    karteMarkerOrder.forEach(pl => karteMarkersByPlace[pl] && karteMarkersByPlace[pl].bringToFront());
+    karteRaised = false;
+  }
+  for (const [pl, m] of Object.entries(karteMarkersByPlace)) {
+    if (pl === kreis) { m.setStyle({ opacity: 0, fillOpacity: 0 }); continue; }
+    if (hl.has(pl)) {
+      m.setStyle({ color: HL_STROKE, weight: 3, opacity: 1, fillColor: HL_FILL, fillOpacity: .95 });
+    } else {
+      m.setStyle({
+        color: karteMarkerColors[pl], weight: 1.5, fillColor: `url(#karte-grad-${pl})`,
+        opacity: dimOthers ? .15 : 1, fillOpacity: dimOthers ? .08 : .8
+      });
+    }
+  }
+  if (hl.size) {
+    karteMarkerOrder.forEach(pl => hl.has(pl) && karteMarkersByPlace[pl].bringToFront());
+    karteRaised = true;
+  }
 }
 
 // C-011: fester, immer sichtbarer Marker fuer die Person, deren Stammdatenblatt
@@ -1835,11 +1882,8 @@ function genColor(gen, maxGen) {
 
 function closeAhnenkreis() {
   if (ahnenkreisMarker) { karteMap.removeLayer(ahnenkreisMarker); ahnenkreisMarker = null; }
-  if (ahnenkreisPlaceId != null && karteMarkersByPlace[ahnenkreisPlaceId]) {
-    karteMarkersByPlace[ahnenkreisPlaceId].setStyle({ opacity: 1, fillOpacity: .8 });
-  }
-  Object.values(karteMarkersByPlace).forEach(m => m.setStyle({ opacity: 1, fillOpacity: .8 }));
   ahnenkreisPlaceId = null;
+  updateKarteHighlight();   // stellt Normalzustand bzw. aktives Mengen-Highlighting wieder her
   updateActiveMarker();
 }
 
@@ -1849,16 +1893,15 @@ function openAhnenkreis(placeId, group) {
   ahnenkreisPlaceId = placeId;
   const maxGen = (karteData && karteData.max_gen) || 1;
 
-  // andere Orte treten transparent zurueck
-  Object.entries(karteMarkersByPlace).forEach(([pid, m]) => {
-    if (pid !== String(placeId)) m.setStyle({ opacity: .15, fillOpacity: .08 });
-  });
-  karteMarkersByPlace[placeId].setStyle({ opacity: 0, fillOpacity: 0 });
+  // andere Orte treten transparent zurueck, Kreis-Ort selbst wird ausgeblendet
+  // (hervorgehobene Orte bleiben orange sichtbar) – siehe updateKarteHighlight()
+  updateKarteHighlight();
 
   const { svg, size } = buildAhnenkreisSvg(group.persons, maxGen, group.name);
   const icon = L.divIcon({ html: svg, className: 'ahnenkreis-icon', iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
   ahnenkreisMarker = L.marker([group.lat, group.lng], { icon, interactive: true, zIndexOffset: 1000 }).addTo(karteMap);
   ahnenkreisMarker.on('click', e => L.DomEvent.stopPropagation(e));
+  applyHighlightClasses();   // Mengen-/Hover-Personen im neuen Kreis markieren
   updateActiveMarker();
 }
 
@@ -1971,7 +2014,7 @@ function drawFaecher() {
       const aS = (pos/sl2)*2*Math.PI;
       const aE = ((pos+1)/sl2)*2*Math.PI;
 
-      const isHL = p && (p.id === highlightPid || p.id === activePid);
+      const isHL = p && (p.id === highlightPid || p.id === activePid || highlightSet.has(p.id));
       const isEmpty = !p;
 
       ctx.beginPath();
@@ -1979,7 +2022,7 @@ function drawFaecher() {
       else { ctx.arc(cx,cy,r1,aS,aE); ctx.arc(cx,cy,r0,aE,aS,true); ctx.closePath(); }
 
       if (isHL) {
-        ctx.fillStyle = '#FFB800';
+        ctx.fillStyle = HL_FILL;
         ctx.globalAlpha = 0.95;
       } else {
         ctx.fillStyle = isEmpty ? ecol() : col(k);
@@ -1989,7 +2032,7 @@ function drawFaecher() {
       ctx.globalAlpha = 1;
 
       // Rahmen
-      ctx.strokeStyle = isHL ? '#FF8800' :
+      ctx.strokeStyle = isHL ? HL_STROKE :
         window.matchMedia('(prefers-color-scheme:dark)').matches ?
         'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.75)';
       ctx.lineWidth = isHL ? 2 : 0.7;
